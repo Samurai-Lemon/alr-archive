@@ -37,6 +37,8 @@ Cartographer's Atlas draws the world you've explored as an isometric 3D model on
 - **Cave maps:** underground, the map shows the caves around you instead of the surface. The Nether is shown as a slice at your height.
 - **Waypoints:** right-click the map, or press **B** in the world, to add one. Name and color them, hide them, and see them floating in the world, on the compass, or both.
 - **Death waypoints:** marks where you die.
+- **Paths:** roads you've walked between waypoints from other mods, like the signposts of [[Mods/Pilgrims-Signpost|Pilgrim's Signpost]], drawn on the map as winding dashed trails. Turn them off in the settings.
+- **Works with other mods:** other mods can add their own waypoints, with their own markers and colors, and open the map on a spot.
 - **Compass:** a compass across the top of the screen, shown always or only while you carry one. A recovery compass also marks where you last died.
 - **Block info:** hover the map to see a block's name, position and biome.
 - **Teleport:** with cheats on, click a waypoint to teleport to it.
