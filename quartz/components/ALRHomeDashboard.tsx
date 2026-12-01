@@ -175,7 +175,6 @@ const ALRHomeDashboard: QuartzComponent = (props: QuartzComponentProps) => {
               <g transform="translate(630,50)"><g class="alr-hallow-bat alr-hallow-bat-d"><use href="#alr-hallow-bat" class="alr-hallow-bat-fill" transform="scale(0.0105)" opacity="0.45" /></g></g>
 
               <g class="alr-xmas-tree" transform="translate(470, 40) scale(0.36)">
-                <path d="M186 165 Q280 215 374 160 M114 285 Q280 355 446 278 M49 395 Q280 470 511 388" fill="none" stroke="#f2c46b" stroke-width="9" stroke-linecap="round" opacity="0.16" />
                 <path class="alr-xmas-star" opacity="0.6" transform="translate(249,-52) scale(2.6)" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" />
               </g>
               <g class="alr-home-hero-logo-wrap" transform="translate(470, 40) scale(0.36)" opacity="0.07">
