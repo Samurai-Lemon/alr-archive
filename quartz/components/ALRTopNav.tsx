@@ -1,134 +1,102 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 
+// Right side of the top bar: sound, light/dark, account and "Submit an entry". Also holds the
+// (hidden) button and backdrop that open the menu on phones.
+//
+// Contracts: AccountScript writes the visitor's name into #alr-topnav-account-label and shows
+// #alr-topnav-account-dot; ALRMobileNav and ALRShop open the menu by clicking #alr-mobile-menu-btn.
 const ALRTopNav: QuartzComponent = (_props: QuartzComponentProps) => {
   return (
     <>
-      <button class="alr-mobile-menu-btn" id="alr-mobile-menu-btn" aria-label="Open menu">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <line x1="2" y1="4.5" x2="16" y2="4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="2" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="2" y1="13.5" x2="16" y2="13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </button>
-
+      <button class="alr-mobile-menu-btn" id="alr-mobile-menu-btn" aria-label="Open menu" tabIndex={-1}></button>
       <div class="alr-mobile-overlay" id="alr-mobile-overlay"></div>
 
-      <nav class="alr-topnav">
-        <a href="/" class="alr-topnav-link">Archive</a>
-
-        <div class="alr-topnav-dropdown" id="alr-resources-dropdown">
-          <span class="alr-topnav-link alr-topnav-dropdown-trigger">Resources ›</span>
-          <div class="alr-topnav-dropdown-menu">
-            <div class="alr-topnav-dropdown-menu-inner">
-              <a href="/Archive-Documentation-Format/Echo-Entry-Format" class="alr-topnav-dropdown-item">Echo Entry Format</a>
-              <a href="/Archive-Documentation-Format/Reality-Investigation-Report-Format" class="alr-topnav-dropdown-item">Reality Investigation Report Format</a>
-              <a href="/Archive-Documentation-Format/Device-Entry-Format" class="alr-topnav-dropdown-item">Device Entry Format</a>
-              <a href="/Archive-Documentation-Format/Organization-Entry-Format" class="alr-topnav-dropdown-item">Organization Entry Format</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="alr-topnav-dropdown" id="alr-protocols-dropdown">
-          <span class="alr-topnav-link alr-topnav-dropdown-trigger">Protocols ›</span>
-          <div class="alr-topnav-dropdown-menu">
-            <div class="alr-topnav-dropdown-menu-inner">
-              <a href="/Protocols/Terms-of-Submission" class="alr-topnav-dropdown-item">Terms of Submission</a>
-              <a href="/Protocols/Privacy" class="alr-topnav-dropdown-item">Privacy</a>
-              <a href="/Protocols/License" class="alr-topnav-dropdown-item">License</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="alr-topnav-dropdown" id="alr-submit-dropdown">
-          <span class="alr-topnav-link alr-topnav-dropdown-trigger">Submit ›</span>
-          <div class="alr-topnav-dropdown-menu">
-            <div class="alr-topnav-dropdown-menu-inner">
-              <a href="/Submit-Echo" class="alr-topnav-dropdown-item">Submit an Echo</a>
-              <a href="/Submit-Reality" class="alr-topnav-dropdown-item">Submit a Reality Report</a>
-              <a href="/Submit-Equipment" class="alr-topnav-dropdown-item">Submit a Device</a>
-              <a href="/Submit-Organization" class="alr-topnav-dropdown-item">Submit an Organization</a>
-            </div>
-          </div>
-        </div>
-        <a href="/Shop" class="alr-topnav-link">Shop</a>
-        <a href="/About" class="alr-topnav-link">About</a>
-        <a href="/Account" class="alr-topnav-link alr-topnav-account-link" id="alr-topnav-account-link">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="7" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.3"/>
-            <path d="M2 12c0-2.5 2.2-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <div class="alr-topnav">
+        <button type="button" class="alr-top-icon" id="alr-sound-btn" aria-pressed="true" aria-label="Sound" title="Sound">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4z" />
+            <path class="alr-sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path class="alr-sound-wave" d="M18.5 5.5a9 9 0 0 1 0 13" />
+            <path class="alr-sound-off" d="M16 9l5 6M21 9l-5 6" />
           </svg>
+        </button>
+        <button type="button" class="alr-top-icon" id="alr-theme-btn" aria-pressed="true" aria-label="Dark mode" title="Dark mode">
+          <svg class="alr-theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg class="alr-theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        </button>
+        <a href="/Account" class="alr-top-link" id="alr-topnav-account-link">
           <span id="alr-topnav-account-label">Log In</span>
           <span class="alr-topnav-account-dot" id="alr-topnav-account-dot" style="display:none"></span>
         </a>
-      </nav>
+        <a href="/Submit-Echo" class="alr-btn alr-btn-pri alr-top-submit">Submit an entry</a>
+      </div>
 
       <script dangerouslySetInnerHTML={{__html: `
-        function initALRTopNav() {
-          var dropdowns = document.querySelectorAll('.alr-topnav-dropdown');
-          var menuBtn = document.getElementById('alr-mobile-menu-btn');
-          var overlay = document.getElementById('alr-mobile-overlay');
-          var sidebar = document.querySelector('.sidebar.left');
+(function() {
+  if (window.__alrTopNavWired) return;
+  window.__alrTopNavWired = true;
 
-          dropdowns.forEach(function(dropdown) {
-            var menu = dropdown.querySelector('.alr-topnav-dropdown-menu');
-            if (!menu) return;
+  function setMenu(open) {
+    var sidebar = document.querySelector('.sidebar.left');
+    var overlay = document.getElementById('alr-mobile-overlay');
+    var more = document.getElementById('alr-mnav-more-btn');
+    if (sidebar) sidebar.classList.toggle('alr-mobile-open', open);
+    if (overlay) overlay.classList.toggle('alr-mobile-overlay-open', open);
+    if (more) { more.classList.toggle('alr-mnav-active', open); more.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
 
-            var hideTimer = null;
+  function isDark() {
+    var saved = document.documentElement.getAttribute('saved-theme');
+    return saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var btn = document.getElementById('alr-theme-btn');
+    if (!btn) return;
+    var dark = isDark();
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.classList.toggle('is-on', dark);
+    btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  }
+  function syncSound() {
+    var btn = document.getElementById('alr-sound-btn');
+    if (!btn) return;
+    var on = window.__ALR_SOUND_ENGINE__ ? window.__ALR_SOUND_ENGINE__.isEnabled() : localStorage.getItem('alr-sound-enabled') !== 'false';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('is-on', on);
+    btn.title = on ? 'Sound on' : 'Sound off';
+  }
 
-            function showMenu() {
-              if (hideTimer) clearTimeout(hideTimer);
-              menu.classList.add('alr-dropdown-open');
-            }
+  // One listener for the whole page, so it keeps working after page changes.
+  document.addEventListener('click', function(ev) {
+    var t = ev.target.closest ? ev.target : ev.target.parentElement;
+    if (!t) return;
+    if (t.closest('#alr-mobile-menu-btn')) {
+      var sb = document.querySelector('.sidebar.left');
+      setMenu(!(sb && sb.classList.contains('alr-mobile-open')));
+    } else if (t.closest('#alr-mobile-overlay') || t.closest('.alr-sb-item') || t.closest('.alr-mnav-item')) {
+      setMenu(false);
+    } else if (t.closest('#alr-theme-btn')) {
+      var real = document.querySelector('button.darkmode');
+      if (real) { real.click(); setTimeout(syncTheme, 50); }
+    } else if (t.closest('#alr-sound-btn')) {
+      if (window.__ALR_SOUND_ENGINE__) window.__ALR_SOUND_ENGINE__.toggle();
+      setTimeout(syncSound, 50);
+    }
+  });
+  document.addEventListener('keydown', function(ev) { if (ev.key === 'Escape') setMenu(false); });
 
-            function hideMenu() {
-              hideTimer = setTimeout(function() {
-                menu.classList.remove('alr-dropdown-open');
-              }, 100);
-            }
-
-            dropdown.addEventListener('mouseenter', showMenu);
-            dropdown.addEventListener('mouseleave', hideMenu);
-            menu.addEventListener('mouseenter', showMenu);
-            menu.addEventListener('mouseleave', hideMenu);
-          });
-
-          function openSidebar() {
-            sidebar = document.querySelector('.sidebar.left');
-            if (sidebar) sidebar.classList.add('alr-mobile-open');
-            if (overlay) overlay.classList.add('alr-mobile-overlay-open');
-            document.body.style.overflow = 'hidden';
-          }
-
-          function closeSidebar() {
-            sidebar = document.querySelector('.sidebar.left');
-            if (sidebar) sidebar.classList.remove('alr-mobile-open');
-            if (overlay) overlay.classList.remove('alr-mobile-overlay-open');
-            document.body.style.overflow = '';
-          }
-
-          if (menuBtn) {
-            menuBtn.onclick = function() {
-              var sb = document.querySelector('.sidebar.left');
-              if (sb && sb.classList.contains('alr-mobile-open')) {
-                closeSidebar();
-              } else {
-                openSidebar();
-              }
-            };
-          }
-
-          if (overlay) {
-            overlay.onclick = closeSidebar;
-          }
-
-          var sidebarLinks = document.querySelectorAll('.alr-sb-item');
-          sidebarLinks.forEach(function(link) {
-            link.addEventListener('click', closeSidebar);
-          });
-        }
-
-        document.addEventListener('DOMContentLoaded', initALRTopNav);
-        document.addEventListener('nav', initALRTopNav);
+  function init() { setMenu(false); syncTheme(); syncSound(); }
+  document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener('nav', init);
+  window.addEventListener('alr-sound-state-change', syncSound);
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['saved-theme'] });
+})();
       `}} />
     </>
   )

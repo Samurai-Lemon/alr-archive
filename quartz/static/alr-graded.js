@@ -722,7 +722,7 @@
     var box = document.getElementById('alr-cert');
     if (!box || !onCertPage()) return;
     var c = new URLSearchParams(location.search).get('c') || '';
-    if (!/[0-9]/.test(c)) { box.innerHTML = certMessage('Enter a cert number', 'Scan the QR on an ALR label, or add ?c= and the number to this page’s address.'); return; }
+    if (!/[0-9]/.test(c)) { box.innerHTML = certMessage('Enter a cert number', 'Scan the QR on an ALR label, or type the number above.'); return; }
     box.innerHTML = '<div class="alr-cert-loading">Looking up cert…</div>';
     client().then(function (sb) { return sb.rpc('get_cert', { c: c }); }).then(function (res) {
       if (res.error) throw res.error;

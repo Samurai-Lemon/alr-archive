@@ -82,7 +82,8 @@ const ALRLabelCreator: QuartzComponent = (_props: QuartzComponentProps) => {
               </div>
               <div class="alr-lc-rule"></div>
 
-              <div class="alr-lc-section-label">Report <span class="alr-lc-opt">optional · not printed on the label</span></div>
+              <details class="alr-lc-fold">
+              <summary>Report <span class="alr-lc-opt">optional, not printed</span></summary>
               <div class="alr-lc-field">
                 <div class="alr-lc-label">Date Graded</div>
                 <input class="alr-lc-input" id="alr-lc-rdate" type="date" />
@@ -111,7 +112,9 @@ const ALRLabelCreator: QuartzComponent = (_props: QuartzComponentProps) => {
                 <div class="alr-lc-label">Grader Notes</div>
                 <textarea class="alr-lc-input alr-lc-notes" id="alr-lc-rnotes" rows={3} maxlength={2000} placeholder="Anything worth noting about the card"></textarea>
               </div>
-              <div class="alr-lc-rule"></div>
+              </details>
+              <details class="alr-lc-fold">
+              <summary>Label colors</summary>
 
 
               <div id="alr-lc-colours-front">
@@ -196,6 +199,7 @@ const ALRLabelCreator: QuartzComponent = (_props: QuartzComponentProps) => {
                 </div>
               </div>
 
+              </details>
             </div>
 
             <div class="alr-lc-right">
@@ -373,6 +377,7 @@ const ALRLabelCreator: QuartzComponent = (_props: QuartzComponentProps) => {
         @media(max-width:700px){.alr-lc-body{grid-template-columns:1fr}.alr-lc-left{border-right:none;border-bottom:1px solid var(--alr-border);max-height:none}.alr-lc-banner-meta{align-items:flex-start}}
       ` }} />
 
+      <p class="alr-small alr-lc-find">Have a graded card already? <a href="/cert" class="internal">Look up its report</a></p>
     </div>
   )
 }

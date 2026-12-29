@@ -61,7 +61,7 @@ const ALRShopScript: QuartzComponent = () => {
       }
       html += '<div class="alr-shop-card-footer">';
       html += '<div class="alr-shop-card-price">' + price + '</div>';
-      html += '<a href="' + url + '" target="_blank" class="alr-shop-card-btn">Procure</a>';
+      html += '<a href="' + url + '" target="_blank" class="alr-shop-card-btn">Buy</a>';
       html += '</div>';
       html += '</div>';
       html += '</div>';

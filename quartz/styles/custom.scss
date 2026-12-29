@@ -1,3 +1,4 @@
+@use "sass:meta";
 @use "./base.scss";
 
 // ═══════════════════════════════════════════════════════════
@@ -3358,9 +3359,9 @@ $alr-osd-font: "VT323", var(--codeFont), monospace;
 }
 
 // Echo pages: sections read like tape chapters, with a waveform between them.
-#quartz-body .center:has(.alr-echo-hero) article { counter-reset: alr-tape; }
-#quartz-body .center:has(.alr-echo-hero) article > h2 { counter-increment: alr-tape; }
-#quartz-body .center:has(.alr-echo-hero) article > h2::before {
+#quartz-body .center:has(.alr-echo-hero:not(.alr-read)) article { counter-reset: alr-tape; }
+#quartz-body .center:has(.alr-echo-hero:not(.alr-read)) article > h2 { counter-increment: alr-tape; }
+#quartz-body .center:has(.alr-echo-hero:not(.alr-read)) article > h2::before {
   content: "▶ " counter(alr-tape, decimal-leading-zero);
   font-family: $alr-osd-font;
   font-weight: 400;
@@ -3370,7 +3371,7 @@ $alr-osd-font: "VT323", var(--codeFont), monospace;
   margin-right: 14px;
 }
 .alr-echo-tile dt .alr-sig { margin-left: 8px; }
-#quartz-body .center:has(.alr-echo-hero) article hr {
+#quartz-body .center:has(.alr-echo-hero:not(.alr-read)) article hr {
   height: 26px;
   border: none !important;
   margin: 40px 0;
@@ -4680,3 +4681,6 @@ h1.alr-bb-title { font-size: 26px !important; line-height: 1.15 !important; }
   .alr-bb .alr-bb-logo { top: 38px; right: 16px; }
   h1.alr-bb-title { font-size: 21px !important; }
 }
+
+// The 2027 layout: menus, page headings, home, lists and Apps. Loaded last, so it wins.
+@include meta.load-css("./redesign");

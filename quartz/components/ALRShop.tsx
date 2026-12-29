@@ -1,23 +1,16 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { BroadcastBanner } from "./broadcast/Banner"
+import { PageHead } from "./ALRIcon"
 
 const ALRShop: QuartzComponent = (_props: QuartzComponentProps) => {
   return (
     <div class="alr-shop">
 
-      <BroadcastBanner
-        key_="shop"
-        ch="CH 04"
-        eyebrow="ALR Initiative — Procurement Terminal"
-        title={["ALR Procurement"]}
-        sub="Official materials. All proceeds support archive operations."
-        status={["Procurement notice — Cycle 7", "3D prints · 7–14 cycles", "All other items · Standard"]}
-      />
+      <PageHead title="Shop" sub="Official ALR gear. Every order supports the Archive." />
 
       <div class="alr-shop-notice">
         <div class="alr-submit-notice-dot"></div>
         <div>
-          <div class="alr-submit-notice-title">PROCUREMENT NOTICE — CYCLE 7</div>
+          <div class="alr-submit-notice-title">Shipping</div>
           <div class="alr-submit-notice-text">3D Print orders are fulfilled manually and may require 7–14 cycles for delivery. All other items ship via standard distribution. Contact Archive Operations for bulk inquiries.</div>
         </div>
       </div>

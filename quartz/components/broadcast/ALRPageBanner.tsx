@@ -1,40 +1,48 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
-import { BroadcastBanner, BannerProps } from "./Banner"
+import { PageHead } from "../ALRIcon"
 
-// Full broadcast banner for content pages that open a section: About and the four Submit pages.
-// (The registries, Shop, Grading Terminal and Mods render theirs inside their own components.)
-// Channels: 00 About · 01 Echo Registry · 02 Reality Registry · 03 Submit · 04 Shop ·
-// 05 Grading Terminal · 06 reading pages · 07 Mods.
-
-const submit = (title: string[], format: string): Omit<BannerProps, "key_"> => ({
-  ch: "CH 03",
-  eyebrow: "ALR Initiative — Submissions",
-  title,
-  sub: "Send documentation to Archive Operations for review.",
-  status: ["Review queue · Open", `Format · ${format}`, "Cycle 7 · Archive Ops"],
-})
-
-export const PAGE_BANNERS: Record<string, Omit<BannerProps, "key_">> = {
-  About: {
-    ch: "CH 00",
-    eyebrow: "Archive of Lost Realities Initiative — Cycle 7",
-    title: ["What's Unwritten", "is not empty."],
-    sub: "A public overview of the Initiative and the archive.",
-    status: ["Reality collapse detected", "RCC-1 — Silent collapse", "Cycle 7 — Archive Operations"],
-  },
-  "Submit-Echo": submit(["Submit an Echo"], "Echo entry"),
-  "Submit-Reality": submit(["Submit a Reality", "Investigation Report"], "Reality report"),
-  "Submit-Equipment": submit(["Submit a Device"], "Device entry"),
-  "Submit-Organization": submit(["Submit an", "Organization"], "Organization entry"),
+// Headings for About and the four Submit pages. The Submit pages also get the type switcher.
+const SUBMIT: Record<string, string> = {
+  "Submit-Echo": "Echo",
+  "Submit-Reality": "Reality",
+  "Submit-Equipment": "Device",
+  "Submit-Organization": "Organization",
 }
 
-export const hasPageBanner = (slug: string) => slug in PAGE_BANNERS
+export const hasPageBanner = (slug: string) => slug === "About" || slug in SUBMIT
 
 const ALRPageBanner: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
   const slug = String(fileData.slug ?? "")
-  const cfg = PAGE_BANNERS[slug]
-  if (!cfg) return null
-  return <BroadcastBanner key_={slug} {...cfg} />
+  if (slug === "About")
+    return (
+      <div class="alr-echo-hero alr-read alr-read-plain">
+        <PageHead title="About" sub="A worldbuilding project written as a real archive. Everything in it is fiction." />
+        <nav class="alr-read-aside" aria-label="Where to go next">
+          <a class="alr-lcard internal" href="/Guide"><strong>Start with the guide</strong><span>Three short pages that explain the world</span></a>
+          <a class="alr-lcard internal" href="/Index/ECHO-Registry"><strong>Browse echoes</strong><span>Everything on record</span></a>
+          <a class="alr-lcard internal" href="/Foundations/ALR/ALR-Initiative"><strong>Meet the Initiative</strong><span>The people behind the record</span></a>
+        </nav>
+      </div>
+    )
+  if (!(slug in SUBMIT)) return null
+  return (
+    <div class="alr-echo-hero alr-read alr-read-plain">
+      <PageHead title="Submit an entry" sub="Written something that belongs in the Archive? Send it in. Everything is reviewed before it is added." />
+      <nav class="alr-seg alr-submit-types" aria-label="What are you submitting?">
+        {Object.entries(SUBMIT).map(([s, name]) => (
+          <a href={`/${s}`} class={`internal${s === slug ? " on" : ""}`} aria-current={s === slug ? "page" : undefined}>{name}</a>
+        ))}
+      </nav>
+      <aside class="alr-read-aside alr-submit-aside">
+        <h2>What happens next</h2>
+        <p>Archive Operations reads it. It may come back with changes. If it's approved, it joins the record.</p>
+        <h2>Not sure how to write it?</h2>
+        <p><a href="/Guide" class="internal">See the entry formats</a></p>
+        <h2>Follow your submission</h2>
+        <p><a href="/Account" class="internal">Open your account</a></p>
+      </aside>
+    </div>
+  )
 }
 
 ALRPageBanner.displayName = "ALRPageBanner"

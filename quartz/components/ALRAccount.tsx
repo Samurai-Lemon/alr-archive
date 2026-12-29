@@ -1,27 +1,16 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-
-const activeCycle = "7"
+import { Logo } from "./ALRIcon"
 
 const ALRAccount: QuartzComponent = (_props: QuartzComponentProps) => {
   return (
     <div class="alr-reg-root">
 
-      <div class="alr-reg-banner">
-        <div class="alr-reg-banner-meta">
-          <div class="alr-reg-banner-meta-item">ACCOUNT ACCESS</div>
-          <div class="alr-reg-banner-meta-item">CYCLE {activeCycle} · ARCHIVE OPS</div>
-        </div>
-        <div class="alr-reg-banner-eyebrow">ALR Initiative — Archive</div>
-        <div class="alr-reg-banner-title">Account</div>
-        <div class="alr-reg-banner-sub">
-          Log in to track your procurement orders, review your Archive submissions, and see badges
-          earned for your contributions.
-        </div>
-      </div>
-
       <div class="alr-reg-body">
 
         <div id="alr-account-auth">
+          <div class="alr-auth-form">
+          <h1 class="alr-ph-title">Log in</h1>
+          <p class="alr-ph-sub">Track your orders, submissions, graded cards and badges.</p>
           <div class="alr-reg-controls">
             <div class="alr-reg-filter-row">
               <button type="button" class="alr-reg-filter-btn alr-reg-filter-active" id="alr-account-tab-login">Log In</button>
@@ -72,6 +61,8 @@ const ALRAccount: QuartzComponent = (_props: QuartzComponentProps) => {
               <span class="alr-submit-hint" id="alr-account-signup-status">Use the same email you order under to have past orders linked automatically.</span>
             </div>
           </form>
+          </div>
+          <div class="alr-auth-logo"><Logo size={210} /></div>
         </div>
 
         <div id="alr-account-profile" style="display:none">

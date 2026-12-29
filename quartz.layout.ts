@@ -13,6 +13,9 @@ import ALRModFiles from "./quartz/components/mods/ALRModFiles"
 import ALRModsScript from "./quartz/components/mods/ALRModsScript"
 import ALRPageBanner, { hasPageBanner } from "./quartz/components/broadcast/ALRPageBanner"
 import ALRBroadcastScript from "./quartz/components/broadcast/ALRBroadcastScript"
+import ALRReading, { ALRDivisions, isReadingPage, isInitiativePage } from "./quartz/components/ALRReading"
+import ALRApps from "./quartz/components/ALRApps"
+import { ALRGuide, ALREquipment } from "./quartz/components/ALRHubs"
 import { GradedCardsScript, CertPage } from "./quartz/components/ALRGradedCards"
 
 const isHome = (page: any) => page.fileData.slug === "index" || page.fileData.slug === ""
@@ -28,6 +31,10 @@ const isCert = (page: any) => page.fileData.slug === "cert"
 const isAdmin = (page: any) => page.fileData.slug === "Admin"
 const isMod = (page: any) => page.fileData.frontmatter?.type === "mod"
 const isModsIndex = (page: any) => page.fileData.slug === "Mods/index"
+const isApps = (page: any) => page.fileData.slug === "Apps"
+const isGuide = (page: any) => page.fileData.slug === "Guide"
+const isEquipment = (page: any) => page.fileData.slug === "Equipment/index"
+const isHub = (page: any) => isApps(page) || isGuide(page) || isEquipment(page)
 const isBannerPage = (page: any) => hasPageBanner(String(page.fileData.slug ?? ""))
 
 export const sharedPageComponents: SharedLayout = {
@@ -52,6 +59,10 @@ export const sharedPageComponents: SharedLayout = {
     Component.ALRReadingProgress(),
     Component.ALRSubmitWizard(),
     Component.ConditionalRender({
+      component: ALRDivisions(),
+      condition: isInitiativePage,
+    }),
+    Component.ConditionalRender({
       component: ALREchoPager(),
       condition: isEcho,
     }),
@@ -62,7 +73,6 @@ export const sharedPageComponents: SharedLayout = {
     ALRModsScript(),
     ALRBroadcastScript(),
     ALRSponsorSlot(),
-    Component.ALRFollowBanner(),
   ],
   footer: Component.Footer({
     links: {},
@@ -73,7 +83,11 @@ export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
       component: Component.ALRBanner(),
-      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isOrdo(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isBannerPage(page),
+      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isOrdo(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page) && !isReadingPage(page) && !isBannerPage(page),
+    }),
+    Component.ConditionalRender({
+      component: ALRReading(),
+      condition: isReadingPage,
     }),
     Component.ConditionalRender({
       component: ALRPageBanner(),
@@ -131,6 +145,14 @@ export const defaultContentPageLayout: PageLayout = {
       component: Component.ALRAdmin(),
       condition: isAdmin,
     }),
+    Component.ConditionalRender({
+      component: ALRApps(),
+      condition: isApps,
+    }),
+    Component.ConditionalRender({
+      component: ALRGuide(),
+      condition: isGuide,
+    }),
   ],
   left: [
     Component.ALRSidebar(),
@@ -143,7 +165,11 @@ export const defaultListPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
       component: Component.ALRBanner(),
-      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isOrdo(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isBannerPage(page),
+      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isOrdo(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page) && !isReadingPage(page) && !isBannerPage(page),
+    }),
+    Component.ConditionalRender({
+      component: ALRReading(),
+      condition: isReadingPage,
     }),
     Component.ConditionalRender({
       component: ALRPageBanner(),
@@ -186,12 +212,16 @@ export const defaultListPageLayout: PageLayout = {
       condition: isModsIndex,
     }),
     Component.ConditionalRender({
+      component: ALREquipment(),
+      condition: isEquipment,
+    }),
+    Component.ConditionalRender({
       component: Component.ArticleTitle(),
-      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page),
+      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page),
     }),
     Component.ConditionalRender({
       component: Component.ContentMeta(),
-      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page),
+      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page),
     }),
   ],
   left: [

@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { PageHead } from "./ALRIcon"
 import { QuartzComponent, QuartzComponentConstructor } from "./types"
 import { readFileSync } from "fs"
 import { createHash } from "crypto"
@@ -17,7 +18,7 @@ try {
 const CSS = `
 /* cert page */
 body[data-slug="cert"] h1.article-title, body[data-slug="cert"] p.content-meta, body[data-slug="cert"] .breadcrumb-container { display: none !important; }
-.alr-cert-wrap { max-width: 760px; margin: 8px auto 32px; }
+.alr-cert-wrap { margin: 0 0 32px; }
 .alr-cert-card { background: var(--alr-surface); border: 1px solid var(--alr-border); border-radius: var(--alr-r-lg); padding: clamp(18px, 4vw, 30px); }
 .alr-cert-empty h2 { margin: 8px 0 6px; font-size: 22px; }
 .alr-cert-empty p { margin: 0; color: var(--alr-text-2); }
@@ -109,6 +110,13 @@ ALRGradedCardsScript.displayName = "ALRGradedCardsScript"
 
 export const ALRCertPage: QuartzComponent = () => (
   <div class="alr-cert-wrap">
+    <div class="alr-ph-row">
+      <PageHead title="Grading report" sub="Scan the QR code on a label, or enter its cert number." crumbs={[{ label: "Card grading", href: "/label-creator" }]} />
+      <form class="alr-cert-find" action="/cert" method="get" data-router-ignore>
+        <input name="c" class="alr-acc-input" placeholder="0000-ALR" aria-label="Cert number" required />
+        <button type="submit" class="alr-btn alr-btn-pri">Look up</button>
+      </form>
+    </div>
     <div id="alr-cert"><div class="alr-cert-loading">Looking up cert…</div></div>
   </div>
 )
