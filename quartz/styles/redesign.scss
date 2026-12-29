@@ -378,8 +378,8 @@ div.page-header .popover-hint .alr-read h1.alr-echo-hero-title { display: block 
   .alr-read-img { border-radius: 16px 16px 0 0 !important; }
 }
 
-// Echo stability (ALRStability.tsx): class cards, then the rest of the note folded up.
-#quartz-body .center:has(.alr-stability) > article.popover-hint { display: none !important; }
+// Classification pages (ALRClassification.tsx): level cards, then the rest of the note folded up.
+#quartz-body .center:has(.alr-classes) > article.popover-hint { display: none !important; }
 .alr-levels { display: flex; flex-direction: column; gap: 16px; }
 .alr-level {
   display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 14px 28px; padding: 28px 30px; box-sizing: border-box; scroll-margin-top: 90px;
@@ -389,6 +389,8 @@ div.page-header .popover-hint .alr-read h1.alr-echo-hero-title { display: block 
   p { margin: 0 0 8px; color: var(--alr-text-2); line-height: 1.55; }
   p.alr-level-lead { font-size: 17px; color: var(--alr-text); }
 }
+.alr-level-art { display: block; height: 66px; width: 118px; color: var(--alr-accent); }
+.alr-level-links > span { color: var(--alr-muted); }
 .alr-level-id > span:last-child { font-size: 14px; color: var(--alr-muted); }
 .alr-level-bars {
   display: flex; align-items: flex-end; gap: 7px; height: 66px;
