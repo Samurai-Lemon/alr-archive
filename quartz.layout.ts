@@ -14,6 +14,7 @@ import ALRModsScript from "./quartz/components/mods/ALRModsScript"
 import ALRPageBanner, { hasPageBanner } from "./quartz/components/broadcast/ALRPageBanner"
 import ALRBroadcastScript from "./quartz/components/broadcast/ALRBroadcastScript"
 import ALRReading, { ALRDivisions, isReadingPage, isInitiativePage } from "./quartz/components/ALRReading"
+import ALRStability, { isStabilityPage } from "./quartz/components/ALRStability"
 import ALRApps from "./quartz/components/ALRApps"
 import { ALRGuide, ALREquipment } from "./quartz/components/ALRHubs"
 import { GradedCardsScript, CertPage } from "./quartz/components/ALRGradedCards"
@@ -87,7 +88,11 @@ export const defaultContentPageLayout: PageLayout = {
     }),
     Component.ConditionalRender({
       component: ALRReading(),
-      condition: isReadingPage,
+      condition: (page) => isReadingPage(page) && !isStabilityPage(page),
+    }),
+    Component.ConditionalRender({
+      component: ALRStability(),
+      condition: isStabilityPage,
     }),
     Component.ConditionalRender({
       component: ALRPageBanner(),
@@ -169,7 +174,7 @@ export const defaultListPageLayout: PageLayout = {
     }),
     Component.ConditionalRender({
       component: ALRReading(),
-      condition: isReadingPage,
+      condition: (page) => isReadingPage(page) && !isStabilityPage(page),
     }),
     Component.ConditionalRender({
       component: ALRPageBanner(),

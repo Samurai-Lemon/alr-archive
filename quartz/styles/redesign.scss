@@ -378,6 +378,37 @@ div.page-header .popover-hint .alr-read h1.alr-echo-hero-title { display: block 
   .alr-read-img { border-radius: 16px 16px 0 0 !important; }
 }
 
+// Echo stability (ALRStability.tsx): class cards, then the rest of the note folded up.
+#quartz-body .center:has(.alr-stability) > article.popover-hint { display: none !important; }
+.alr-levels { display: flex; flex-direction: column; gap: 16px; }
+.alr-level {
+  display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 14px 28px; padding: 28px 30px; box-sizing: border-box; scroll-margin-top: 90px;
+  border: 1px solid var(--alr-border); border-radius: var(--alr-r-md); background: var(--alr-surface);
+  @each $n in 1, 2, 3, 4 { &.alr-level-s#{$n} { --lv: var(--alr-s#{$n}); } }
+  h2 { margin: 18px 0 2px !important; font-size: 21px !important; font-weight: 600 !important; letter-spacing: -.02em; color: var(--alr-text) !important; }
+  p { margin: 0 0 8px; color: var(--alr-text-2); line-height: 1.55; }
+  p.alr-level-lead { font-size: 17px; color: var(--alr-text); }
+}
+.alr-level-id > span:last-child { font-size: 14px; color: var(--alr-muted); }
+.alr-level-bars {
+  display: flex; align-items: flex-end; gap: 7px; height: 66px;
+  i { width: 24px; border-radius: 4px; background: var(--lv); opacity: .18; &.on { opacity: 1; } }
+  @each $n, $h in (1: 24px, 2: 38px, 3: 52px, 4: 66px) { i:nth-child(#{$n}) { height: $h; } }
+}
+.alr-level-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 15px; }
+.alr-level-more { margin-top: 18px; > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; font-weight: 500; color: var(--alr-muted); cursor: pointer; list-style: none; &:hover { color: var(--alr-text); } } }
+.alr-folds > details { scroll-margin-top: 90px; & + details { border-top: 1px solid var(--alr-border); } > summary { display: flex; align-items: center; min-height: 58px; padding: 0 22px; font-size: 16px; font-weight: 600; color: var(--alr-text); cursor: pointer; list-style: none; &:hover { background: var(--alr-hover); } } > .alr-fold-text { padding: 4px 22px 22px; } }
+.alr-level-more > summary, .alr-folds > details > summary {
+  &::-webkit-details-marker { display: none; }
+  &::after { content: "›"; font-size: 20px; line-height: 1; font-weight: 400; color: var(--alr-muted); transition: transform .15s ease; }
+}
+.alr-folds > details > summary::after { margin-left: auto; }
+:is(.alr-level-more, .alr-folds > details)[open] > summary::after { transform: rotate(90deg); }
+.alr-level-more > .alr-fold-text { margin-top: 10px; }
+.alr-fold-text { max-width: 720px; line-height: 1.7; color: var(--alr-text-2); > p { margin: 0 0 16px; line-height: 1.7; } > :last-child { margin-bottom: 0; } strong { color: var(--alr-text); } }
+.alr-cards-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+@media (max-width: 800px) { .alr-level { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; } }
+
 // ─── 9 FORMS AND ACCOUNT ──────────────────────────────────
 .alr-submit-types { margin: 0 0 24px; }
 
