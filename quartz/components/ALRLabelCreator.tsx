@@ -222,20 +222,19 @@ const ALRLabelCreator: QuartzComponent = (_props: QuartzComponentProps) => {
         </div>
       </div>
 
-      {/* Desktop app download (links filled from the latest GitHub release by the label script) */}
+      {/* Desktop app download (version and size filled in from the latest GitHub release by the label script) */}
       <div class="alr-lc-desk" id="alr-lc-desk">
         <img class="alr-lc-desk-icon" src="/static/app/icon-192.png" alt="" width="56" height="56" />
         <div class="alr-lc-desk-txt">
           <div class="alr-lc-desk-eb" id="alr-lc-desk-eb">DESKTOP APP</div>
-          <div class="alr-lc-desk-title">G.R.A.C.E. for Mac &amp; Windows</div>
+          <div class="alr-lc-desk-title">G.R.A.C.E. for Windows</div>
           <div class="alr-lc-desk-desc">The same Grading Terminal as its own app. Works offline and saves labels straight into a folder you choose.</div>
         </div>
         <div class="alr-lc-desk-act">
-          <a class="alr-lc-desk-btn" id="alr-lc-desk-main" href="https://github.com/Samurai-Lemon/alr-grading-app/releases/latest" target="_blank" rel="noopener">Download the desktop app</a>
-          <div class="alr-lc-desk-sub" id="alr-lc-desk-sub">Mac and Windows</div>
-          <div class="alr-lc-desk-oth" id="alr-lc-desk-oth"><a href="https://github.com/Samurai-Lemon/alr-grading-app/releases/latest" target="_blank" rel="noopener">All versions ↗</a></div>
+          <a class="alr-lc-desk-btn" id="alr-lc-desk-main" href="https://github.com/Samurai-Lemon/alr-grading-app/releases/latest/download/GRACE-windows-setup.exe" rel="noopener">Download for Windows</a>
+          <div class="alr-lc-desk-sub" id="alr-lc-desk-sub">Windows 10 and 11 · installer</div>
         </div>
-        <div class="alr-lc-desk-note">Not code-signed yet · Mac: open once, then System Settings › Privacy &amp; Security › Open Anyway · Windows: More info › Run anyway</div>
+        <div class="alr-lc-desk-note">Not code-signed yet, so Windows asks once: choose More info, then Run anyway</div>
       </div>
 
       <style dangerouslySetInnerHTML={{ __html: `

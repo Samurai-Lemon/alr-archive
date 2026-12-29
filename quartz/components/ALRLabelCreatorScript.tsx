@@ -859,17 +859,13 @@ const ALRLabelCreatorScript: QuartzComponent = () => {
     }
   }
 
-  // ── Desktop app download strip: the big button matches the visitor's computer; links,
-  //    version and sizes come from the latest GitHub release (cached for 5 minutes). ──
+  // ── Desktop app download strip: Windows only; the
+  //    version and size come from the latest GitHub release (cached for 5 minutes). ──
   var APP_REPO = 'Samurai-Lemon/alr-grading-app';
-  var APPLE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.5.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM13.9 4.9c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>';
   var WIN_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4.5 10 3.4v7.8H2zm9-1.2L22 2v9.2H11zM2 12.2h8V20l-8-1.1zm9 0h11V22l-11-1.5z"/></svg>';
-  function visitorOS() {
-    var ua = navigator.userAgent || '', pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-    if (/iPhone|iPad|iPod|Android/i.test(ua) || (/Mac/i.test(pf) && navigator.maxTouchPoints > 1)) return 'mobile';
-    if (/Win/i.test(pf) || /Windows/i.test(ua)) return 'win';
-    if (/Mac/i.test(pf) || /Mac OS X/i.test(ua)) return 'mac';
-    return 'other';
+  function onPhone() {
+    var pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || (/Mac/i.test(pf) && navigator.maxTouchPoints > 1);
   }
   function latestRelease() {
     var KEY = 'alr-app-release';
@@ -885,31 +881,17 @@ const ALRLabelCreatorScript: QuartzComponent = () => {
   function setupDesk() {
     var box = g('alr-lc-desk');
     if (!box) return;
-    var os = visitorOS(), main = g('alr-lc-desk-main'), sub = g('alr-lc-desk-sub'), oth = g('alr-lc-desk-oth'), eb = g('alr-lc-desk-eb');
-    box.classList.toggle('is-mobile', os === 'mobile');
-    if (os === 'mobile') { if (main) main.textContent = 'Desktop app for Mac & Windows ↗'; return; }
-    // The buttons always point at fixed-name files on the latest release, so they download
-    // straight away even when GitHub's API can't be reached (it limits requests per hour).
-    // The API is only used to show the version number and file size.
-    var DL = 'https://github.com/' + APP_REPO + '/releases/latest/download/';
-    var ARM = DL + 'GRACE-mac-apple-silicon.dmg', INTEL = DL + 'GRACE-mac-intel.dmg', EXE = DL + 'GRACE-windows-setup.exe';
-    var all = '<a href="https://github.com/' + APP_REPO + '/releases/latest" target="_blank" rel="noopener">All versions ↗</a>';
-    var win = os === 'win';
-    main.removeAttribute('target');
-    if (win) {
-      main.href = EXE; main.innerHTML = WIN_SVG + ' Download for Windows';
-      sub.textContent = 'Windows 10 and 11 · installer';
-      oth.innerHTML = '<a href="' + ARM + '">' + APPLE_SVG + ' Mac (Apple Silicon)</a><a href="' + INTEL + '">Intel Mac</a>' + all;
-    } else {
-      // Browsers can't tell Apple Silicon from Intel, so Macs (and anyone else) get Apple Silicon first.
-      main.href = ARM; main.innerHTML = APPLE_SVG + ' Download for Mac';
-      sub.textContent = 'Apple Silicon (M1 and later)';
-      oth.innerHTML = '<a href="' + INTEL + '">Intel Mac</a><a href="' + EXE + '">' + WIN_SVG + ' Windows</a>' + all;
-    }
+    var main = g('alr-lc-desk-main'), sub = g('alr-lc-desk-sub'), eb = g('alr-lc-desk-eb');
+    var phone = onPhone();
+    box.classList.toggle('is-mobile', phone);
+    if (phone) { main.textContent = 'See the Windows app'; main.href = '/Apps#grace'; return; }
+    // The button is a fixed-name file on the latest release, so it works even when GitHub's API
+    // can't be reached. The API is only used to show the version number and file size.
+    main.innerHTML = WIN_SVG + ' Download for Windows';
     latestRelease().then(function(r) {
-      function size(re) { for (var i = 0; i < r.assets.length; i++) if (re.test(r.assets[i].n)) return ' · ' + (Math.round(r.assets[i].s / 104857.6) / 10) + ' MB'; return ''; }
+      var exe = r.assets.filter(function(a) { return /GRACE-windows-setup\.exe$/.test(a.n); })[0];
       if (eb) eb.textContent = 'DESKTOP APP · ' + r.tag;
-      sub.textContent = win ? 'Windows 10 and 11 · installer' + size(/GRACE-windows-setup\.exe$/) : 'Apple Silicon (M1 and later)' + size(/GRACE-mac-apple-silicon\.dmg$/);
+      if (exe) sub.textContent = 'Windows 10 and 11 · installer · ' + (Math.round(exe.s / 104857.6) / 10) + ' MB';
     }).catch(function() { /* links already work; just no version number */ });
   }
 

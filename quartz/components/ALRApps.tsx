@@ -17,8 +17,6 @@ type App = {
   note: string
 }
 
-const GRACE = "https://github.com/Samurai-Lemon/alr-grading-app/releases/latest/download/"
-
 const APPS: App[] = [
   {
     id: "mira",
@@ -40,12 +38,8 @@ const APPS: App[] = [
     points: ["Estimates what PSA, TAG, Beckett and CGC would likely give", "Makes labels at exact slab size, ready for Cricut", "Works offline and saves into a folder you choose"],
     shot: "/static/apps/grace.jpg",
     shotAlt: "The G.R.A.C.E. window with a grading label in the Label Creator",
-    downloads: [
-      { label: "Windows", href: GRACE + "GRACE-windows-setup.exe" },
-      { label: "Mac (Apple silicon)", href: GRACE + "GRACE-mac-apple-silicon.dmg" },
-      { label: "Mac (Intel)", href: GRACE + "GRACE-mac-intel.dmg" },
-    ],
-    note: "For Windows and Mac, about 13 MB. Estimates only: not affiliated with PSA, TAG, Beckett or CGC.",
+    downloads: [{ label: "Download for Windows", href: "https://github.com/Samurai-Lemon/alr-grading-app/releases/latest/download/GRACE-windows-setup.exe" }],
+    note: "For Windows, about 12 MB. Estimates only: not affiliated with PSA, TAG, Beckett or CGC.",
   },
   {
     id: "tessa",
@@ -56,10 +50,10 @@ const APPS: App[] = [
     shot: "/static/apps/tessa.jpg",
     shotAlt: "The T.E.S.S.A. start screen asking who is at the table",
     // Its releases are in a private repo, so visitors can't download them yet. Once there is a
-    // public one, add Windows / Mac Apple silicon / Mac Intel links here.
+    // public one, add the Windows link here.
     downloads: [],
     soon: "Download coming soon",
-    note: "For Windows and Mac.",
+    note: "For Windows.",
   },
   {
     id: "studio",
@@ -77,7 +71,7 @@ const APPS: App[] = [
 
 const ALRApps: QuartzComponent = () => (
   <div class="alr-list-page alr-apps">
-    <PageHead title="Apps" sub="Desktop tools from the ALR Initiative. Free to download." />
+    <PageHead title="Apps" sub="Windows apps from the ALR Initiative. Free to download." />
     <div class="alr-apps-list">
       {APPS.map((a) => (
         <article class="alr-app" id={a.id}>
@@ -102,16 +96,9 @@ const ALRApps: QuartzComponent = () => (
 
     <section>
       <div class="alr-sec-head"><h2>The first time you open one</h2></div>
-      <p class="alr-apps-lead">The apps aren't code-signed yet, so your computer asks once before it opens them.</p>
-      <div class="alr-cards alr-cards-2">
-        <div class="alr-steps">
-          <h3>Windows</h3>
-          <ol><li>Open the installer.</li><li>Choose <strong>More info</strong>.</li><li>Choose <strong>Run anyway</strong>.</li></ol>
-        </div>
-        <div class="alr-steps">
-          <h3>Mac</h3>
-          <ol><li>Drag the app into Applications and open it.</li><li>Choose <strong>Done</strong> on the warning.</li><li>Go to System Settings, then Privacy &amp; Security, and choose <strong>Open Anyway</strong>.</li></ol>
-        </div>
+      <p class="alr-apps-lead">The apps aren't code-signed yet, so Windows asks once before it opens them.</p>
+      <div class="alr-steps">
+        <ol><li>Open the installer.</li><li>Choose <strong>More info</strong>.</li><li>Choose <strong>Run anyway</strong>.</li></ol>
       </div>
     </section>
 
