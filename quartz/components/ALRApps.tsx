@@ -3,7 +3,7 @@ import { Icon, PageHead } from "./ALRIcon"
 
 // The Apps page. To add an app or a new version, edit APPS. `downloads` left empty shows the
 // `soon` label instead of buttons.
-// A.L.I.C.E. isn't public, and G.R.A.C.E. lives on the Label Creator page, so neither is listed.
+// A.L.I.C.E. isn't public, so it isn't listed. G.R.A.C.E. is also offered on the Label Creator page.
 type App = {
   id: string
   name: string
@@ -17,6 +17,8 @@ type App = {
   note: string
 }
 
+const GRACE = "https://github.com/Samurai-Lemon/alr-grading-app/releases/latest/download/"
+
 const APPS: App[] = [
   {
     id: "mira",
@@ -29,6 +31,21 @@ const APPS: App[] = [
     // "latest" always points at the newest release, so this link never needs changing.
     downloads: [{ label: "Download for Windows", href: "https://github.com/Samurai-Lemon/alr-echo-releases/releases/latest/download/MIRA-windows-setup.exe" }],
     note: "For Windows, about 23 MB. Updates itself.",
+  },
+  {
+    id: "grace",
+    name: "G.R.A.C.E.",
+    long: "Grading Registry for Archived Card Evaluation",
+    text: "Pre-grade your cards from a photo, and make print-ready ALR labels for the ones you slab.",
+    points: ["Estimates what PSA, TAG, Beckett and CGC would likely give", "Makes labels at exact slab size, ready for Cricut", "Works offline and saves into a folder you choose"],
+    shot: "/static/apps/grace.jpg",
+    shotAlt: "The G.R.A.C.E. window with a grading label in the Label Creator",
+    downloads: [
+      { label: "Windows", href: GRACE + "GRACE-windows-setup.exe" },
+      { label: "Mac (Apple silicon)", href: GRACE + "GRACE-mac-apple-silicon.dmg" },
+      { label: "Mac (Intel)", href: GRACE + "GRACE-mac-intel.dmg" },
+    ],
+    note: "For Windows and Mac, about 13 MB. Estimates only: not affiliated with PSA, TAG, Beckett or CGC.",
   },
   {
     id: "tessa",
