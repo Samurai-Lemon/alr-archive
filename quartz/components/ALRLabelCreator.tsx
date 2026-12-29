@@ -223,7 +223,7 @@ const ALRLabelCreator: QuartzComponent = (_props: QuartzComponentProps) => {
         <img class="alr-lc-desk-icon" src="/static/app/icon-192.png" alt="" width="56" height="56" />
         <div class="alr-lc-desk-txt">
           <div class="alr-lc-desk-eb" id="alr-lc-desk-eb">DESKTOP APP</div>
-          <div class="alr-lc-desk-title">ALR Grading for Mac &amp; Windows</div>
+          <div class="alr-lc-desk-title">G.R.A.C.E. for Mac &amp; Windows</div>
           <div class="alr-lc-desk-desc">The same Grading Terminal as its own app. Works offline and saves labels straight into a folder you choose.</div>
         </div>
         <div class="alr-lc-desk-act">

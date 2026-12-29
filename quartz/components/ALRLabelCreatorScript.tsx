@@ -316,7 +316,7 @@ const ALRLabelCreatorScript: QuartzComponent = () => {
   // ── Cricut export. Design Space ignores a PNG's DPI (it counts 72 pixels per inch) and can't
   //    use text inside an SVG, so this makes a vector SVG with every letter turned into a shape,
   //    sized in px at 72 per inch: it lands at true size and stays sharp. ──
-  // The ALR Grading desktop app reuses this script; it sets ALR_ASSETS (bundled font and
+  // The G.R.A.C.E. desktop app reuses this script; it sets ALR_ASSETS (bundled font and
   // opentype.js locations) and ALR_SAVE (writes the file to the chosen folder).
   var ASSETS = window.ALR_ASSETS || {};
   var OT_URL = ASSETS.opentype || 'https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js';
@@ -892,7 +892,7 @@ const ALRLabelCreatorScript: QuartzComponent = () => {
     // straight away even when GitHub's API can't be reached (it limits requests per hour).
     // The API is only used to show the version number and file size.
     var DL = 'https://github.com/' + APP_REPO + '/releases/latest/download/';
-    var ARM = DL + 'ALR-Grading-mac-apple-silicon.dmg', INTEL = DL + 'ALR-Grading-mac-intel.dmg', EXE = DL + 'ALR-Grading-windows-setup.exe';
+    var ARM = DL + 'GRACE-mac-apple-silicon.dmg', INTEL = DL + 'GRACE-mac-intel.dmg', EXE = DL + 'GRACE-windows-setup.exe';
     var all = '<a href="https://github.com/' + APP_REPO + '/releases/latest" target="_blank" rel="noopener">All versions ↗</a>';
     var win = os === 'win';
     main.removeAttribute('target');
@@ -909,7 +909,7 @@ const ALRLabelCreatorScript: QuartzComponent = () => {
     latestRelease().then(function(r) {
       function size(re) { for (var i = 0; i < r.assets.length; i++) if (re.test(r.assets[i].n)) return ' · ' + (Math.round(r.assets[i].s / 104857.6) / 10) + ' MB'; return ''; }
       if (eb) eb.textContent = 'DESKTOP APP · ' + r.tag;
-      sub.textContent = win ? 'Windows 10 and 11 · installer' + size(/ALR-Grading-windows-setup\.exe$/) : 'Apple Silicon (M1 and later)' + size(/ALR-Grading-mac-apple-silicon\.dmg$/);
+      sub.textContent = win ? 'Windows 10 and 11 · installer' + size(/GRACE-windows-setup\.exe$/) : 'Apple Silicon (M1 and later)' + size(/GRACE-mac-apple-silicon\.dmg$/);
     }).catch(function() { /* links already work; just no version number */ });
   }
 
