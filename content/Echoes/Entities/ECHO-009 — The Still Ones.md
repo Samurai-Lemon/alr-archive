@@ -43,7 +43,7 @@ Under closer approach — within approximately four to five meters — a behavio
 At this range, subjects have been documented performing one or more of the following:
 
 - Maintaining fixed eye contact for intervals ranging from several seconds to several minutes without blinking, facial expression, or any additional movement.
-- Producing low, non-repetitive vocalizations without opening the mouth. Audio capture via [[ECHO Scanner Unit]] has classified these as consistent with conversational register but below the threshold of intelligibility.
+- Producing low, non-repetitive vocalizations without opening the mouth. Audio capture via [[Echo Scanner Unit|ECHO Scanner Unit]] has classified these as consistent with conversational register but below the threshold of intelligibility.
 - Raising one hand to approximately chest height and holding the position for the duration of the encounter before lowering it again, slowly, without variation.
 - Standing at a distance that remains constant regardless of investigator movement — neither closing nor increasing — as though the interval itself is being maintained rather than the position.
 
@@ -67,7 +67,7 @@ The Still Ones have been documented across a wide geographic distribution within
 
 Their distribution does not correspond to any mapped feature of the collapse zone — neither to former population centers, infrastructure, nor to identified points of civilizational significance. Current analysis has not produced a satisfactory model for their placement.
 
-Entities do not appear to originate from fixed locations. Repeated surveys of documented encounter sites have not produced subsequent observations at the same coordinates, suggesting movement over longer intervals than standard observation windows cover. Long-duration passive monitoring via stationary [[ECHO Scanner Unit]] deployment has recorded entities entering and leaving monitored areas at irregular intervals without identifiable pattern.
+Entities do not appear to originate from fixed locations. Repeated surveys of documented encounter sites have not produced subsequent observations at the same coordinates, suggesting movement over longer intervals than standard observation windows cover. Long-duration passive monitoring via stationary [[Echo Scanner Unit|ECHO Scanner Unit]] deployment has recorded entities entering and leaving monitored areas at irregular intervals without identifiable pattern.
 
 There is no documented evidence of ECHO-009 entities interacting with one another, with the collapse environment, or with other identified Echo phenomena within R-031.
 
@@ -100,6 +100,6 @@ The Still Ones do not account for that population in terms of number. R-031 show
 > [!abstract] Archive Reference
 > This entry is part of the [[Echoes]] catalog maintained by the [[ALR Initiative]] within [[The Archive]].
 > 
-> **Related Entries:** [[Reality Investigation Report — R-031]] · [[ECHO-001 — The Watchers]] · [[ECHO-002 — Dreamwalker]]
-> **Devices Referenced:** [[ECHO Scanner Unit]] · [[Lastlight]]
+> **Related Entries:** Reality Investigation Report — R-031 · [[ECHO-001-The Watchers|ECHO-001 — The Watchers]] · [[ECHO-002 — Dreamwalker]]
+> **Devices Referenced:** [[Echo Scanner Unit|ECHO Scanner Unit]] · [[Lastlight Recorder|Lastlight]]
 > **See Also:** [[Echo Classification (EC)]] · [[Echo Stability Classification (ESC)]]

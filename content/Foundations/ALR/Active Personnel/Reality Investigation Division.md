@@ -55,7 +55,7 @@ Current division personnel include:
 
 ## Methods and Equipment
 
-The Reality Investigation Division conducts field operations using equipment developed and maintained by the [[Device Development Bureau]]. Standard field equipment includes the [[ECHO Scanner Unit]], used for anomaly detection and preliminary characterization, and the [[Lastlight]] recording system, used to capture environmental and observational data from investigation sites for archival purposes.
+The Reality Investigation Division conducts field operations using equipment developed and maintained by the [[Device Development Bureau]]. Standard field equipment includes the [[Echo Scanner Unit|ECHO Scanner Unit]], used for anomaly detection and preliminary characterization, and the [[Lastlight Recorder|Lastlight]] recording system, used to capture environmental and observational data from investigation sites for archival purposes.
 
 Field operations follow documented investigation protocols that specify approach procedures, documentation standards, proximity guidelines for anomalies of different stability classifications, and post-investigation review requirements. Protocols are reviewed and updated by the division in coordination with the [[Echo Research Division]] and the [[Device Development Bureau]] as new investigation data becomes available.
 

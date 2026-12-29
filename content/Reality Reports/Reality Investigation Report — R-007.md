@@ -35,7 +35,7 @@ Investigators are advised that the navigability of R-007 is, in itself, disorien
 
 Environments following collapse events are expected to show progressive degradation — materials failing, systems running down, the physical world registering the absence of the people who maintained it. R-007 does not adequately register this absence. Thresholds are worn smooth in the pattern of long use. Handrails carry a polish that does not come from weather. Chairs throughout surveyed interiors are angled in ways that suggest recent occupancy — angled toward windows, toward tables, toward doors — in positions that feel chosen rather than abandoned.
 
-The [[ECHO Scanner Unit]] has returned no anomalous entity readings in any of these spaces.
+The [[Echo Scanner Unit|ECHO Scanner Unit]] has returned no anomalous entity readings in any of these spaces.
 
 The wear is old. The positions are specific. The spaces feel, to investigators who have spent more than a few hours inside them, like rooms that someone has just left. Not decades ago. Recently. The feeling does not diminish with familiarity. Several investigators have reported that it intensifies.
 
@@ -57,7 +57,7 @@ The records end. They do not explain their ending. The final entries are indisti
 
 ## Echo Manifestations
 
-[[ECHO-031]] — Those Who Sleep is the sole Echo formally registered as endemic to R-007. Full documentation is maintained as a separate entry within the [[ECHOES]] catalog.
+[[ECHO-031 — Those Who Sleep|ECHO-031]] — Those Who Sleep is the sole Echo formally registered as endemic to R-007. Full documentation is maintained as a separate entry within the [[ECHOES]] catalog.
 
 The presence of ECHO-031 at R-007 is considered significant to the Silent Collapse classification. Those Who Sleep are associated with environments in which the boundary between ongoing existence and cessation was not experienced as a threshold — environments in which the end arrived, if it arrived at all, as an extension of something already ordinary. The prevalence of ECHO-031 manifestation across R-007 survey sites is consistent with a population that did not experience its ending as an ending.
 
@@ -81,7 +81,7 @@ There was not.
 
 ## Lastlight Recording
 
-A [[Lastlight]] recording was conducted at the primary survey site, designated R-007-C — a civic records building in the largest surveyed settlement.
+A [[Lastlight Recorder|Lastlight]] recording was conducted at the primary survey site, designated R-007-C — a civic records building in the largest surveyed settlement.
 
 The recording captures approximately four hours of interior ambient conditions. For the first three hours and forty minutes, the recording is unremarkable. Ambient sound is consistent with an unoccupied interior in a low-wind weather period. No anomalous readings. No instrumentation irregularities.
 
@@ -100,7 +100,7 @@ The full recording is preserved within [[The Archive]]. The interval in question
 ## Notes
 
 > [!note]- Archive Note — Records Management — L. Dray, Archive Operations
-> The RCC-1 designation for R-007 was ratified without significant dispute. Silent Collapse classification is appropriate where no precipitating event is recoverable and no awareness of collapse is detectable in surviving records — both conditions are met here comprehensively. The acoustic anomaly documented across surveyed interior spaces is pending formal classification review and will be registered as an independent Echo entry if criteria are met. Cross-reference with [[ECHO-031]] is recommended for full context on the Echo manifestation profile associated with R-007. The Lastlight recording anomaly at timestamp 3:41:08 has been flagged for priority attention by the [[Echo Research Division]]. Several investigators who completed extended archive engagement during survey have been referred for standard post-assignment review. The referrals are precautionary. No formal concern has been raised.
+> The RCC-1 designation for R-007 was ratified without significant dispute. Silent Collapse classification is appropriate where no precipitating event is recoverable and no awareness of collapse is detectable in surviving records — both conditions are met here comprehensively. The acoustic anomaly documented across surveyed interior spaces is pending formal classification review and will be registered as an independent Echo entry if criteria are met. Cross-reference with [[ECHO-031 — Those Who Sleep|ECHO-031]] is recommended for full context on the Echo manifestation profile associated with R-007. The Lastlight recording anomaly at timestamp 3:41:08 has been flagged for priority attention by the [[Echo Research Division]]. Several investigators who completed extended archive engagement during survey have been referred for standard post-assignment review. The referrals are precautionary. No formal concern has been raised.
 
 > [!note]- Investigator Note — Lead Investigator J. Calloway, Reality Investigation Division
 > I am going to document something that I have not been able to classify as evidence, and I am including it here because I think the record should contain it even if the record cannot use it.
@@ -118,4 +118,4 @@ The full recording is preserved within [[The Archive]]. The interval in question
 ## Reference
 
 > [!abstract] Archive Reference
-> This report is preserved as part of the reality investigation records maintained by the [[ALR Initiative]] within [[The Archive]]. For related Echo documentation, see [[ECHO-031]] — Those Who Sleep. For additional candidate phenomenon documentation, consult [[Archive Operations]]. The Lastlight recording for R-007-C is preserved in full and available through [[Archive Operations]]. For additional reality investigation records, consult the [[Reality Registry]].
+> This report is preserved as part of the reality investigation records maintained by the [[ALR Initiative]] within [[The Archive]]. For related Echo documentation, see [[ECHO-031 — Those Who Sleep|ECHO-031]] — Those Who Sleep. For additional candidate phenomenon documentation, consult [[Archive Operations]]. The Lastlight recording for R-007-C is preserved in full and available through [[Archive Operations]]. For additional reality investigation records, consult the [[Reality Registry]].
