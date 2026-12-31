@@ -49,7 +49,7 @@ export const sharedPageComponents: SharedLayout = {
     Component.ReaderMode(),
   ],
   afterBody: [
-    Component.ALRHallowDefs(),
+    Component.ALRSeasons(),
     Component.ALRSoundEngine(),
     Component.ALRLabelCreatorScript(),
     Component.ALRRegistryScript(),

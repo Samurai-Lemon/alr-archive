@@ -32,7 +32,7 @@ import ALRHomeDashboard from "./ALRHomeDashboard"
 import ALREchoRegistry from "./ALREchoRegistry"
 import ALRRealityRegistry from "./ALRRealityRegistry"
 import ALRSoundEngine from "./ALRSoundEngine"
-import ALRHallowDefs from "./ALRHallowDefs"
+import ALRSeasons from "./ALRSeasons"
 import ALRSoundToggle from "./ALRSoundToggle"
 import ALRTerminalIntrusion from "./ALRTerminalIntrusion"
 import OrdoBanner from "./OrdoBanner"
@@ -84,7 +84,7 @@ export {
   ALREchoRegistry,
   ALRRealityRegistry,
   ALRSoundEngine,
-  ALRHallowDefs,
+  ALRSeasons,
   ALRSoundToggle,
   ALRTerminalIntrusion,
   OrdoBanner,

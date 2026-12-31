@@ -222,7 +222,6 @@ a.alr-lcard.alr-lcard-pic { padding: 0 0 22px !important; img { display: block; 
 @keyframes alrBreathe { 50% { opacity: .15; } }
 @media (prefers-reduced-motion: reduce) { .alr-hero2-glow { animation: none; } }
 .alr-hero2 .alr-osd, .alr-hero2 .alr-osd span { color: #ede8de; text-shadow: 0 1px 4px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .6); }
-.alr-hero2 .alr-home-hero-logo-wrap { display: none; }
 .alr-hero2-in {
   position: relative; min-height: 420px; padding: 84px clamp(20px, 4vw, 44px) 44px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
   p { margin: 18px 0 28px; max-width: 27em; font-size: 17px; line-height: 1.5; color: #c9c2b6; }

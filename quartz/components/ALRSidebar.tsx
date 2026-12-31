@@ -41,7 +41,7 @@ const Monitor = ({ echoes }: { echoes: EchoEntry[] }) => {
   var at = -1;
   function show(step) {
     var m = document.getElementById('alr-mon');
-    if (!m) return;
+    if (!m || m.hasAttribute('data-special')) return; // a holiday broadcast is on (season.inline.ts)
     var feed = JSON.parse(m.dataset.feed);
     if (at < 0) at = feed.findIndex(function(e) { return m.getAttribute('href') === e.href; });
     at = (at + step) % feed.length;
@@ -63,6 +63,7 @@ const Monitor = ({ echoes }: { echoes: EchoEntry[] }) => {
     next.src = e.img;
   }
   document.addEventListener('nav', function() { show(0); });
+  document.addEventListener('alr-mon-next', function() { show(1); });
   setInterval(function() {
     var m = document.getElementById('alr-mon');
     if (!m || !m.offsetParent || document.hidden || m.matches(':hover, :focus')) return;

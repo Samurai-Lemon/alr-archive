@@ -61,41 +61,11 @@ const ALRHomeDashboard: QuartzComponent = ({ allFiles, ctx }: QuartzComponentPro
         <img class="alr-hero2-img" src="/static/site/banner-home.jpg" alt="" width={2160} height={840} />
         <div class="alr-hero2-shade" aria-hidden="true"></div>
         <div class="alr-hero2-glow" aria-hidden="true"></div>
-        <div class="alr-hallow-stripe"></div>
             <div class="alr-osd" aria-hidden="true">
-              <span class="alr-osd-tl">PLAY ▶<span class="alr-xmas-only alr-osd-holiday">HOLIDAY SPECIAL</span><span class="alr-hallow-only alr-osd-holiday">MIDNIGHT MOVIE</span></span>
-              <span class="alr-osd-tr"><span class="alr-osd-rec"><span class="alr-osd-blink">●</span> REC</span><span class="alr-xmas-hide alr-hallow-hide">CH {activeCycle.padStart(2, "0")}</span><span class="alr-xmas-only">CH 25</span><span class="alr-hallow-only">CH 13</span></span>
+              <span class="alr-osd-tl">PLAY ▶<span id="alr-osd-season"></span></span>
+              <span class="alr-osd-tr"><span class="alr-osd-rec"><span class="alr-osd-blink">●</span> REC</span><span id="alr-osd-ch">CH {activeCycle.padStart(2, "0")}</span></span>
               <span class="alr-osd-br">SP <span id="alr-osd-counter">00:00:00</span><span id="alr-osd-date"></span> · CYCLE {activeCycle}</span>
             </div>
-        {/* Seasonal art (holiday star, Hallow bats): hidden except on its dates. */}
-            <svg
-              class="alr-home-hero-svg"
-              viewBox="0 0 680 220"
-              preserveAspectRatio="xMaxYMid slice"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <g class="alr-hallow-glow" transform="translate(335,27)">
-                <ellipse cx="80" cy="160" rx="62" ry="16" class="alr-hallow-glow-fill" opacity="0.12" />
-                <use href="#alr-hallow-pumpkin" class="alr-hallow-glow-fill" transform="scale(0.13)" />
-              </g>
-              <g transform="translate(222,82)"><g class="alr-hallow-bat alr-hallow-bat-b"><use href="#alr-hallow-bat" class="alr-hallow-bat-fill" transform="scale(0.0075)" opacity="0.4" /></g></g>
-              <g transform="translate(552,40)"><g class="alr-hallow-bat alr-hallow-bat-c"><use href="#alr-hallow-bat" class="alr-hallow-bat-fill" transform="scale(0.0095)" opacity="0.45" /></g></g>
-              <g transform="translate(592,102)"><g class="alr-hallow-bat alr-hallow-bat-e"><use href="#alr-hallow-bat" class="alr-hallow-bat-fill" transform="scale(0.0068)" opacity="0.4" /></g></g>
-              <g transform="translate(630,50)"><g class="alr-hallow-bat alr-hallow-bat-d"><use href="#alr-hallow-bat" class="alr-hallow-bat-fill" transform="scale(0.0105)" opacity="0.45" /></g></g>
-
-              <g class="alr-xmas-tree" transform="translate(470, 40) scale(0.36)">
-                <path class="alr-xmas-star" opacity="0.6" transform="translate(249,-52) scale(2.6)" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" />
-              </g>
-              <g class="alr-home-hero-logo-wrap" transform="translate(470, 40) scale(0.36)" opacity="0.07">
-                <path
-                  class="alr-home-hero-logo"
-                  d="M 531.0 468.5 L 384.0 467.5 L 283.0 400.5 L 271.0 403.5 L 184.0 463.5 L 172.0 468.5 L 26.0 468.5 L 14.5 461.0 L 11.5 454.0 L 14.5 439.0 L 250.5 39.0 L 269.0 13.5 L 285.0 11.5 L 298.5 24.0 L 542.5 438.0 L 545.5 446.0 L 544.5 458.0 L 531.0 468.5 Z M 448.5 429.0 L 480.0 428.5 L 484.5 425.0 L 484.5 419.0 L 287.5 85.0 L 282.0 78.5 L 276.0 78.5 L 77.5 411.0 L 73.5 425.0 L 78.0 428.5 L 96.0 429.5 L 159.0 428.5 L 237.5 376.0 L 237.5 371.0 L 232.0 365.5 L 175.0 328.5 L 170.5 324.0 L 169.5 317.0 L 262.5 155.0 L 271.0 145.5 L 283.0 143.5 L 293.5 151.0 L 389.5 316.0 L 388.5 323.0 L 382.0 329.5 L 325.0 366.5 L 321.5 370.0 L 322.5 377.0 L 395.0 426.5 L 409.0 429.5 L 448.5 429.0 Z M 283.5 345.0 L 332.0 311.5 L 335.5 303.0 L 284.5 217.0 L 276.0 215.5 L 222.5 308.0 L 274.0 344.5 L 283.5 345.0 Z"
-                  fill="#cc785c"
-                  fill-rule="evenodd"
-                />
-              </g>
-            </svg>
         <div class="alr-hero2-in">
           <h1 class="alr-home-hero-title alr-glitch">What's Unwritten<br />is not empty.</h1>
           <p>Fragments persist when a reality collapses. The Archive documents what remains.</p>

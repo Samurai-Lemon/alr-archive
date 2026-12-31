@@ -123,11 +123,6 @@ const ALREchoHero: QuartzComponent = ({ fileData, ctx }: QuartzComponentProps) =
             <span class="alr-osd-tl">PLAY ▶</span>
             <span class="alr-osd-tr">{echoId}</span>
           </div>
-          {/* Hallow Cycle seasonal layer — hidden except the week of Halloween (Oct 25–31); defs/script live sitewide in ALRHallowDefs.tsx */}
-          <svg class="alr-echo-hero-texture" viewBox="0 0 900 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <g transform="translate(690,35)"><g class="alr-hallow-bat"><use href="#alr-hallow-bat" class="alr-hallow-bat-fill" transform="scale(0.02)" opacity="0.85" /></g></g>
-            <g transform="translate(800,80)"><g class="alr-hallow-bat alr-hallow-bat-c"><use href="#alr-hallow-bat" class="alr-hallow-bat-fill" transform="scale(0.014)" opacity="0.75" /></g></g>
-          </svg>
         </div>
       </div>
 
@@ -268,14 +263,6 @@ h1.alr-echo-hero-title {
   background-size: cover;
   background-position: center;
 }
-.alr-echo-hero-texture {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 .alr-echo-tiles {
   margin: 0 0 32px;
   display: grid;

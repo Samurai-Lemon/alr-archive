@@ -1,0 +1,171 @@
+// Halloween, Christmas and New Year's. ALRSeasons.tsx sets data-season on <html> on the right dates; without it
+// nothing here applies. The banners are in static/seasons/, one for each static/site/banner-*.jpg.
+
+// ─── COLORS ───────────────────────────────────────────────
+// Same names as the everyday colors at the top of custom.scss, plus:
+//   --season-d      the dark at the edge of the banners   --season-hi  the "special" label
+//   --season-pri/on the main button on the home picture   --season-moon/gl/sh  its glow
+:root[data-season="halloween"] {
+  --season-d: 15,10,22;
+  --season-sh: rgba(240,120,40,.6);
+  --season-hi: #ffb84a;
+  --season-pri: #f0872a;
+  --season-on: #1a0f05;
+  --season-gl: rgba(255,170,70,.34);
+  --season-moon: 73.6% 47%;
+  --alr-bg: #110d16;
+  --alr-surface: #1a1422;
+  --alr-surface-2: #231b2d;
+  --alr-hover: #261d31;
+  --alr-border: #2a2135;
+  --alr-border-strong: #43355a;
+  --alr-text: #f0e8f2;
+  --alr-text-2: #bdb0c4;
+  --alr-muted: #a294ab;
+  --alr-accent: #f0872a;
+  --alr-accent-hover: #ff9d47;
+  --alr-accent-text: #f7a55a;
+  --alr-on-accent: #1a0f05;
+  --alr-note-bg: #20172a;
+  --alr-note-border: #3f2f52;
+  --alr-header-bg: rgba(17,13,22,.9);
+  --alr-accent-soft: rgba(240,135,42,.14);
+  --alr-note-label: #d9a06a;
+}
+:root[data-season="halloween"][saved-theme="light"] {
+  --alr-bg: #f5f0f2;
+  --alr-surface: #fffcfb;
+  --alr-surface-2: #ece3ec;
+  --alr-hover: #e9dfea;
+  --alr-border: #e0d5e2;
+  --alr-border-strong: #cbbbd0;
+  --alr-text: #21162a;
+  --alr-text-2: #50435a;
+  --alr-muted: #6c5d76;
+  --alr-accent: #b34c0c;
+  --alr-accent-hover: #963d06;
+  --alr-accent-text: #9c4108;
+  --alr-on-accent: #fff;
+  --alr-note-bg: #f3e8f0;
+  --alr-note-border: #dcc6de;
+  --alr-header-bg: rgba(245,240,242,.92);
+  --alr-accent-soft: rgba(179,76,12,.1);
+  --alr-note-label: #8a4210;
+}
+:root[data-season="christmas"] {
+  --season-d: 10,20,24;
+  --season-sh: rgba(60,150,130,.55);
+  --season-hi: #ffd36a;
+  --season-pri: #c93a34;
+  --season-on: #fff;
+  --season-gl: rgba(200,235,240,.26);
+  --season-moon: 73.6% 39%;
+  --alr-bg: #0c1513;
+  --alr-surface: #13201d;
+  --alr-surface-2: #1a2b27;
+  --alr-hover: #1c2f2a;
+  --alr-border: #20342f;
+  --alr-border-strong: #365249;
+  --alr-text: #eef2ea;
+  --alr-text-2: #afbfb7;
+  --alr-muted: #91a49b;
+  --alr-accent: #c93a34;
+  --alr-accent-hover: #de4c45;
+  --alr-accent-text: #f08d82;
+  --alr-on-accent: #fff;
+  --alr-note-bg: #1b2a22;
+  --alr-note-border: #35503f;
+  --alr-header-bg: rgba(12,21,19,.9);
+  --alr-accent-soft: rgba(201,58,52,.18);
+  --alr-note-label: #c9a486;
+}
+:root[data-season="christmas"][saved-theme="light"] {
+  --alr-bg: #e4edee;
+  --alr-surface: #fdfefc;
+  --alr-surface-2: #e0e9e6;
+  --alr-hover: #dce6e3;
+  --alr-border: #d2dedb;
+  --alr-border-strong: #b5c8c2;
+  --alr-text: #13211d;
+  --alr-text-2: #3d4f49;
+  --alr-muted: #566a63;
+  --alr-accent: #ae2a26;
+  --alr-accent-hover: #8f1f1c;
+  --alr-accent-text: #9e2421;
+  --alr-on-accent: #fff;
+  --alr-note-bg: #e4efe6;
+  --alr-note-border: #bfd3c4;
+  --alr-header-bg: rgba(228,237,238,.92);
+  --alr-accent-soft: rgba(174,42,38,.1);
+  --alr-note-label: #7e3a30;
+}
+
+:root[data-season="newyear"] {
+  --season-d: 11,13,27; --season-sh: rgba(130,120,240,.55); --season-hi: #ffd76a; --season-pri: #e3b74f; --season-on: #1b1406; --season-gl: rgba(255,220,140,.26); --season-moon: 73.6% 47%;
+  --alr-bg: #0c0e1b; --alr-surface: #141829; --alr-surface-2: #1c2138; --alr-hover: #20263f; --alr-border: #242a44; --alr-border-strong: #3c456a;
+  --alr-text: #f1eee4; --alr-text-2: #b7b8c8; --alr-muted: #989bb2; --alr-accent: #e3b74f; --alr-accent-hover: #f5d27c; --alr-accent-text: #eec568; --alr-accent-soft: rgba(227,183,79,.14); --alr-on-accent: #1b1406;
+  --alr-note-bg: #1b1f35; --alr-note-border: #3b4265; --alr-note-label: #d8b768; --alr-header-bg: rgba(12,14,27,.9);
+}
+:root[data-season="newyear"][saved-theme="light"] {
+  --alr-bg: #eeeef4; --alr-surface: #fffefb; --alr-surface-2: #e3e3ed; --alr-hover: #dfdfeb; --alr-border: #d5d5e2; --alr-border-strong: #bbbcd1;
+  --alr-text: #161a2e; --alr-text-2: #42465e; --alr-muted: #5c6078; --alr-accent: #80590a; --alr-accent-hover: #634404; --alr-accent-text: #75520a; --alr-accent-soft: rgba(128,89,10,.1); --alr-on-accent: #ffffff;
+  --alr-note-bg: #f5f0de; --alr-note-border: #ddd2ae; --alr-note-label: #6f4e0a; --alr-header-bg: rgba(238,238,244,.92);
+}
+
+// ─── BANNERS ──────────────────────────────────────────────
+@each $season in (halloween, christmas, newyear) {
+  @each $name in (home, realities, initiative, guide, submit, equipment, shop, mods, apps, grading) {
+    :root[data-season="#{$season}"] img[src$="/banner-#{$name}.jpg"] { content: url("/static/seasons/#{$season}/banner-#{$name}.jpg"); }
+  }
+}
+:root[data-season] {
+  .alr-hero2 { background: rgb(var(--season-d)) !important; box-shadow: 0 26px 60px -30px var(--season-sh); }
+  .alr-hero2-shade { background: linear-gradient(90deg, rgb(var(--season-d)) 24%, rgba(var(--season-d), .55) 42%, rgba(var(--season-d), 0) 56%); }
+  .alr-hero2-glow { background: radial-gradient(ellipse 24% 60% at var(--season-moon), var(--season-gl), transparent); }
+  .alr-hero2 .alr-btn-pri { background: var(--season-pri) !important; color: var(--season-on) !important; }
+  .alr-band-pic { background: rgb(var(--season-d)); }
+  .alr-band-pic > svg { color: var(--season-pri); }
+  .alr-band-pic::after { background: linear-gradient(rgba(var(--season-d), .5), transparent 34%), var(--alr-scan), linear-gradient(90deg, rgb(var(--season-d)) 38%, rgba(var(--season-d), .66) 54%, rgba(var(--season-d), 0) 80%); }
+  #alr-osd-season { margin-left: 18px; color: var(--season-hi); }
+}
+@media (max-width: 800px) {
+  :root[data-season] {
+    .alr-hero2-shade { background: linear-gradient(transparent, rgb(var(--season-d))); }
+    .alr-hero2-glow { background: none; }
+    .alr-band-pic::after { background: linear-gradient(rgba(var(--season-d), .35), transparent 60px, transparent 90px, rgb(var(--season-d)) 170px); }
+  }
+}
+
+// ─── DECORATIONS (added by scripts/season.inline.ts) ──────
+#alr-sky { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; max-width: none; pointer-events: none; }
+.alr-hero2-sky { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.alr-deco { position: absolute; z-index: 3; max-width: none; pointer-events: none; image-rendering: pixelated; }
+.alr-deco-glow { filter: drop-shadow(0 0 9px rgba(255, 150, 40, .6)); animation: alrFlicker 3.1s steps(5) infinite; }
+@keyframes alrFlicker {
+  35% { filter: drop-shadow(0 0 5px rgba(255, 150, 40, .35)); }
+  60% { filter: drop-shadow(0 0 13px rgba(255, 170, 60, .8)); }
+}
+
+// Behind the bar's own buttons and menus.
+.alr-lights {
+  position: absolute; z-index: -1; left: 0; right: 0; top: 100%; height: 30px; pointer-events: none; transition: opacity .25s;
+  i { position: absolute; inset: 0; background: 0 0 / 300px 30px repeat-x; }
+  i + i { animation: alrTwinkle 2.8s ease-in-out infinite; }
+  i + i + i { animation-delay: -1.4s; }
+}
+@keyframes alrTwinkle { 50% { opacity: .15; } }
+.alr-scrolled .alr-lights { opacity: 0; }
+// Room for the lights.
+@media (min-width: 801px) { :root[data-season] #alr-sidebar-wrapper { padding-top: 26px !important; } }
+@media (max-width: 800px) {
+  :root[data-season] :is(.alr-hero2, .alr-band) { margin-top: 26px !important; }
+  .alr-hero2-sky { height: 200px !important; }
+}
+
+// The label needs REC's place on narrow phones.
+@media (max-width: 480px) { :root[data-season] .alr-hero2 .alr-osd-rec { display: none; } }
+
+.alr-mon-show { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.alr-mon:not([data-special]) .alr-mon-show, .alr-mon[data-special] .alr-sig { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .alr-deco-glow, .alr-lights i { animation: none !important; } }
