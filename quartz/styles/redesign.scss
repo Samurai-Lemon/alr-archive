@@ -235,7 +235,7 @@ a.alr-lcard.alr-lcard-pic { padding: 0 0 22px !important; img { display: block; 
 
 .alr-ecards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .alr-ecard { display: block; }
-.alr-ecard-img { display: grid; place-items: center; height: 150px; overflow: hidden; background: var(--alr-surface-2); img { width: 100%; height: 100% !important; margin: 0; object-fit: cover; transform: scale(1.16); border-radius: 0; } }
+.alr-ecard-img { display: grid; place-items: center; height: 150px; overflow: hidden; background: var(--alr-surface-2); img { width: 100%; height: 100% !important; margin: 0; object-fit: cover; border-radius: 0; } }
 .alr-ecard-body { display: block; padding: 15px 17px 17px; strong { display: block; font-size: 17px; letter-spacing: -.01em; } }
 .alr-ecard-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 14px; color: var(--alr-text-2); }
 
@@ -274,7 +274,7 @@ a.alr-erow {
   &:hover { background: var(--alr-hover); }
   font-size: 15px;
 }
-.alr-erow-img { display: grid; place-items: center; width: 92px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--alr-surface-2); img { width: 100%; height: 100% !important; margin: 0; object-fit: cover; transform: scale(1.16); border-radius: 0; } }
+.alr-erow-img { display: grid; place-items: center; width: 92px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--alr-surface-2); img { width: 100%; height: 100% !important; margin: 0; object-fit: cover; border-radius: 0; } }
 .alr-erow-main { strong, span { display: block; } strong { font-size: 17px; letter-spacing: -.01em; } span { color: var(--alr-text-2); } }
 .alr-erow-class, .alr-erow .alr-stab { color: var(--alr-text-2); }
 .alr-erow-num { font-family: var(--codeFont); font-size: 13px; color: var(--alr-muted); text-align: right; }

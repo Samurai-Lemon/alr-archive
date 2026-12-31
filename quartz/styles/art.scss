@@ -34,7 +34,7 @@
 }
 .alr-mon-tube {
   position: relative; display: block; height: 118px; overflow: hidden; border-radius: 14px / 18px; background: #0d0f0f;
-  img { width: 100%; height: 100% !important; margin: 0; object-fit: cover; transform: scale(1.35); border-radius: 0; }
+  img { width: 100%; height: 100% !important; margin: 0; object-fit: cover; border-radius: 0; }
   &::after { content: ""; position: absolute; inset: 0; background: var(--alr-scan), radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .65)); }
   i { position: absolute; z-index: 1; left: 12px; bottom: 9px; font: 400 21px/1 var(--alr-tape); text-shadow: 0 1px 4px #000; }
 }
@@ -42,8 +42,8 @@
 .alr-mon-stab { display: flex; align-items: center; gap: 8px; margin: 2px 4px 0; font-size: 14px; color: #c9c2b6; }
 .alr-mon.is-tuning img { animation: alrTune .5s steps(6); }
 @keyframes alrTune {
-  0% { transform: scale(1.35, .02); filter: brightness(4); }
-  40% { transform: scale(1.35, 1) skewX(9deg); filter: brightness(1.8); }
+  0% { transform: scale(1, .02); filter: brightness(4); }
+  40% { transform: skewX(9deg); filter: brightness(1.8); }
 }
 
 // ─── 2 BANNERS ────────────────────────────────────────────
@@ -57,6 +57,7 @@
   > i { left: 30px; }
   > b { right: 26px; }
 }
+.alr-band-pic:has(> .alr-band-strip) > :is(i, b), .alr-mon-tube i { padding: 4px 8px 3px; border-radius: 6px; background: rgba(13, 15, 15, .82); text-shadow: none; }
 .alr-band-strip { position: absolute; inset: 0 0 0 38%; display: flex; gap: 3px; img { position: static; flex: 1; width: 0; object-position: 50% 45%; } }
 
 :root .alr-band {
@@ -99,7 +100,7 @@
   img { transition: transform .5s ease; }
   &::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .15) 0 1px, transparent 1px 4px), linear-gradient(transparent 40%, rgba(8, 10, 10, .88) 92%); }
 }
-:root a.alr-ecard:hover img { transform: scale(1.26); }
+:root a.alr-ecard:hover img { transform: scale(1.06); }
 .alr-fileno { position: absolute; z-index: 1; left: 15px; bottom: 9px; font: 400 26px/1 var(--alr-tape); color: #ede8de; text-shadow: 0 1px 4px #000; }
 .alr-story { display: block; margin: 6px 0 12px; min-height: 4.35em; font-size: 15px; line-height: 1.45; color: var(--alr-text-2); }
 :root .alr-ecard-meta { padding-top: 11px; border-top: 1px solid var(--alr-border); }
@@ -155,7 +156,7 @@
   img { transition: transform .4s; }
   &::after { content: ""; position: absolute; inset: 0; background: var(--alr-scan); }
 }
-:root a.alr-erow:hover img { transform: scale(1.3); }
+:root a.alr-erow:hover img { transform: scale(1.08); }
 :root .alr-erow-num { font: 400 28px/1 var(--alr-tape); color: var(--alr-accent-text); }
 @media (max-width: 900px) {
   :root a.alr-erow { grid-template-columns: 92px minmax(0, 1fr); }
@@ -194,6 +195,10 @@
 :root .alr-box-row > .alr-sym { width: 28px; height: 28px; }
 
 // ─── 6 READING PAGES ──────────────────────────────────────
+// The echo pictures are ink on pale paper, so lettering on top of them gets a dark plate.
+:root .alr-echo-hero-img .alr-osd > span { padding: 5px 9px 4px; border-radius: 6px; background: rgba(13, 15, 15, .82); text-shadow: none; }
+:root .alr-echo-hero-img .alr-osd-tl { left: 16px; top: 16px; }
+:root .alr-echo-hero-img .alr-osd-tr { right: 16px; top: 16px; }
 :root .alr-echo-hero-id { font: 400 28px/1 var(--alr-tape) !important; letter-spacing: 0 !important; }
 // Sections numbered the way echo pages number theirs.
 :root #quartz-body .center:has(.alr-read) article {
