@@ -410,25 +410,99 @@ const AccountScript: QuartzComponent = () => {
   // Keys are granted server-side by submission-publish-worker, order-webhook-worker, and the
   // one-time grant_founding_badges.sql — see cloudflare/*/README.md. Update here if a badge_key
   // or its meaning ever changes on that side; this is display-only, granting is done elsewhere.
-  var BADGE_LABELS = {
-    contributor_echo: { label: "Field Contributor — Echo Research", desc: "Had an Echo submission approved." },
-    contributor_reality: { label: "Field Contributor — Reality Investigation", desc: "Had a Reality submission approved." },
-    contributor_equipment: { label: "Field Contributor — Device Development", desc: "Had an Equipment submission approved." },
-    contributor_organization: { label: "Field Contributor — Archive Operations", desc: "Had an Organization submission approved." },
-    correspondent_tier_1: { label: "Field Correspondent", desc: "5 approved submissions." },
-    correspondent_tier_2: { label: "Senior Field Correspondent", desc: "15 approved submissions." },
-    correspondent_tier_3: { label: "Distinguished Correspondent", desc: "30 approved submissions." },
-    field_equipped: { label: "Field Equipped", desc: "Purchased from the Archive Shop." },
-    founding_member: { label: "Founding Archivist", desc: "Held an account since the Archive's earliest cycles." }
-  };
+  // Pictures are static/badges/<key>.png. "type" is the submission type and "count" the number of
+  // approved submissions that earn it, matching the Worker's rules.
+  var BADGES = [
+    { key: "founding_member", label: "Founding Archivist", desc: "Here since the Archive's earliest cycles", hidden: true },
+    { key: "contributor_echo", label: "Echo Research", desc: "Field Contributor", how: "Get an echo approved" },
+    { key: "contributor_reality", label: "Reality Investigation", desc: "Field Contributor", how: "Get a reality report approved" },
+    { key: "contributor_equipment", label: "Device Development", desc: "Field Contributor", how: "Get a piece of equipment approved" },
+    { key: "contributor_organization", label: "Archive Operations", desc: "Field Contributor", how: "Get an organization approved" },
+    { key: "correspondent_tier_1", label: "Field Correspondent", desc: "5 approved entries", count: 5 },
+    { key: "correspondent_tier_2", label: "Senior Field Correspondent", desc: "15 approved entries", count: 15 },
+    { key: "correspondent_tier_3", label: "Distinguished Correspondent", desc: "30 approved entries", count: 30 },
+    { key: "field_equipped", label: "Field Equipped", desc: "Archive Shop", how: "Buy something from the shop" }
+  ];
 
-  function renderBadges(badges) {
-    renderList("alr-account-badges", badges, "No badges earned yet.", function(b) {
-      var meta = BADGE_LABELS[b.badge_key] || { label: b.badge_key, desc: "" };
-      return '<div class="alr-reg-row alr-reg-row-simple alr-account-static-row"><div>' +
-        '<div class="alr-reg-name">' + escapeHtml(meta.label) + "</div>" +
-        (meta.desc ? '<div class="alr-reg-name-sub">' + escapeHtml(meta.desc) + "</div>" : "") +
-        "</div></div>";
+  function badgePicture(key) {
+    return '<img src="/static/badges/' + escapeHtml(key) + '.png" width="72" height="72" alt="">';
+  }
+
+  function badgeCard(b, earned, approved) {
+    var note = earned ? b.desc : b.how;
+    var bar = "";
+    if (!earned && b.count) {
+      var have = Math.min(approved, b.count);
+      note = have + " of " + b.count + " entries approved";
+      bar = '<span class="alr-badge-bar" aria-hidden="true"><i style="width:' + (have / b.count) * 100 + '%"></i></span>';
+    }
+    return '<li class="alr-badge' + (earned ? "" : " alr-badge-locked") + '">' + badgePicture(b.key) +
+      "<div><strong>" + escapeHtml(b.label) + "</strong><span>" +
+      (earned ? "" : '<span class="alr-badge-sr">Not earned yet. </span>') + escapeHtml(note || "") + "</span>" + bar + "</div></li>";
+  }
+
+  // Earned ones first. Founding Archivist only shows for people who have it, since nobody else can get it.
+  function renderBadges(rows, approved) {
+    var container = document.getElementById("alr-account-badges");
+    if (!container) return;
+    var mine = {};
+    rows.forEach(function(r) { mine[r.badge_key] = true; });
+    var earned = BADGES.filter(function(b) { return mine[b.key]; });
+    var locked = BADGES.filter(function(b) { return !mine[b.key] && !b.hidden; });
+    container.innerHTML = '<ul class="alr-badges">' +
+      earned.map(function(b) { return badgeCard(b, true, approved); }).join("") +
+      locked.map(function(b) { return badgeCard(b, false, approved); }).join("") + "</ul>";
+    var count = document.getElementById("alr-account-badge-count");
+    if (count) count.textContent = earned.length + " of " + (earned.length + locked.length) + " earned";
+  }
+
+  // Shows a badge the first time its owner sees it. The first visit on a device only takes note of
+  // what is already there, so nobody gets a pile of old news.
+  function announceBadges(rows, userId) {
+    var store = "alr-badges-seen:" + userId;
+    var keys = rows.map(function(r) { return r.badge_key; });
+    var seen = null;
+    try {
+      seen = JSON.parse(localStorage.getItem(store));
+      localStorage.setItem(store, JSON.stringify(keys));
+    } catch (err) { return; }
+    if (!Array.isArray(seen)) return;
+    var fresh = BADGES.filter(function(b) { return keys.indexOf(b.key) !== -1 && seen.indexOf(b.key) === -1; });
+    if (!fresh.length || document.querySelector(".alr-badge-new")) return;
+
+    var box = document.createElement("dialog");
+    box.className = "alr-badge-new";
+    box.setAttribute("aria-label", fresh.length > 1 ? "Badges earned" : "Badge earned");
+    var sparks = "";
+    for (var i = 0; i < 36; i++) {
+      var a = (i / 36) * 6.283, far = 90 + ((i * 47) % 80);
+      sparks += '<i style="--x:' + Math.round(Math.cos(a) * far) + "px;--y:" + Math.round(Math.sin(a) * far) + 'px"></i>';
+    }
+    box.innerHTML = '<div class="alr-badge-burst" aria-hidden="true">' + sparks + '</div><div class="alr-badge-row">' +
+      fresh.map(function(b) { return "<figure>" + badgePicture(b.key) + "<figcaption>" + escapeHtml(b.label) + "</figcaption></figure>"; }).join("") +
+      '</div><p>' + (fresh.length > 1 ? "BADGES EARNED" : "BADGE EARNED") + '</p><button type="button" class="alr-btn alr-btn-pri">Nice</button>';
+    document.body.appendChild(box);
+    box.querySelector("button").addEventListener("click", function() { box.close(); });
+    box.addEventListener("click", function(e) { if (e.target === box) box.close(); });
+    box.addEventListener("close", function() { box.remove(); });
+    box.showModal();
+  }
+
+  function loadBadges(sb) {
+    var container = document.getElementById("alr-account-badges");
+    // Reviewers can read everyone's submissions, so count only this person's.
+    sb.auth.getSession().then(function(res) {
+      var userId = res.data.session.user.id;
+      return Promise.all([
+        sb.from("badges").select("badge_key").eq("user_id", userId),
+        sb.from("submissions").select("id").eq("user_id", userId).eq("status", "approved")
+      ]).then(function(got) {
+        if (got[0].error) throw got[0].error;
+        renderBadges(got[0].data || [], (got[1].data || []).length);
+        announceBadges(got[0].data || [], userId);
+      });
+    }).catch(function() {
+      if (container) container.innerHTML = '<div class="alr-reg-empty">Couldn&rsquo;t load your badges. Reload the page to try again.</div>';
     });
   }
 
@@ -439,9 +513,7 @@ const AccountScript: QuartzComponent = () => {
     sb.from("submissions").select("*").order("created_at", { ascending: false }).then(function(res) {
       renderSubmissions(res.data || []);
     });
-    sb.from("badges").select("*").order("awarded_at", { ascending: false }).then(function(res) {
-      renderBadges(res.data || []);
-    });
+    loadBadges(sb);
     if (window.ALRGraded) window.ALRGraded.loadAccount(sb);
   }
 

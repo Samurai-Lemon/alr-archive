@@ -387,7 +387,7 @@ async function markPublished(env: Env, submissionId: string, prUrl: string): Pro
   })
 }
 
-// ── Badge granting — see quartz/components/AccountScript.tsx's BADGE_LABELS for display names.
+// ── Badge granting — see quartz/components/AccountScript.tsx's BADGES for display names.
 // Uses the badges table's unique(user_id, badge_key) constraint via on_conflict + ignore-
 // duplicates, so granting a badge someone already has is a harmless no-op, not an error. ────────
 
@@ -399,7 +399,7 @@ const BADGE_BY_SUBMISSION_TYPE: Record<string, string> = {
 }
 
 // Cumulative total-approved-submissions milestones. Numbers are just a starting point — easy to
-// retune later since they only live here and in AccountScript.tsx's BADGE_LABELS.
+// retune later since they only live here and in AccountScript.tsx's BADGES.
 const SUBMISSION_COUNT_TIERS: Array<{ count: number; badge: string }> = [
   { count: 5, badge: "correspondent_tier_1" },
   { count: 15, badge: "correspondent_tier_2" },

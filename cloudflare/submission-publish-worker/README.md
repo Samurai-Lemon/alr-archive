@@ -85,7 +85,7 @@ the GitHub publish steps, the Worker grants: a per-type badge (`contributor_echo
 counting the submitter's total approved submissions — any cumulative-count badge they've now
 crossed (`correspondent_tier_1` at 5, `_tier_2` at 15, `_tier_3` at 30; see
 `SUBMISSION_COUNT_TIERS` in `src/index.ts`). Display names live in
-`quartz/components/AccountScript.tsx`'s `BADGE_LABELS`. This happens whether or not the GitHub
+`quartz/components/AccountScript.tsx`'s `BADGES`. This happens whether or not the GitHub
 publish succeeds — an approval earning a badge is independent of whether the auto-generated PR
 went through cleanly — and never throws, so a badge-granting failure can't take down the publish
 flow. Uses the badges table's `unique(user_id, badge_key)` constraint via `on_conflict` +

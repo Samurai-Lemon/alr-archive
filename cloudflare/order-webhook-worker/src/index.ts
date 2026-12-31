@@ -115,7 +115,7 @@ async function updateOrderStatus(env: Env, orderId: string, status: string): Pro
 }
 
 // Grants the "field_equipped" shop badge (see quartz/components/AccountScript.tsx's
-// BADGE_LABELS) on any order, current or future products alike — it's not tied to a specific
+// BADGES) on any order, current or future products alike — it's not tied to a specific
 // product id. Duplicated (not shared) with submission-publish-worker's identical helper since
 // these are two independently deployed Workers with no shared module between them, same as the
 // other small duplications already in this codebase. Uses the badges table's unique(user_id,

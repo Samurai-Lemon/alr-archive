@@ -465,3 +465,38 @@ article.alr-lost {
   .alr-echo-hero-img { order: -1; }
   .alr-read-aside:not(.alr-submit-aside) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+// ─── Badges on the account page ───────────────────────────
+// Filled in by AccountScript.tsx. The pictures are in static/badges/.
+.alr-badge-box {
+  margin: 20px 0; padding: 22px; border: 1px solid var(--alr-border); border-radius: var(--alr-r-lg); background: var(--alr-surface);
+  h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0 0 16px !important; padding: 0 !important; border: 0 !important; font-size: 21px !important; line-height: 1.2 !important; color: var(--alr-text) !important; }
+  h2 span { font: 400 21px/1 var(--alr-tape); color: var(--alr-accent-text); }
+}
+:root ul.alr-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+:root .alr-badge {
+  display: flex; align-items: center; gap: 14px; margin: 0; padding: 12px 14px; border: 1px solid var(--alr-border); border-radius: 16px; background: var(--alr-surface-2);
+  img { flex: none; width: 72px; height: 72px !important; margin: 0; border-radius: 0; }
+  > div { flex: 1; min-width: 0; }
+  strong { display: block; font-size: 15px; line-height: 1.25; color: var(--alr-text); }
+  div > span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--alr-text-2); }
+}
+:root .alr-badge-locked { border-style: dashed; border-color: var(--alr-border-strong); background: none; img { filter: grayscale(1) brightness(.5) contrast(.8); opacity: .8; } strong { color: var(--alr-text-2); } }
+:root[saved-theme="light"] .alr-badge-locked img { filter: grayscale(1) contrast(.5) brightness(1.35); opacity: .6; }
+.alr-badge-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:root .alr-badge .alr-badge-bar { height: 8px; margin-top: 8px; background: var(--alr-border); i { display: block; height: 100%; background: var(--alr-accent); } }
+
+// Shown once, when a new badge has arrived.
+.alr-badge-new {
+  position: fixed; inset: 0; box-sizing: border-box; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 34px 24px 28px; border: 0; border-radius: 24px; overflow: hidden auto; color: #ede8de; text-align: center;
+  background: radial-gradient(ellipse 75% 65% at 50% 38%, color-mix(in srgb, var(--alr-accent) 45%, transparent), transparent), #0d0f0f;
+  &::backdrop { background: rgba(0, 0, 0, .72); }
+  p { margin: 10px 0 18px; font: 400 27px/1 var(--alr-tape); color: #ffcf7d; }
+  figure { margin: 0; } figcaption { margin: 8px 0 0; font-size: 21px; font-weight: 700; line-height: 1.2; color: #ede8de; }
+  img { width: 176px; height: 176px !important; margin: 0 auto; border-radius: 0; animation: alrBadgeLand .55s steps(9) both; }
+}
+.alr-badge-row { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 20px; figure:not(:only-child) { width: 150px; img { width: 120px; height: 120px !important; } figcaption { font-size: 16px; } } }
+.alr-badge-burst { position: absolute; left: 50%; top: 120px; i { position: absolute; width: 6px; height: 6px; background: #ffcf7d; opacity: 0; animation: alrBadgeSpark 1.5s .3s ease-out both; } i:nth-child(3n) { background: var(--alr-accent); } i:nth-child(3n + 1) { width: 4px; height: 4px; background: #efe6d2; } }
+@keyframes alrBadgeLand { 0% { transform: scale(2.4); opacity: 0; } 65% { transform: scale(.92); opacity: 1; } }
+@keyframes alrBadgeSpark { 0% { opacity: 1; } 100% { transform: translate(var(--x), calc(var(--y) + 40px)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .alr-badge-new img, .alr-badge-burst i { animation: none; } }

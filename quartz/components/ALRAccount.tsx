@@ -77,6 +77,13 @@ const ALRAccount: QuartzComponent = (_props: QuartzComponentProps) => {
             </div>
           </div>
 
+          <section class="alr-badge-box" aria-labelledby="alr-account-badge-title">
+            <h2 id="alr-account-badge-title">Your badges <span id="alr-account-badge-count"></span></h2>
+            <div id="alr-account-badges">
+              <div class="alr-reg-empty">Loading badges...</div>
+            </div>
+          </section>
+
           <div class="alr-reg-table-wrap" style="margin-top:20px;margin-bottom:20px">
             <div class="alr-reg-table-head" style="display:flex;align-items:center;justify-content:space-between">
               <div class="alr-reg-th">Your Orders</div>
@@ -105,15 +112,6 @@ const ALRAccount: QuartzComponent = (_props: QuartzComponentProps) => {
             </div>
             <div id="alr-account-graded">
               <div class="alr-reg-empty">Loading graded cards...</div>
-            </div>
-          </div>
-
-          <div class="alr-reg-table-wrap">
-            <div class="alr-reg-table-head">
-              <div class="alr-reg-th">Your Badges</div>
-            </div>
-            <div id="alr-account-badges">
-              <div class="alr-reg-empty">Loading badges...</div>
             </div>
           </div>
 

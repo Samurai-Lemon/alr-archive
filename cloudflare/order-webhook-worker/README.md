@@ -71,7 +71,7 @@ lost data.
 
 After a successful order upsert, if the order matched a real account (`findUserIdByEmail` found
 one), this grants the `field_equipped` badge (see `quartz/components/AccountScript.tsx`'s
-`BADGE_LABELS` for the display name) — any order, current or future products alike, since it's
+`BADGES` for the display name) — any order, current or future products alike, since it's
 not tied to a specific product id. Guest checkouts with no matching account don't get it; if they
 later create an account and run `claim_orders()` to attach that old order, the badge still won't
 retroactively appear, since granting only happens on the live webhook event, not on claim. Uses
