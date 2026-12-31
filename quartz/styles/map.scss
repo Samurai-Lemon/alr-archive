@@ -99,12 +99,12 @@ a.alr-map-node:is(:hover, :focus-visible, .is-picked, .is-hot) .alr-map-face { o
   .alr-map-field .alr-map-face { width: 44px; height: 44px; border-radius: 12px; svg { width: 21px; height: 21px; } canvas { width: 44px !important; height: 44px !important; } }
   .alr-map-field .k-hub .alr-map-face { width: 60px; height: 60px; border-radius: 17px; svg { width: 36px; height: auto; } }
   .alr-map-field .k-unfiled .alr-map-face { border-radius: 50%; }
-  .alr-map-label { max-width: 72px; font-size: 11px; line-height: 1.12; letter-spacing: -.025em; overflow-wrap: normal; word-break: normal; i { font-size: 17px; } i + span { display: none; } span.only { max-width: 72px; } }
+  .alr-map-label { max-width: 70px; font-size: 11px; line-height: 1.12; letter-spacing: -.025em; overflow-wrap: normal; word-break: normal; i { font-size: 17px; } i + span { display: none; } span.only { max-width: 70px; } }
 }
 @media (max-width: 1150px) and (min-width: 801px) { :root .alr-map-page { grid-template-columns: minmax(0, 1fr) 280px; } }
 @media (max-width: 800px) {
   :root .alr-map-page { display: flex; gap: 14px; }
-  .alr-map { height: calc(var(--t-rows) * 96px + 106px); margin: 0 -4px; }
+  .alr-map { height: calc(var(--t-rows) * 102px + 106px); margin: 0 -4px; }
   .alr-map-filter { order: -1; }
   .alr-map-panel { height: auto; }
   :root .alr-map-page:has(.is-open) { padding-bottom: 46vh; }
@@ -113,7 +113,9 @@ a.alr-map-node:is(:hover, :focus-visible, .is-picked, .is-hot) .alr-map-face { o
 }
 @media (prefers-reduced-motion: reduce) { .s4 .alr-map-face { animation: none; } }
 @media (min-width: 721px) and (max-width: 800px) { :root .alr-map { height: calc(var(--rows) * 148px); } }
-@media (min-width: 801px) and (max-width: 1400px) { .alr-map, .alr-map-panel { min-height: calc(var(--t-rows) * 96px + 106px); } }
+@media (min-width: 801px) and (max-width: 1400px) { .alr-map, .alr-map-panel { min-height: calc(var(--t-rows) * 112px + 106px); } }
+// Small tablets: the panel goes under the map, or the names have no room.
+@media (min-width: 801px) and (max-width: 1000px) { :root .alr-map-page { grid-template-columns: minmax(0, 1fr); } .alr-map-panel { height: auto; min-height: 0; } }
 
 // ─── HOLIDAYS ─────────────────────────────────────────────
 // The bats, snow, fireworks, web, lights and clock are drawn in scripts/map.inline.ts.
@@ -140,7 +142,6 @@ a.alr-map-node:is(:hover, :focus-visible, .is-picked, .is-hot) .alr-map-face { o
   background: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 5' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='%23fbfdfd' d='M0 2h1V1h3V0h5v1h5v1h2v1h-1v1h-3V3h-2v2H8V3H5v1H2V3H0z'/%3E%3Cpath fill='%23b9d0da' d='M2 4h3v.5H2zM12 4h3v.5h-3z'/%3E%3C/svg%3E");
 }
 :root[data-season="christmas"] a.alr-map-node.k-hub::before { width: 74px; top: -9px; }
-@media (max-width: 800px) { :root[data-season] .alr-map-filter { margin-top: 18px !important; } }
 @container (max-width: 700px) { :root[data-season="christmas"] a.alr-map-node:not(.k-hub)::before { width: 38px; height: 10px; top: -5px; } :root[data-season="christmas"] a.alr-map-node.k-hub::before { width: 54px; height: 10px; top: -6px; } }
 // Close enough to read the names on phones too, and the buttons clear the tab bar.
 .alr-map.is-near .alr-map-label i + span { display: block; }

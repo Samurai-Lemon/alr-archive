@@ -39,6 +39,7 @@ const ALRSubmitWizard: QuartzComponent = () => {
     form.appendChild(nav);
 
     var step = 0;
+    var moved = false; // the page should not jump down when it first opens
 
     function render() {
       sections.forEach(function(sec, i) { sec.classList.toggle('alr-step-active', i === step); });
@@ -48,7 +49,7 @@ const ALRSubmitWizard: QuartzComponent = () => {
       });
       backBtn.style.visibility = step === 0 ? 'hidden' : 'visible';
       nextBtn.textContent = step === sections.length - 1 ? 'Submit for Review' : 'Continue';
-      sections[step].scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (moved) sections[step].scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
 
     backBtn.addEventListener('click', function() {
@@ -73,6 +74,7 @@ const ALRSubmitWizard: QuartzComponent = () => {
     });
 
     render();
+    moved = true;
   }
 
   function init() {

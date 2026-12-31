@@ -158,7 +158,7 @@
 // Room for the lights.
 @media (min-width: 801px) { :root[data-season] #alr-sidebar-wrapper { padding-top: 26px !important; } }
 @media (max-width: 800px) {
-  :root[data-season] :is(.alr-hero2, .alr-band) { margin-top: 26px !important; }
+  :root[data-season] #quartz-body .center { padding-top: 24px !important; }
   .alr-hero2-sky { height: 200px !important; }
 }
 

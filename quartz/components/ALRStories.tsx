@@ -14,7 +14,7 @@ const storiesOf = ({ allFiles, ctx }: QuartzComponentProps) => getStories(allFil
 const pictureOf = (s: StoryEntry) => s.about.find((a) => a.image && a.image === s.image)
 
 const Card = ({ s, big }: { s: StoryEntry; big: boolean }) => (
-  <a href={s.href} class={`${big ? "alr-story-top" : "alr-story"} internal`}>
+  <a href={s.href} class={`${big ? "alr-story-top" : "alr-story-card"} internal`}>
     <span class="alr-story-pic">
       {s.image ? <img src={s.image} alt="" loading={big ? undefined : "lazy"} /> : <NoSignal big />}
       {pictureOf(s) ? <i>{pictureOf(s)!.id}</i> : null}

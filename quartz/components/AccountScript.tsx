@@ -825,7 +825,7 @@ const AccountScript: QuartzComponent = () => {
       escapeHtml(sub.reviewer_notes || "") + "</textarea></div>" +
       '<div class="alr-submit-actions" style="margin-top:12px">' +
       '<button type="button" class="alr-submit-btn" id="alr-admin-approve-btn">Approve</button>' +
-      '<button type="button" class="alr-submit-btn" id="alr-admin-reject-btn" style="background:#a85c42">Reject</button>' +
+      '<button type="button" class="alr-submit-btn" id="alr-admin-reject-btn" style="background:#8f4630;color:#fff!important">Reject</button>' +
       '<span class="alr-submit-hint" id="alr-admin-save-status"></span>' +
       '<button type="button" class="alr-submit-btn" id="alr-admin-delete-btn" style="margin-left:auto;background:transparent;border:1px solid #a85c42;color:var(--alr-text)">Delete</button></div>';
 

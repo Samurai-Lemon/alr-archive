@@ -53,11 +53,12 @@
   img { position: absolute; right: 0; top: 0; width: 62%; height: 100% !important; margin: 0; object-fit: cover; border-radius: 0; }
   > svg { position: absolute; right: 104px; top: 12%; height: 76%; width: auto; color: #cc785c; opacity: .4; }
   &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(13, 15, 15, .6), transparent 34%), var(--alr-scan), linear-gradient(90deg, #0d0f0f 38%, rgba(13, 15, 15, .72) 56%, rgba(13, 15, 15, .08) 84%); }
-  > i, > b { position: absolute; z-index: 1; top: 20px; font: 400 21px/1 var(--alr-tape); color: #ede8de; text-shadow: 0 1px 4px #000, 0 0 10px #000; }
-  > i { left: 30px; }
-  > b { right: 26px; }
+  > i, > b { position: absolute; z-index: 1; top: 18px; font: 400 21px/1 var(--alr-tape); color: #ede8de; }
+  > i { left: 22px; }
+  > b { right: 20px; }
 }
-.alr-band-pic:has(> .alr-band-strip) > :is(i, b), .alr-mon-tube i { padding: 4px 8px 3px; border-radius: 6px; background: rgba(13, 15, 15, .82); text-shadow: none; }
+// Lettering on a picture always gets a dark plate, so it reads over light parts too.
+.alr-band-pic > :is(i, b), :root .alr-hero2 .alr-osd > span, .alr-mon-tube i { padding: 4px 8px 3px; border-radius: 6px; background: rgba(13, 15, 15, .82); text-shadow: none; }
 .alr-band-strip { position: absolute; inset: 0 0 0 38%; display: flex; gap: 3px; img { position: static; flex: 1; width: 0; object-position: 50% 45%; } }
 
 :root .alr-band {
@@ -65,6 +66,7 @@
   > :not(.alr-band-pic) { position: relative; }
   .alr-crumbs { padding-bottom: 8px; }
   .alr-crumbs, .alr-crumbs a { color: #c9c2b6 !important; }
+  .alr-ph-title { text-wrap: balance; }
   .alr-ph-sub { max-width: 30em; color: #c9c2b6; }
   .alr-btn { border-color: #8b8176 !important; background: rgba(13, 15, 15, .72) !important; color: #ede8de !important; }
 }
@@ -72,14 +74,16 @@
 :root div.page-header .popover-hint .alr-band h1.alr-ph-title.alr-ph-title.alr-ph-title.alr-ph-title { color: #ede8de !important; }
 
 // Narrower banners show more of the picture's width, so nothing at its edges is cut.
+// Long titles wrap before they reach the picture.
+@media (min-width: 801px) { :root .alr-band .alr-ph-title { max-width: 56%; } }
 @media (min-width: 801px) and (max-width: 1250px) { .alr-band-pic > img { width: 78%; } }
 @media (max-width: 800px) {
   .alr-band-pic {
     img { width: 100%; height: 170px !important; }
     > svg { z-index: 1; right: 92px; top: 16px; width: 122px; height: 104px !important; }
     &::after { background: var(--alr-scan), linear-gradient(rgba(13, 15, 15, .1) 100px, #0d0f0f 169px); }
-    > i { left: 20px; }
-    > b { right: 20px; }
+    > i { left: 12px; }
+    > b { right: 12px; }
   }
   .alr-band-strip { inset: 0 0 auto; height: 170px; img { width: 0; } }
   :root .alr-band { min-height: 250px; padding: 118px 20px 22px; margin-top: 4px; }
@@ -180,7 +184,7 @@
 :root a.alr-lcard > .alr-lcard-num { margin: -22px -24px 14px; padding: 20px 24px; background: var(--alr-scan), radial-gradient(circle at 20% 50%, #4a261a, #0d0f0f 70%); color: #f0b9a3; font-size: 58px; }
 // Cards with no picture carry the logo in the corner.
 :root a.alr-lcard:not(.alr-lcard-pic, :has(> .alr-lcard-num, > .alr-trace)) {
-  position: relative;
+  position: relative; padding-right: 64px !important;
   &::after { content: ""; position: absolute; right: 14px; bottom: 14px; width: 50px; height: 43px; background: var(--alr-accent); opacity: .13; mask: url("/static/site/seal.svg") center / contain no-repeat; transition: opacity .2s; }
   &:hover::after { opacity: .35; }
 }
@@ -228,7 +232,7 @@
   .alr-mod-chip { background: rgba(13, 15, 15, .72) !important; border-color: #8b8176 !important; color: #ede8de !important; }
   .alr-mod-icon { box-shadow: 5px 5px 0 rgba(0, 0, 0, .5); }
   .alr-mod-act { margin-left: auto; }
-  .alr-mod-count { color: #d6cfc3; text-shadow: 0 1px 4px #000; }
+  .alr-mod-count:not(:empty) { padding: 3px 9px; border-radius: 6px; background: rgba(13, 15, 15, .82); color: #ede8de; }
   .alr-mod-btn-pri { background: #e08a6b !important; color: #1a1210 !important; box-shadow: 0 6px 20px rgba(0, 0, 0, .55); }
   .alr-mod-menu { color: var(--alr-text); }
 }

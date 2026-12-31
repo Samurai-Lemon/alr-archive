@@ -740,6 +740,7 @@ code {
 }
 
 pre code {
+  white-space: pre-wrap;
   background: none !important;
   color: var(--alr-text-2) !important;
   padding: 0 !important;
@@ -3059,7 +3060,7 @@ body[data-slug="Shop-Soon"] .page-header { display: block !important; height: au
 .alr-shop-product-grid { margin-top: 8px; }
 .alr-shop-loading { display: flex; align-items: center; justify-content: center; min-height: 200px; border: 1px dashed var(--alr-border-strong); border-radius: var(--alr-r-md); }
 .alr-shop-loading-text { font-size: 13px; color: var(--alr-muted); font-family: var(--codeFont); }
-.alr-shop-empty { display: flex; align-items: center; justify-content: center; min-height: 200px; font-size: 15px; color: var(--alr-text-2); border: 1px dashed var(--alr-border-strong); border-radius: var(--alr-r-md); text-align: center; padding: 20px; }
+.alr-shop-empty { display: grid; place-content: center; min-height: 200px; font-size: 15px; color: var(--alr-text-2); border: 1px dashed var(--alr-border-strong); border-radius: var(--alr-r-md); text-align: center; padding: 20px; }
 .alr-shop-empty a { color: var(--alr-accent-text) !important; }
 .alr-shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .alr-shop-card { background: var(--alr-surface); border: 1px solid var(--alr-border); border-radius: var(--alr-r-md); overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
@@ -3492,7 +3493,7 @@ body[data-slug^="Submit-"] .alr-submit-btn[type="submit"] { position: relative; 
     padding: 10px 12px !important;
     box-shadow: 1px 0 0 var(--alr-border), 0 1px 0 var(--alr-border);
   }
-  .alr-echo-tile dt { font-size: 11px !important; }
+  .alr-echo-tile dt { font-size: 12.5px !important; }
   .alr-echo-tile dd { font-size: 13.5px !important; margin-top: 2px !important; }
   .alr-echo-tile-sub { display: none !important; }
 
@@ -3561,7 +3562,7 @@ body[data-slug^="Submit-"] .alr-submit-btn[type="submit"] { position: relative; 
     font-weight: 400 !important;
   }
   a.alr-echo-pager-link.alr-echo-pager-next { align-items: flex-end; text-align: right; }
-  .alr-echo-pager-id { font-family: var(--codeFont); font-size: 11.5px; color: var(--alr-muted); }
+  .alr-echo-pager-id { font-family: var(--codeFont); font-size: 12.5px; color: var(--alr-muted); }
   .alr-echo-pager-name { font-weight: 600; font-size: 14px; }
 
   // ── Registry: one-line rows in one card; tap a row to open its details inline ──
@@ -3816,16 +3817,16 @@ h2.alr-mod-files-title { font-size: 19px; margin: 0 !important; padding: 18px 22
 .alr-mod-file-ver { font-weight: 600; min-width: 90px; display: flex; align-items: center; gap: 8px; }
 .alr-mod-file-what { flex: 1; min-width: 200px; font-size: 13.5px; color: var(--alr-muted); }
 .alr-mod-file-what span { color: var(--alr-text-2); }
-.alr-mod-file-date { font-size: 13px; color: var(--alr-muted); }
+.alr-mod-file-date { font-size: 13px; white-space: nowrap; color: var(--alr-muted); }
 .alr-mod-file-dl { display: flex; gap: 6px; flex-wrap: wrap; }
 .alr-mod-badge {
-  font-size: 11px; font-weight: 600; border-radius: 6px; padding: 2px 7px;
-  color: var(--alr-s1); background: color-mix(in srgb, var(--alr-s1) 14%, transparent);
+  font-size: 12.5px; font-weight: 600; border-radius: 6px; padding: 2px 7px;
+  color: color-mix(in srgb, var(--alr-s1) 78%, var(--alr-text)); background: color-mix(in srgb, var(--alr-s1) 14%, transparent);
 }
-.alr-mod-badge-beta { color: var(--alr-s3); background: color-mix(in srgb, var(--alr-s3) 14%, transparent); }
+.alr-mod-badge-beta { color: color-mix(in srgb, var(--alr-s3) 78%, var(--alr-text)); background: color-mix(in srgb, var(--alr-s3) 14%, transparent); }
 .alr-mods-disclaimer {
   margin: 12px 0 0 !important; padding: 0 22px 16px; font-family: var(--codeFont);
-  font-size: 11px; letter-spacing: .02em; color: var(--alr-muted); text-transform: uppercase;
+  font-size: 12px; letter-spacing: .02em; color: var(--alr-muted); text-transform: uppercase;
 }
 .alr-mods > .alr-mods-disclaimer { padding: 0; }
 

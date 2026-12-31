@@ -173,6 +173,8 @@ div.page-header .popover-hint h1.alr-ph-title.alr-ph-title.alr-ph-title.alr-ph-t
   > .on { background: var(--alr-text) !important; color: var(--alr-bg) !important; }
 }
 @media (max-width: 800px) { .alr-seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; > * { flex-shrink: 0; padding: 0 13px !important; } } }
+// All five kinds of submission fit across a phone.
+@media (max-width: 800px) { .alr-submit-types { width: 100%; gap: 0; > * { flex: 1 0 auto; justify-content: center; padding: 0 5px !important; font-size: 14px; .alr-sym { display: none; } } } }
 
 .alr-sec-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px;
@@ -294,6 +296,13 @@ body:is([data-slug="Equipment/index"], [data-slug="Stories/index"]) .page-listin
 // Folder and tag lists show their plain title.
 div.page-header .popover-hint h1.article-title.article-title.article-title.article-title { display: block !important; margin: 0 0 24px !important; }
 .page-listing { margin: 0 !important; padding: 0 !important; ul { padding: 0; } }
+#quartz-body .center > .popover-hint:has(.page-listing) { margin-left: max(0px, 50% - 540px) !important; }
+// One date column for the whole list, so every title starts on the same line.
+.page-listing li.section-li > .section {
+  grid-template-columns: 104px minmax(0, 1fr) auto; align-items: baseline;
+  .meta { margin: 0; opacity: 1; font-size: 14px; white-space: nowrap; color: var(--alr-text-2); }
+  .desc > h3 { margin: 0 !important; line-height: 1.4 !important; > a { padding: 0 !important; } }
+}
 
 // Mods and Shop keep their own cards; only the outer spacing changes.
 .alr-mods, .alr-shop { padding-top: 0 !important; }
@@ -328,11 +337,15 @@ dl.alr-echo-tiles {
   .alr-echo-tile { border: 0; border-radius: 0; background: none; padding: 16px 24px; }
   .alr-echo-tile dt { font-size: 14px; }
   .alr-echo-tile dd { margin-top: 3px; font-size: 16px; }
+  .alr-echo-tile:has(.alr-echo-tile-icon) dd { white-space: nowrap; }
 }
+.callout[data-callout="info"] .callout-content p > strong:first-child ~ strong::before { content: "\a"; white-space: pre; }
 .alr-echo-toc { background: none !important; border: 0 !important; padding: 0 !important; }
 .alr-echo-toc-title { font-size: 16px !important; font-weight: 600; color: var(--alr-text) !important; }
 @media (min-width: 801px) { .alr-echo-toc a { padding: 7px 0 !important; &:hover { background: none !important; } } }
 @media (min-width: 1200px) { #quartz-body .center:has(.alr-echo-hero) { grid-template-columns: minmax(0, 820px) 220px !important; justify-content: center; } }
+// Tablets: fewer, wider boxes so no fact runs into the next.
+@media (min-width: 801px) and (max-width: 1199px) { dl.alr-echo-tiles { grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)) !important; .alr-echo-tile { padding: 14px 14px; } } }
 @media (max-width: 800px) { dl.alr-echo-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; .alr-echo-tile { padding: 14px 20px; } } }
 
 .ordo-hero { margin-bottom: 0 !important; padding-bottom: 0 !important; }
@@ -417,6 +430,7 @@ div.page-header .popover-hint .alr-read h1.alr-echo-hero-title { display: block 
 
 // ─── 9 FORMS AND ACCOUNT ──────────────────────────────────
 .alr-submit-types { margin: 0 0 24px; }
+:root label[for="declaration"] { font-size: 14px !important; color: var(--alr-text-2) !important; }
 
 .alr-cert-find { display: flex; gap: 8px; input { width: 180px; height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--alr-border-strong); border-radius: var(--alr-r-sm); background: var(--alr-surface); font: 15px var(--codeFont); color: var(--alr-text); } }
 .alr-cert-wrap > .alr-ph-row { margin-bottom: 28px; > .alr-ph { flex: 1 1 320px; } }
@@ -450,10 +464,10 @@ article.alr-lost {
   .alr-btn { border-color: #6b6258 !important; color: #ede8de !important; }
   .alr-btn-pri { border-color: transparent !important; color: #1a1210 !important; background: #cc785c !important; }
 }
-.alr-lost-osd { position: absolute; inset: 18px 22px auto; display: flex; justify-content: space-between; font-family: $osd; font-size: 21px; line-height: 1; }
+article.alr-lost > .alr-lost-osd { position: absolute; inset: 18px 22px auto; width: auto !important; margin: 0 !important; display: flex; justify-content: space-between; font-family: $osd; font-size: 21px; line-height: 1; }
 .alr-lost-logo { position: absolute; right: 32px; bottom: 32px; opacity: .13; }
 @media (max-width: 800px) {
-  #quartz-body .center > article.alr-lost { min-height: 420px; padding: 72px 22px 190px !important; display: flex !important; > .alr-lost-logo { right: 22px; bottom: 22px; width: 170px; } }
+  #quartz-body .center > article.alr-lost { position: relative !important; min-height: 420px; padding: 72px 22px 190px !important; display: flex !important; > .alr-lost-logo { right: 22px; bottom: 22px; width: 170px; } }
 }
 
 // ─── 12 TABLETS AND SMALL WINDOWS ─────────────────────────

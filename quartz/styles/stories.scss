@@ -2,9 +2,9 @@
 
 body[data-slug="Stories/index"] .popover-hint > article { display: none; }
 /* The first story, large, then the rest in a grid. */
-.alr-story-top, .alr-story { position: relative; display: flex; overflow: hidden; border: 1px solid var(--alr-border); border-radius: var(--alr-r-lg) !important; background: var(--alr-surface) !important; color: var(--alr-text) !important; text-decoration: none !important; transition: border-color .15s; }
-.alr-story-top:hover, .alr-story:hover { border-color: var(--alr-accent); }
-.alr-story-top:focus-visible, .alr-story:focus-visible { outline: 3px solid var(--alr-accent); outline-offset: 3px; }
+.alr-story-top, .alr-story-card { position: relative; display: flex; overflow: hidden; border: 1px solid var(--alr-border); border-radius: var(--alr-r-lg) !important; background: var(--alr-surface) !important; color: var(--alr-text) !important; text-decoration: none !important; transition: border-color .15s; }
+.alr-story-top:hover, .alr-story-card:hover { border-color: var(--alr-accent); }
+.alr-story-top:focus-visible, .alr-story-card:focus-visible { outline: 3px solid var(--alr-accent); outline-offset: 3px; }
 .alr-story-pic { position: relative; flex: none; display: block; background: #0d0f0f; }
 .alr-story-pic img { display: block; width: 100%; height: 100% !important; margin: 0; border-radius: 0; object-fit: cover; }
 .alr-story-pic::after { content: ""; position: absolute; inset: 0; background: var(--alr-scan); }
@@ -22,8 +22,8 @@ body[data-slug="Stories/index"] .popover-hint > article { display: none; }
 .alr-story-top .alr-story-open { margin: 14px 0 22px; font-size: 18px; }
 .alr-story-top .alr-story-by { margin-top: 0; }
 .alr-stories { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 18px; }
-.alr-story { flex-direction: column; }
-.alr-story .alr-story-pic { height: 176px; }
+.alr-story-card { flex-direction: column; }
+.alr-story-card .alr-story-pic { height: 176px; }
 .alr-stories-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 0; padding: 22px 24px; border: 1px dashed var(--alr-border-strong); border-radius: var(--alr-r-lg); }
 .alr-stories-ask strong { display: block; font-size: 18px; color: var(--alr-text); }
 .alr-stories-ask span { color: var(--alr-text-2); font-size: 15px; }
