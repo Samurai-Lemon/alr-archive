@@ -223,12 +223,13 @@ function start(season: string) {
     }
     $(".alr-mon-tube i", mon)!.textContent = channel
     $(".alr-mon-name", mon)!.textContent = xmas ? "The Yule Log" : newYear ? (isJanuary() ? "Happy New Year" : "The Countdown") : "Midnight Movie"
-    $(".alr-mon-stab > :last-child", mon)!.textContent = xmas ? "On until December 30" : newYear ? "On until January 7" : "On until October 31"
+    $(".alr-mon-stab > :last-child", mon)!.textContent = xmas ? "On until December 30" : newYear ? (isJanuary() ? "On until January 7" : "Until midnight tonight") : "On until October 31"
     mon.setAttribute("href", xmas ? "/Shop" : "/Index/ECHO-Registry")
   }
   if (!still) {
     let step = 0
     window.setInterval(() => {
+      labelHome()
       const mon = $("#alr-mon")
       if (!mon?.offsetParent || document.hidden || mon.matches(":hover, :focus")) return
       step = (step + 1) % 4
@@ -425,6 +426,19 @@ function start(season: string) {
   }
   if (!still) requestAnimationFrame(tick)
 
+  // The words on the home picture. Also run while the page is open, so they change at midnight.
+  const labelHome = () => {
+    const label = $("#alr-osd-season")
+    if (label) {
+      const now = new Date()
+      const months = xmas ? [11] : newYear ? [0, 11] : [9]
+      label.textContent = xmas ? "HOLIDAY SPECIAL" : newYear ? (isJanuary() ? "HAPPY NEW YEAR" : "THE COUNTDOWN") : "MIDNIGHT MOVIE"
+      $("#alr-osd-ch")!.textContent = channel
+      const inSeason = months.includes(now.getMonth())
+      $("#alr-osd-date")!.textContent = inSeason ? ` · ${["JAN", "OCT", "", "DEC"][Math.max(0, now.getMonth() - 8)]} ${now.getDate()}` : xmas ? " · DEC 25" : newYear ? " · DEC 31" : " · OCT 31"
+    }
+  }
+
   // ─── Every page ─────────────────────────────────────────
   // Moving between pages replaces the markup, so everything is put back each time.
   document.addEventListener("nav", () => {
@@ -437,15 +451,7 @@ function start(season: string) {
     resized.disconnect()
     if (center) resized.observe(center)
 
-    const label = $("#alr-osd-season")
-    if (label) {
-      const now = new Date()
-      const months = xmas ? [11] : newYear ? [0, 11] : [9]
-      label.textContent = xmas ? "HOLIDAY SPECIAL" : newYear ? (isJanuary() ? "HAPPY NEW YEAR" : "THE COUNTDOWN") : "MIDNIGHT MOVIE"
-      $("#alr-osd-ch")!.textContent = channel
-      const inSeason = months.includes(now.getMonth())
-      $("#alr-osd-date")!.textContent = inSeason ? ` · ${["JAN", "OCT", "", "DEC"][Math.max(0, now.getMonth() - 8)]} ${now.getDate()}` : xmas ? " · DEC 25" : newYear ? " · DEC 31" : " · OCT 31"
-    }
+    labelHome()
     if (still) {
       paintAll()
       for (let i = 0; i < 40; i++) drawTv()
