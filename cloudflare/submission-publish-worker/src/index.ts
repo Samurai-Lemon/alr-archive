@@ -1,6 +1,6 @@
 // Fires on Supabase's Database Webhook for UPDATE on public.submissions. When a submission is
 // newly approved (status flips to "approved"), this builds the corresponding Echo/Reality/
-// Equipment/Organization markdown file per the site's real Archive Documentation Format docs,
+// Equipment/Organization/Story markdown file per the site's real Archive Documentation Format docs,
 // opens it as a branch + pull request against GITHUB_BASE_BRANCH (never commits directly — the
 // PR is the review checkpoint before anything goes live), and writes the PR url back onto the
 // submission row so the admin panel can link to it and redeliveries are a no-op.
@@ -26,7 +26,7 @@ export interface Env {
 interface SubmissionRow {
   id: string
   user_id: string
-  submission_type: "echo" | "reality" | "equipment" | "organization"
+  submission_type: "echo" | "reality" | "equipment" | "organization" | "story"
   title: string
   form_data: Record<string, string>
   status: string
@@ -308,6 +308,32 @@ Submitted by ${d.submitter_name || "an independent researcher"} for Archive revi
   return { path: `content/Organizations/${name}.md`, content: frontmatter + "\n\n" + body + "\n" }
 }
 
+// Becomes a note in content/Stories — see getStories in quartz/util/alrEntries.ts for what each
+// property does. JSON strings are valid YAML, so quotes and colons in a title can't break the note.
+function buildStory(sub: SubmissionRow): { path: string; content: string } {
+  const d = sub.form_data
+  const title = (d.story_title || sub.title).trim()
+  const about = (d.story_about || "").split(/[,;\n]/).map((s) => s.trim()).filter(Boolean)
+  const frontmatter = [
+    "---",
+    `title: ${JSON.stringify(title)}`,
+    "type: story",
+    `description: ${JSON.stringify((d.story_description || "").trim())}`,
+    `author: ${JSON.stringify((d.submitter_name || "").trim() || "Unsigned")}`,
+    ...(about.length ? ["about:", ...about.map((a) => `  - ${JSON.stringify(a)}`)] : []),
+    `date: ${new Date().toISOString().slice(0, 10)}`,
+    "---",
+  ].join("\n")
+  // Every line the writer started is a paragraph. "<" is escaped so nothing in a story runs as HTML.
+  const body = (d.story_text || "")
+    .split(/\r?\n/)
+    .map((line) => line.trim().replace(/</g, "&lt;"))
+    .filter(Boolean)
+    .map((line) => (/^([-*_])(\s*\1){2,}$/.test(line) ? "---" : line))
+    .join("\n\n")
+  return { path: `content/Stories/${safeFilename(title)}.md`, content: `${frontmatter}\n\n${body}\n` }
+}
+
 // ── GitHub REST helpers ──────────────────────────────────────────────────────────────────────
 
 async function gh(env: Env, path: string, init?: RequestInit): Promise<Response> {
@@ -356,7 +382,8 @@ async function createBranch(env: Env, branch: string, fromSha: string): Promise<
 
 async function putFile(env: Env, branch: string, path: string, content: string, message: string): Promise<void> {
   // btoa only handles Latin1 — encode UTF-8 bytes first so em dashes / smart quotes survive.
-  const base64 = btoa(String.fromCharCode(...new TextEncoder().encode(content)))
+  // One byte at a time: a long story has too many to pass to fromCharCode at once.
+  const base64 = btoa(Array.from(new TextEncoder().encode(content), (b) => String.fromCharCode(b)).join(""))
   const res = await gh(env, `/contents/${path.split("/").map(encodeURIComponent).join("/")}`, {
     method: "PUT",
     body: JSON.stringify({ message, content: base64, branch }),
@@ -399,6 +426,7 @@ const BADGE_BY_SUBMISSION_TYPE: Record<string, string> = {
   reality: "contributor_reality",
   equipment: "contributor_equipment",
   organization: "contributor_organization",
+  story: "contributor_story",
 }
 
 // Cumulative total-approved-submissions milestones. Numbers are just a starting point — easy to
@@ -665,6 +693,8 @@ export default {
         file = buildEquipment(sub)
       } else if (sub.submission_type === "organization") {
         file = buildOrganization(sub)
+      } else if (sub.submission_type === "story") {
+        file = buildStory(sub)
       } else {
         console.error("Unknown submission_type", sub.submission_type)
         return new Response("Unknown submission_type", { status: 400 })

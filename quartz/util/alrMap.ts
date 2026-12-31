@@ -1,4 +1,4 @@
-import { getEchoes, getRealities } from "./alrEntries"
+import { getEchoes, getRealities, getStories } from "./alrEntries"
 import { unescapeHTML } from "./escape"
 
 // The points and lines on the connection map (/Map). Nothing is listed by hand: every page in the
@@ -75,9 +75,10 @@ function reason(text: string, find: RegExp, signed: RegExp): string | undefined 
 export function getMap(allFiles: any[] = [], allSlugs: string[] = []): { nodes: MapNode[]; lines: MapLine[]; rows: [number, number] } {
   const echoes = getEchoes(allFiles, allSlugs)
   const realities = getRealities(allFiles, echoes)
+  const stories = getStories(allFiles, allSlugs)
   const textOf = (slug: string) => unescapeHTML(String(allFiles.find((f) => f.slug === slug)?.text ?? ""))
   const images = allSlugs.map(String).sort((a, b) => Number(b.endsWith(".webp")) - Number(a.endsWith(".webp"))).filter((s) => /^Images\/.+\.(webp|png|jpe?g)$/i.test(s) && !/ECHO-\d/.test(s))
-  type Entry = Omit<MapNode, "wide" | "tall"> & { find: RegExp; body: string; links: string[] }
+  type Entry = Omit<MapNode, "wide" | "tall"> & { find: RegExp; body: string; links: string[]; about?: string[] }
   const linksOf = (slug: string): string[] => (allFiles.find((f) => f.slug === slug)?.links ?? []).map(String)
 
   const pages: Entry[] = allFiles.flatMap((f) => {
@@ -93,9 +94,10 @@ export function getMap(allFiles: any[] = [], allSlugs: string[] = []): { nodes: 
       const file = plain(s.slice(7).replace(/\.\w+$/, ""))
       return file.length > 3 && plain(name).startsWith(file)
     })
+    const story = stories.find((s) => s.slug === slug)
     const names = [name, bare(name), ...(EXTRA[id]?.also ?? []), ...[fm.aliases ?? []].flat().map(String)]
     return [{
-      id, name, kind: kind[0], type: kind[1], href: `/${slug}`, body, links: linksOf(slug), find: naming(kind[0] === "device" ? [...names, name.replace(/^Echo /, "ECHO ")] : names),
+      id, name, kind: kind[0], type: story?.example ? "Example, written by AI" : kind[1], about: story?.about.map((a) => a.id), href: `/${slug}`, body, links: linksOf(slug), find: naming(kind[0] === "device" ? [...names, name.replace(/^Echo /, "ECHO ")] : names),
       text: String(fm.description ?? "").trim() || EXTRA[id]?.text || (first.length > 170 ? first.slice(0, 160).replace(/[\s,;:—–-]+\S*$/, "") + "…" : first),
       img: img && `/${img}`,
     }]
@@ -119,7 +121,7 @@ export function getMap(allFiles: any[] = [], allSlugs: string[] = []): { nodes: 
   const known = new Set(entries.map((e) => e.id))
   for (const e of [...entries]) {
     if (e.kind === "system") continue // these use made-up numbers as examples
-    for (const id of e.body.match(/\b(ECHO|R)-\d{3}\b/g) ?? []) {
+    for (const id of `${e.body} ${e.about ?? ""}`.match(/\b(ECHO|R)-\d{3}\b/g) ?? []) {
       if (known.has(id)) continue
       known.add(id)
       const what = id.startsWith("R") ? "reality" : "echo"
@@ -143,6 +145,7 @@ export function getMap(allFiles: any[] = [], allSlugs: string[] = []): { nodes: 
   const lines: MapLine[] = []
   entries.forEach((a, i) =>
     entries.slice(i + 1).forEach((b) => {
+      if (a.about?.includes(b.id) || b.about?.includes(a.id)) return void lines.push({ a: a.id, b: b.id, why: "What the story is about.", quiet: false })
       const why = reason(b.body, a.find, signed) ?? reason(a.body, b.find, signed)
       const other = reason(a.body, b.find, signed)
       const best = (why?.startsWith("Someone") && other ? other : why) ?? (linked(a, b) || linked(b, a) ? "Linked in the file." : undefined)
@@ -155,7 +158,7 @@ export function getMap(allFiles: any[] = [], allSlugs: string[] = []): { nodes: 
   )
   const wide = arrange(entries, lines, false)
   const tall = arrange(entries, lines, true)
-  return { nodes: entries.map(({ find, body, links: _, ...n }, i) => ({ ...n, wide: wide.at[i], tall: tall.at[i] })), lines, rows: [wide.rows, tall.rows] }
+  return { nodes: entries.map(({ find, body, links: _, about: __, ...n }, i) => ({ ...n, wide: wide.at[i], tall: tall.at[i] })), lines, rows: [wide.rows, tall.rows] }
 }
 
 // Gives every point its own spot on a staggered grid, so none can overlap, then keeps swapping spots

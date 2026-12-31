@@ -25,6 +25,58 @@ export type RealityEntry = {
   echo?: EchoEntry
 }
 
+// A story is any note in the Stories folder. Its properties:
+//   title, description, author
+//   about     what it is about: ECHO-128, R-052 or the name of a device. The first echo gives it its picture
+//   image     another picture from Images/, if you'd rather
+//   opening   the lines shown on the Stories page (the description, if left out)
+//   example   true marks it everywhere as an example written by AI, not a real story
+export type StoryAbout = { id: string; label: string; name: string; href?: string; image?: string }
+export type StoryEntry = { slug: string; href: string; title: string; description: string; opening: string; author: string; minutes: number; example: boolean; image?: string; about: StoryAbout[] }
+
+export function getStories(allFiles: any[] = [], allSlugs: string[] = []): StoryEntry[] {
+  const files = allFiles.filter((f) => String(f.slug ?? "").startsWith("Stories/") && !String(f.slug).endsWith("/index"))
+  if (!files.length) return []
+  const echoes = getEchoes(allFiles, allSlugs)
+  const realities = getRealities(allFiles, echoes)
+  const about = (what: string): StoryAbout => {
+    const id = what.match(/\b(ECHO|R)-\d+/i)?.[0].toUpperCase()
+    if (id?.startsWith("E")) {
+      const e = echoes.find((x) => x.id === id)
+      return { id, label: "Echo", name: e?.name ?? id, href: e?.href, image: e?.image }
+    }
+    if (id) return { id, label: "Reality", name: id, href: realities.find((r) => r.id === id)?.href }
+    const name = what.replace(/[[\]]/g, "").split("|")[0].trim()
+    const page = allFiles.find((f) => String(f.frontmatter?.title ?? "").toLowerCase() === name.toLowerCase())
+    const slug = String(page?.slug ?? "")
+    return { id: slug.split("/").pop() || name, label: slug.startsWith("Equipment/") ? "Device" : "About", name, href: page && `/${slug}` }
+  }
+  return files
+    .map((f) => {
+      const slug = String(f.slug)
+      const fm = (f.frontmatter ?? {}) as Record<string, unknown>
+      const on = [fm.about ?? []].flat().map(String).filter(Boolean).map(about)
+      const own = String(fm.image ?? "").replace(/[[\]]/g, "").split("/").pop()!.trim().replace(/\s/g, "-")
+      const description = String(fm.description ?? "").trim()
+      return {
+        slug,
+        href: `/${slug}`,
+        title: String(fm.title ?? slug.split("/").pop()),
+        description,
+        opening: String(fm.opening ?? "").trim() || description,
+        author: String(fm.author ?? fm.submitted_by ?? "").trim() || "Unsigned",
+        minutes: Math.max(1, Math.round(String(f.text ?? "").split(/\s+/).length / 200)),
+        example: fm.example === true || fm.example === "true",
+        image: own ? `/Images/${own}` : on.find((a) => a.image)?.image,
+        about: on,
+        when: Number(f.dates?.created ?? 0),
+      }
+    })
+    // Newest first, with examples last.
+    .sort((a, b) => Number(a.example) - Number(b.example) || b.when - a.when || a.title.localeCompare(b.title))
+    .map(({ when: _, ...s }) => s)
+}
+
 // One-line summaries for lists and cards. A "description" in an entry's own frontmatter wins over these.
 const SUMMARIES: Record<string, string> = {
   "ECHO-000": "The structure that houses the Initiative itself",

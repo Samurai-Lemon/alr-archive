@@ -10,6 +10,7 @@ const ALRMobileBack: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
   const slug = String(fileData.slug ?? "")
 
   let href = ""
+  let label = "Registry"
   let id = ""
   if (type === "echo") {
     href = "/Index/ECHO-Registry"
@@ -18,15 +19,19 @@ const ALRMobileBack: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
     href = "/Index/Reality-Registry"
     id = ((title.match(/R-\d+/i) ?? slug.match(/R-\d+/i)) ?? [""])[0].toUpperCase()
   }
+  if (slug.startsWith("Stories/") && !slug.endsWith("/index")) {
+    href = "/Stories/"
+    label = "Stories"
+  }
   if (!href) return null
 
   return (
     <div class="alr-mback">
-      <a href={href} class="internal alr-mback-link" aria-label="Back to the registry">
+      <a href={href} class="internal alr-mback-link" aria-label={`Back to ${label === "Stories" ? "all stories" : "the registry"}`}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <polyline points="15 18 9 12 15 6" />
         </svg>
-        Registry
+        {label}
       </a>
       {id && <span class="alr-mback-id">{id}</span>}
     </div>

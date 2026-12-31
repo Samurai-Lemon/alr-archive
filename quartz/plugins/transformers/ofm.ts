@@ -13,6 +13,7 @@ import { ReplaceFunction, findAndReplace as mdastFindReplace } from "mdast-util-
 import rehypeRaw from "rehype-raw"
 import { SKIP, visit } from "unist-util-visit"
 import path from "path"
+import { escapeHTML } from "../../util/escape"
 import { splitAnchor } from "../../util/path"
 import { JSResource, CSSResource } from "../../util/resources"
 // @ts-ignore
@@ -256,7 +257,7 @@ export const ObsidianFlavoredMarkdown: QuartzTransformerPlugin<Partial<Options>>
                   ) {
                     return {
                       type: "html",
-                      value: `<audio src="${url}" controls></audio>`,
+                      value: `<audio src="${url}" title="${escapeHTML(alias ?? "").replace(/"/g, "&quot;")}" controls></audio>`,
                     }
                   } else if ([".pdf"].includes(ext)) {
                     return {

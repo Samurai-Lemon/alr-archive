@@ -6,6 +6,7 @@ const PATHS: Record<string, any> = {
   home: <path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" />,
   echoes: <path d="M2 12h3l2-6 4 12 3-9 2 3h6" />,
   realities: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
+  stories: <><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><circle cx="8" cy="11" r="1.9" /><circle cx="16" cy="11" r="1.9" /><path d="M9.9 11h4.2M7 19l1.4-3h7.2L17 19" /></>,
   initiative: <path d="M3 10l9-6 9 6M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18" />,
   guide: <path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12" />,
   equipment: <><rect x="5" y="3" width="14" height="18" rx="2" /><circle cx="12" cy="10" r="3" /><path d="M9 17h6" /></>,

@@ -14,6 +14,7 @@ const SCENES = {
   guide: { ch: "04", img: "guide", at: "50% 45%" },
   equipment: { ch: "05", img: "equipment", at: "50% 60%" },
   apps: { ch: "06", img: "apps", at: "50% 45%" },
+  stories: { ch: "07", img: "stories", at: "50% 50%" },
   mods: { ch: "08", img: "mods", at: "50% 62%" },
   submit: { ch: "09", img: "submit", at: "50% 30%" },
   shop: { ch: "10", img: "shop", at: "50% 70%" },

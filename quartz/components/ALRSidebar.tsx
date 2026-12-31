@@ -1,7 +1,7 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { Icon } from "./ALRIcon"
 import { Sym } from "./ALRArt"
-import { CLASS_PLURALS, EchoEntry, getEchoes, getRealities } from "../util/alrEntries"
+import { CLASS_PLURALS, EchoEntry, getEchoes, getRealities, getStories } from "../util/alrEntries"
 
 // The main menu. One plain list: the lore sections open in place to show their pages, then the
 // tools and downloads. The section holding the current page starts open. On phones the same list
@@ -80,6 +80,7 @@ const ALRSidebar: QuartzComponent = ({ allFiles, fileData, ctx }: QuartzComponen
   const files = allFiles ?? []
   const echoes = getEchoes(files, ctx?.allSlugs as any)
   const realities = getRealities(files, echoes)
+  const stories = getStories(files, ctx?.allSlugs as any)
   const currentEcho = echoes.find((e) => e.slug === here)
 
   // Pages under a folder, in the given order first and then A–Z.
@@ -113,6 +114,14 @@ const ALRSidebar: QuartzComponent = ({ allFiles, fileData, ctx }: QuartzComponen
       items: [
         { name: "All reports", href: "/Index/Reality-Registry" },
         ...realities.map((r) => ({ name: r.id, href: r.href })),
+      ],
+    },
+    {
+      icon: "stories",
+      title: "Stories",
+      items: [
+        { name: "All stories", href: "/Stories/", count: stories.length },
+        ...stories.map((s) => ({ name: s.title, href: s.href })),
       ],
     },
     {

@@ -192,6 +192,14 @@ const AccountScript: QuartzComponent = () => {
         { key: "submitter_notes", label: "Submitter Notes" },
       ],
     },
+    story: {
+      classification: [{ key: "story_about", label: "About" }],
+      sections: [
+        { key: "story_description", label: "Description" },
+        { key: "story_text", label: "Story" },
+        { key: "submitter_notes", label: "Submitter Notes" },
+      ],
+    },
   };
 
   // Fourthwall doesn't expose a real carrier tracking number/link to shop owners through any
@@ -425,6 +433,7 @@ const AccountScript: QuartzComponent = () => {
     { key: "contributor_reality", label: "Reality Investigation", desc: "Field Contributor", how: "Get a reality report approved" },
     { key: "contributor_equipment", label: "Device Development", desc: "Field Contributor", how: "Get a piece of equipment approved" },
     { key: "contributor_organization", label: "Archive Operations", desc: "Field Contributor", how: "Get an organization approved" },
+    { key: "contributor_story", label: "Archive Stories", desc: "Field Contributor", how: "Get a story approved" },
     { key: "correspondent_tier_1", label: "Field Correspondent", desc: "5 approved entries", count: 5 },
     { key: "correspondent_tier_2", label: "Senior Field Correspondent", desc: "15 approved entries", count: 15 },
     { key: "correspondent_tier_3", label: "Distinguished Correspondent", desc: "30 approved entries", count: 30 },
@@ -691,12 +700,13 @@ const AccountScript: QuartzComponent = () => {
     }).catch(function() {});
   }
 
-  // ── Submit forms (Submit-Echo/Reality/Equipment/Organization): mirror into Supabase ──
+  // ── Submit forms (Submit-Echo/Reality/Equipment/Organization/Story): mirror into Supabase ──
   var SUBMISSION_TYPE_BY_PATH = {
     "/Submit-Echo": { type: "echo", titleField: "echo_name" },
     "/Submit-Reality": { type: "reality", titleField: "reality_name" },
     "/Submit-Equipment": { type: "equipment", titleField: "device_name" },
-    "/Submit-Organization": { type: "organization", titleField: "organization_name" }
+    "/Submit-Organization": { type: "organization", titleField: "organization_name" },
+    "/Submit-Story": { type: "story", titleField: "story_title" }
   };
 
   function recordSubmission(config, payload) {

@@ -15,6 +15,8 @@ import ALRPageBanner, { hasPageBanner } from "./quartz/components/broadcast/ALRP
 import ALRBroadcastScript from "./quartz/components/broadcast/ALRBroadcastScript"
 import ALRReading, { ALRDivisions, isReadingPage, isInitiativePage } from "./quartz/components/ALRReading"
 import ALRClassification, { isClassificationPage } from "./quartz/components/ALRClassification"
+import ALRStories, { ALRStoryHead, ALRStoryEnd, isStory, isStories } from "./quartz/components/ALRStories"
+import ALRMedia from "./quartz/components/ALRMedia"
 import ALRMap from "./quartz/components/ALRMap"
 import ALRApps from "./quartz/components/ALRApps"
 import { ALRGuide, ALREquipment } from "./quartz/components/ALRHubs"
@@ -73,6 +75,11 @@ export const sharedPageComponents: SharedLayout = {
       component: ALRModFiles(),
       condition: isMod,
     }),
+    Component.ConditionalRender({
+      component: ALRStoryEnd(),
+      condition: isStory,
+    }),
+    ALRMedia(),
     ALRModsScript(),
     ALRBroadcastScript(),
     ALRSponsorSlot(),
@@ -86,7 +93,7 @@ export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
       component: Component.ALRBanner(),
-      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isOrdo(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page) && !isReadingPage(page) && !isBannerPage(page),
+      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isOrdo(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page) && !isReadingPage(page) && !isBannerPage(page) && !isStory(page) && !isStories(page),
     }),
     Component.ConditionalRender({
       component: ALRReading(),
@@ -107,6 +114,10 @@ export const defaultContentPageLayout: PageLayout = {
     Component.ConditionalRender({
       component: OrdoThreatStrip(),
       condition: isOrdo,
+    }),
+    Component.ConditionalRender({
+      component: ALRStoryHead(),
+      condition: isStory,
     }),
     Component.ConditionalRender({
       component: ALREchoHero(),
@@ -176,7 +187,7 @@ export const defaultListPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
       component: Component.ALRBanner(),
-      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isOrdo(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page) && !isReadingPage(page) && !isBannerPage(page),
+      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isOrdo(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page) && !isReadingPage(page) && !isBannerPage(page) && !isStory(page) && !isStories(page),
     }),
     Component.ConditionalRender({
       component: ALRReading(),
@@ -223,16 +234,20 @@ export const defaultListPageLayout: PageLayout = {
       condition: isModsIndex,
     }),
     Component.ConditionalRender({
+      component: ALRStories(),
+      condition: isStories,
+    }),
+    Component.ConditionalRender({
       component: ALREquipment(),
       condition: isEquipment,
     }),
     Component.ConditionalRender({
       component: Component.ArticleTitle(),
-      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page),
+      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page) && !isStories(page),
     }),
     Component.ConditionalRender({
       component: Component.ContentMeta(),
-      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page),
+      condition: (page) => !isHome(page) && !isEchoRegistry(page) && !isRealityRegistry(page) && !isEcho(page) && !isShop(page) && !isLabelCreator(page) && !isCert(page) && !isAccount(page) && !isAdmin(page) && !isMod(page) && !isModsIndex(page) && !isHub(page) && !isStories(page),
     }),
   ],
   left: [

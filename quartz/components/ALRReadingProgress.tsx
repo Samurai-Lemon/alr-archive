@@ -15,8 +15,8 @@ const ALRReadingProgress: QuartzComponent = () => {
           __html: `
 (function() {
   var EXCLUDED_EXACT = [
-    "/", "/Shop", "/Shop-Soon", "/Account", "/Admin", "/label-creator",
-    "/Submit-Echo", "/Submit-Reality", "/Submit-Equipment", "/Submit-Organization"
+    "/", "/Stories", "/Shop", "/Shop-Soon", "/Account", "/Admin", "/label-creator",
+    "/Submit-Echo", "/Submit-Reality", "/Submit-Equipment", "/Submit-Organization", "/Submit-Story"
   ];
 
   function normalizedPath() {

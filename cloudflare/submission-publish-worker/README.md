@@ -99,7 +99,7 @@ aren't reused.
 
 Right after the fresh pending→approved transition is confirmed (step 1 above), before attempting
 the GitHub publish steps, the Worker grants: a per-type badge (`contributor_echo`,
-`contributor_reality`, `contributor_equipment`, or `contributor_organization`), and — after
+`contributor_reality`, `contributor_equipment`, `contributor_organization`, or `contributor_story`), and — after
 counting the submitter's total approved submissions — any cumulative-count badge they've now
 crossed (`correspondent_tier_1` at 5, `_tier_2` at 15, `_tier_3` at 30; see
 `SUBMISSION_COUNT_TIERS` in `src/index.ts`). Display names live in

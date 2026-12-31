@@ -52,11 +52,11 @@ create trigger on_auth_user_created
   for each row execute procedure public.handle_new_user();
 
 -- ── submissions ────────────────────────────────────────────────────────────
--- Mirrors the four Submit-*.md / Formspree forms so a user can see their own submission history.
+-- Mirrors the Submit-*.md / Formspree forms so a user can see their own submission history.
 create table public.submissions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
-  submission_type text not null check (submission_type in ('echo', 'reality', 'equipment', 'organization')),
+  submission_type text not null check (submission_type in ('echo', 'reality', 'equipment', 'organization', 'story')),
   title text not null,
   form_data jsonb not null,
   status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),

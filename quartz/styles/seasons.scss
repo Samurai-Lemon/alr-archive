@@ -114,7 +114,7 @@
 
 // ─── BANNERS ──────────────────────────────────────────────
 @each $season in (halloween, christmas, newyear) {
-  @each $name in (home, realities, initiative, guide, submit, equipment, shop, mods, apps, grading) {
+  @each $name in (home, realities, stories, initiative, guide, submit, equipment, shop, mods, apps, grading) {
     :root[data-season="#{$season}"] img[src$="/banner-#{$name}.jpg"] { content: url("/static/seasons/#{$season}/banner-#{$name}.jpg"); }
   }
 }
