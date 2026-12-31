@@ -2,9 +2,10 @@
 -- migration, and deliberately not part of schema.sql's history. Grants the founding badge to
 -- every account that exists in the table AT THE MOMENT YOU RUN THIS — a one-time snapshot, not
 -- an ongoing rule. Anyone who signs up after this point never gets it, which is the whole point
--- of a "founding" designation. Re-running this later is harmless (on conflict do nothing), but
--- running it for the first time any later than intended will incorrectly backdate newer accounts
--- as "founding" too — so run it once, deliberately, not as part of routine setup.
+-- of a "founding" designation.
+--
+-- Already run at the badge launch on 2026-12-31. DO NOT run it again: nobody would get a second
+-- copy, but everyone who signed up since then would wrongly become "founding" too.
 
 insert into public.badges (user_id, badge_key)
 select id, 'founding_member'

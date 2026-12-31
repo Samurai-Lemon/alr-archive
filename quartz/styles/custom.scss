@@ -2201,7 +2201,7 @@ a.alr-panel-foot:hover { background: none; color: var(--alr-text) !important; }
 
   // The shared bottom detail panel is superseded by each echo/reality card's own inline
   // expansion — but Account/Admin use a single shared panel below their list instead (no
-  // per-row inline expansion), so that one must stay visible and is excluded here.
+  // per-row inline expansion), so that one (and the Account name card) must stay visible and is excluded here.
   .alr-reg-detail:not(.alr-account-shared-detail) { display: none; }
 }
 

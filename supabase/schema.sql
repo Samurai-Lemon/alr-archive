@@ -29,6 +29,11 @@ create policy "profiles are updatable by their owner"
   on public.profiles for update
   using (auth.uid() = id);
 
+-- The policy above covers the whole row, is_admin included, so without this anyone could make
+-- themselves an admin. Nothing on the site edits profiles. If that changes, grant only the
+-- columns it needs, e.g. grant update (display_name) on public.profiles to authenticated;
+revoke update on public.profiles from anon, authenticated;
+
 -- Auto-create a profile row whenever a new auth user is created.
 create function public.handle_new_user()
 returns trigger

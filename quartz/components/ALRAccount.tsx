@@ -67,10 +67,10 @@ const ALRAccount: QuartzComponent = (_props: QuartzComponentProps) => {
 
         <div id="alr-account-profile" style="display:none">
 
-          <div class="alr-reg-detail" style="margin-top:0">
+          <div class="alr-reg-detail alr-account-shared-detail" style="margin-top:0">
             <div class="alr-reg-detail-head" style="border-bottom:none;margin-bottom:0;padding-bottom:0">
               <div>
-                <div class="alr-reg-detail-id" id="alr-account-display-email"></div>
+                <div class="alr-reg-detail-id" id="alr-account-display-email" style="overflow-wrap:anywhere"></div>
                 <div class="alr-reg-detail-title" id="alr-account-display-name"></div>
               </div>
               <button type="button" class="alr-reg-view-btn" id="alr-account-logout-btn">Log Out</button>
