@@ -71,7 +71,8 @@ const ALRHomeDashboard: QuartzComponent = ({ allFiles, ctx }: QuartzComponentPro
           <p>Fragments persist when a reality collapses. The Archive documents what remains.</p>
           <div class="alr-hero2-btns">
             <a href="/Index/ECHO-Registry" class="alr-btn alr-btn-pri">Browse echoes</a>
-            <a href="/Guide" class="alr-btn">New here? Start with the guide</a>
+            <a href="/Map" class="alr-btn"><Icon name="map" size={18} />Connection map</a>
+            <a href="/Guide" class="alr-btn" aria-label="New here? Start with the guide">New here?</a>
           </div>
         </div>
       </section>
