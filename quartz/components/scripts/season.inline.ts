@@ -1,6 +1,8 @@
 // Holiday decorations. Does nothing unless ALRSeasons put data-season on <html>.
 // Every piece is drawn from small square blocks, to match the site's symbols and banners.
 
+import { midnightShow } from "./midnight"
+
 const season = document.documentElement.dataset.season
 if (season) start(season)
 
@@ -317,7 +319,7 @@ function start(season: string) {
     // January shows the year that has just begun.
     const begun = isJanuary()
     const year = begun ? now.getFullYear() : now.getFullYear() + 1
-    const left = Math.max(0, Math.floor((new Date(year, 0, 1).getTime() - now.getTime()) / 1000))
+    const left = Math.max(0, Math.ceil((new Date(year, 0, 1).getTime() - now.getTime()) / 1000))
     g.fillStyle = "#0b0d1f"
     g.fillRect(0, 0, 64, 40)
     if (!still) tvShells.forEach((s, i) => {
@@ -430,6 +432,38 @@ function start(season: string) {
       const inSeason = months.includes(now.getMonth())
       $("#alr-osd-date")!.textContent = inSeason ? ` · ${["JAN", "OCT", "", "DEC"][Math.max(0, now.getMonth() - 8)]} ${now.getDate()}` : xmas ? " · DEC 25" : newYear ? " · DEC 31" : " · OCT 31"
     }
+  }
+
+  // ─── Midnight on New Year's Eve ─────────────────────────
+  // Plays as the clock runs out. Anyone who misses it sees the fireworks once, on their first visit
+  // on January 1. Add ?newyear=1&midnight=1 to an address to preview it.
+  const SHOWN = "alr-newyear-shown"
+  let playing = false
+  const watchClock = () => {
+    if (playing || document.hidden || root.classList.contains("alr-app")) return
+    const now = new Date()
+    const firstDay = now.getMonth() === 0 && now.getDate() === 1
+    const year = isJanuary() ? now.getFullYear() : now.getFullYear() + 1
+    const wait = firstDay ? 0 : new Date(year, 0, 1).getTime() - now.getTime()
+    if (wait > 10_000 || (!firstDay && isJanuary())) return
+    try {
+      if (localStorage.getItem(SHOWN) === String(year)) return
+    } catch {
+      // Without storage it can't remember, so only play it live.
+      if (firstDay) return
+    }
+    playing = true
+    midnightShow(year, wait, () => {
+      try {
+        localStorage.setItem(SHOWN, String(year))
+      } catch {}
+    })
+  }
+  if (newYear) {
+    if (/[?&]midnight=1\b/.test(location.search)) {
+      playing = true
+      midnightShow(isJanuary() ? new Date().getFullYear() : new Date().getFullYear() + 1, 10_000, () => {})
+    } else window.setInterval(watchClock, 500)
   }
 
   // ─── Every page ─────────────────────────────────────────
