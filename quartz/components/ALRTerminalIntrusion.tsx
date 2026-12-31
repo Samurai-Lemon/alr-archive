@@ -3,7 +3,6 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 const ALRTerminalIntrusion: QuartzComponent = (_props: QuartzComponentProps) => {
   return (
     <>
-      <div id="alr-terminal-mount"></div>
       <script
         dangerouslySetInnerHTML={{
           __html: `
@@ -131,9 +130,18 @@ function typeLines(el, lines, li, ci, done) {
     var pos = getPosition();
     Object.keys(pos).forEach(function(k) { t.style[k] = pos[k]; });
 
-    var mount = document.getElementById("alr-terminal-mount");
-    if (!mount) { ACTIVE = false; return; }
-    mount.appendChild(t);
+    // Outside the page itself and in the browser's top layer, so nothing on the page can cover it.
+    document.documentElement.appendChild(t);
+    if (t.showPopover) {
+      t.popover = "manual";
+      t.showPopover();
+      // A picture viewer or a message box opened after it would cover it: step in front again.
+      var front = new MutationObserver(function(list) {
+        if (!t.isConnected) { front.disconnect(); return; }
+        if (list.some(function(m) { return m.target !== t && m.target.matches("dialog[open], [popover]"); })) { t.hidePopover(); t.showPopover(); }
+      });
+      front.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
+    }
 
     setTimeout(function() {
       t.classList.add("alr-terminal-visible");

@@ -295,7 +295,7 @@ const ALRLabelCreator: QuartzComponent = (_props: QuartzComponentProps) => {
         html.alr-app .alr-lc-desk{display:none!important}
         .alr-lc-right{container-type:inline-size}
         /* Opened as the installed web app: just the tool, no site menus. */
-        html.alr-app #quartz-header,html.alr-app .left.sidebar,html.alr-app .right.sidebar,html.alr-app .page-footer,html.alr-app footer,html.alr-app #alr-terminal-mount,html.alr-app .alr-lc .alr-ph{display:none!important}
+        html.alr-app #quartz-header,html.alr-app .left.sidebar,html.alr-app .right.sidebar,html.alr-app .page-footer,html.alr-app footer,html.alr-app .alr-terminal-intrusion,html.alr-app .alr-lc .alr-ph{display:none!important}
         html.alr-app .page-header > :not(.alr-lc):not(:has(.alr-lc)),html.alr-app .center > :not(.page-header){display:none!important}
         html.alr-app #quartz-body{display:block!important;padding:0!important;margin:0!important}
         html.alr-app .center{max-width:1100px!important;width:auto!important;margin:0 auto!important;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important}

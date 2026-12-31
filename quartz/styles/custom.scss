@@ -2941,9 +2941,9 @@ body::before {
 }
 
 // ─── TERMINAL INTRUSION (ambient lore popup) ──────────────
-#alr-terminal-mount { position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 101; pointer-events: none; }
+// Shown in the browser's top layer (ALRTerminalIntrusion.tsx); the z-index is for browsers without one.
 
-.alr-terminal-intrusion { position: fixed; width: 340px; background: var(--alr-surface); border: 1px solid var(--alr-border-strong); border-radius: var(--alr-r-md); font-family: var(--codeFont), monospace; pointer-events: none; opacity: 0; box-shadow: var(--alr-shadow); transition: opacity 0.8s ease; overflow: hidden; }
+.alr-terminal-intrusion { position: fixed; inset: auto; z-index: 2147483647; box-sizing: border-box; margin: 0; padding: 0; width: 340px; background: var(--alr-surface); border: 1px solid var(--alr-border-strong); border-radius: var(--alr-r-md); font-family: var(--codeFont), monospace; pointer-events: none; opacity: 0; box-shadow: var(--alr-shadow); transition: opacity 0.8s ease; overflow: hidden; }
 .alr-terminal-intrusion.alr-terminal-visible { opacity: 1; }
 .alr-terminal-titlebar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--alr-border); }
 .alr-terminal-titlebar-dots { display: flex; gap: 5px; }
@@ -2973,7 +2973,8 @@ body::before {
 // redefining the design tokens with an oxblood / parchment palette (dark and light). Tokens set
 // on <body> cascade to the header, sidebar and content, so no per-component overrides needed.
 // ═══════════════════════════════════════════════════════════
-body[data-slug="Foundations/Opposition/Ordo-Damnatio-Memoriae"] {
+body[data-slug="Foundations/Opposition/Ordo-Damnatio-Memoriae"],
+body[data-slug="Foundations/Opposition/Ordo-Damnatio-Memoriae"] ~ .alr-terminal-intrusion {
   --alr-bg: #110d0b;
   --alr-surface: #191210;
   --alr-surface-2: #22160f;
@@ -2996,7 +2997,8 @@ body[data-slug="Foundations/Opposition/Ordo-Damnatio-Memoriae"] {
   --alr-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
-:root[saved-theme="light"] body[data-slug="Foundations/Opposition/Ordo-Damnatio-Memoriae"] {
+:root[saved-theme="light"] body[data-slug="Foundations/Opposition/Ordo-Damnatio-Memoriae"],
+:root[saved-theme="light"] body[data-slug="Foundations/Opposition/Ordo-Damnatio-Memoriae"] ~ .alr-terminal-intrusion {
   --alr-bg: #f1e9dc;
   --alr-surface: #fbf6ee;
   --alr-surface-2: #e8dccb;
