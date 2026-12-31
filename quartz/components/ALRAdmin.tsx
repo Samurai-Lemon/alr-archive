@@ -43,6 +43,8 @@ const ALRAdmin: QuartzComponent = (_props: QuartzComponentProps) => {
             </div>
           </div>
 
+          <div class="alr-submit-hint" id="alr-admin-notice" role="status" style="margin:-8px 0 16px"></div>
+
           <div id="alr-admin-detail" class="alr-reg-detail alr-account-shared-detail" style="display:none"></div>
         </div>
 

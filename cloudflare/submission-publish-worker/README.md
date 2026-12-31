@@ -77,6 +77,24 @@ notices that and calls the Worker.
 5. It writes the PR url back onto the `submissions` row (`github_pr_url`, `published_at`) — the
    `/Admin` detail panel shows a "View PR →" link once that's set.
 
+## Deleting from /Admin
+
+The Delete button on `/Admin` calls `POST /delete` on this Worker with the admin's login token
+(no webhook involved, and it uses the secrets already set above). The Worker checks that the
+account is an admin, then:
+
+- if the PR was merged, removes the page from `v4`, even if it was renamed since (found by its
+  ECHO/R number, or by filename for equipment and organizations). That commit redeploys the site.
+- if the PR is still open, closes it.
+- deletes the `submissions` row last, so a failure part way can be retried.
+
+A submitter deleting their own row on `/Account` never touches the published page.
+
+The Obsidian note is not deleted. `deploy.sh` skips notes whose page was removed this way (it looks
+for the `Remove page: ` commit message). `deploy.bat` on Windows does not, so delete the note from
+Obsidian as well. Pictures in `content/Images` are kept, and removed echo numbers with a picture
+aren't reused.
+
 ## Badges
 
 Right after the fresh pending→approved transition is confirmed (step 1 above), before attempting

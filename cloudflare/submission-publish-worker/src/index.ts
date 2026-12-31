@@ -5,6 +5,9 @@
 // PR is the review checkpoint before anything goes live), and writes the PR url back onto the
 // submission row so the admin panel can link to it and redeliveries are a no-op.
 //
+// Also answers POST /delete from the /Admin page: removes a submission together with the page
+// that was published from it. See handleDelete below.
+//
 // Classification labels/section keys below are duplicated from quartz/util/alrClassifications.ts
 // and quartz/components/AccountScript.tsx's SUBMISSION_LAYOUTS (the same duplication pattern
 // AccountScript.tsx itself already uses, since neither runtime can import the other's module) —
@@ -462,8 +465,148 @@ function timingSafeEqual(a: string, b: string): boolean {
   return mismatch === 0
 }
 
+// ── Deleting from /Admin ────────────────────────────────────────────────────────────────────
+// Called straight from the admin's browser with their login token, not by the webhook: a webhook
+// can't tell an admin's delete from a submitter removing their own row, and only the first should
+// take the page down. The row goes last, so if GitHub fails the admin can simply try again.
+
+const SITE_ORIGIN = "https://alrinitiative.com"
+// deploy.sh looks for this prefix to know a page was removed on purpose. Keep the two in step.
+const REMOVE_PREFIX = "Remove page: "
+
+class UserError extends Error {
+  constructor(public status: number, message: string) {
+    super(message)
+  }
+}
+
+function deleteReply(status: number, body?: unknown): Response {
+  return new Response(body ? JSON.stringify(body) : null, {
+    status,
+    headers: {
+      "Access-Control-Allow-Origin": SITE_ORIGIN,
+      "Access-Control-Allow-Methods": "POST",
+      "Access-Control-Allow-Headers": "authorization, content-type",
+      "Content-Type": "application/json",
+    },
+  })
+}
+
+async function serviceRest(env: Env, path: string, init?: RequestInit): Promise<any> {
+  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, {
+    ...init,
+    headers: {
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+      Prefer: "return=representation",
+    },
+  })
+  if (!res.ok) throw new Error(`Database request failed: ${res.status} ${await res.text()}`)
+  return res.json()
+}
+
+async function requireAdmin(env: Env, request: Request): Promise<void> {
+  const auth = request.headers.get("Authorization") || ""
+  if (!auth.startsWith("Bearer ")) throw new UserError(401, "you need to log in first.")
+  const res = await fetch(`${env.SUPABASE_URL}/auth/v1/user`, {
+    headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: auth },
+  })
+  if (!res.ok) throw new UserError(401, "your login has expired. Log in again.")
+  const user: any = await res.json()
+  if (!user?.id) throw new UserError(401, "your login has expired. Log in again.")
+  const rows = await serviceRest(env, `profiles?id=eq.${encodeURIComponent(user.id)}&select=is_admin`)
+  if (rows[0]?.is_admin !== true) throw new UserError(403, "only admins can do this.")
+}
+
+const baseName = (path: string) => path.split("/").pop() || ""
+
+// Where the page is now. Pages often get renamed after merging, so fall back to the echo/reality
+// number, or for the unnumbered types, the same filename in another folder.
+async function findPage(env: Env, publishedAs: string): Promise<string | null> {
+  const res = await gh(env, `/git/trees/${await getBaseSha(env)}?recursive=1`)
+  if (!res.ok) throw new Error(`Failed to read repo tree: ${res.status} ${await res.text()}`)
+  const body: any = await res.json()
+  if (body.truncated) throw new Error("GitHub returned an incomplete file list")
+  const pages: string[] = body.tree
+    .map((e: any) => e.path)
+    .filter((p: string) => p.startsWith("content/") && p.endsWith(".md"))
+  if (pages.includes(publishedAs)) return publishedAs
+
+  const folder = publishedAs.split("/").slice(0, 2).join("/") + "/"
+  const id = baseName(publishedAs).match(folder === "content/Echoes/" ? /^ECHO-\d+/ : /R-\d+/)?.[0]
+  const numbered = folder === "content/Echoes/" || folder === "content/Reality Reports/"
+  const matches = numbered
+    ? pages.filter((p) => id && p.startsWith(folder) && new RegExp(`(^|[^A-Za-z0-9])${id}(?!\\d)`).test(baseName(p)))
+    : pages.filter((p) => baseName(p) === baseName(publishedAs))
+  if (matches.length > 1) throw new UserError(409, "more than one page could be the one to remove: " + matches.map(baseName).join(", "))
+  return matches[0] || null
+}
+
+async function removePublished(env: Env, prUrl: string): Promise<{ result: string; page?: string }> {
+  const prefix = `https://github.com/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/pull/`
+  const number = prUrl.startsWith(prefix) ? prUrl.slice(prefix.length) : ""
+  if (!/^\d+$/.test(number)) throw new UserError(409, "its GitHub link isn't one this site made.")
+
+  const prRes = await gh(env, `/pulls/${number}`)
+  if (!prRes.ok) throw new Error(`Failed to read PR: ${prRes.status} ${await prRes.text()}`)
+  const pr: any = await prRes.json()
+
+  if (!pr.merged) {
+    if (pr.state === "open") {
+      const res = await gh(env, `/pulls/${number}`, { method: "PATCH", body: JSON.stringify({ state: "closed" }) })
+      if (!res.ok) throw new Error(`Failed to close PR: ${res.status} ${await res.text()}`)
+    }
+    return { result: "draft_closed" }
+  }
+
+  const filesRes = await gh(env, `/pulls/${number}/files?per_page=100`)
+  if (!filesRes.ok) throw new Error(`Failed to read PR files: ${filesRes.status} ${await filesRes.text()}`)
+  const added = ((await filesRes.json()) as any[]).filter(
+    (f) => f.status === "added" && f.filename.startsWith("content/") && f.filename.endsWith(".md"),
+  )
+  if (added.length !== 1) throw new UserError(409, "couldn't tell which page came from it.")
+
+  const page = await findPage(env, added[0].filename)
+  if (!page) return { result: "already_gone" }
+
+  const url = `/contents/${page.split("/").map(encodeURIComponent).join("/")}`
+  const fileRes = await gh(env, `${url}?ref=${env.GITHUB_BASE_BRANCH}`)
+  if (!fileRes.ok) throw new Error(`Failed to read page: ${fileRes.status} ${await fileRes.text()}`)
+  const file: any = await fileRes.json()
+  const name = baseName(page).replace(/\.md$/, "")
+  const res = await gh(env, url, {
+    method: "DELETE",
+    body: JSON.stringify({ message: REMOVE_PREFIX + name, sha: file.sha, branch: env.GITHUB_BASE_BRANCH }),
+  })
+  if (!res.ok) throw new Error(`Failed to remove page: ${res.status} ${await res.text()}`)
+  return { result: "removed", page: name }
+}
+
+async function handleDelete(request: Request, env: Env): Promise<Response> {
+  if (request.method === "OPTIONS") return deleteReply(204)
+  if (request.method !== "POST") return deleteReply(405, { error: "method not allowed." })
+  try {
+    await requireAdmin(env, request)
+    const body: any = await request.json().catch(() => null)
+    const id = body?.id
+    if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) throw new UserError(400, "no submission was given.")
+    const [sub]: SubmissionRow[] = await serviceRest(env, `submissions?id=eq.${id}&select=*`)
+    if (!sub) return deleteReply(200, { result: "no_page" })
+
+    const done = sub.github_pr_url ? await removePublished(env, sub.github_pr_url) : { result: "no_page" }
+    await serviceRest(env, `submissions?id=eq.${id}`, { method: "DELETE" })
+    return deleteReply(200, done)
+  } catch (err: any) {
+    if (err instanceof UserError) return deleteReply(err.status, { error: err.message })
+    console.error("Delete failed", err.message)
+    return deleteReply(500, { error: "something went wrong on GitHub or the database. Try again." })
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    if (new URL(request.url).pathname === "/delete") return handleDelete(request, env)
+
     if (request.method !== "POST") {
       return new Response("Method not allowed", { status: 405 })
     }
@@ -512,7 +655,8 @@ export default {
       let file: { path: string; content: string }
 
       if (sub.submission_type === "echo") {
-        const id = await nextId(env, baseSha, "content/Echoes/", /ECHO-(\d+)/)
+        // All of content/, so a removed echo's leftover picture keeps its number from being reused.
+        const id = await nextId(env, baseSha, "content/", /ECHO-(\d+)/)
         file = buildEcho(sub, `ECHO-${id}`)
       } else if (sub.submission_type === "reality") {
         const id = await nextId(env, baseSha, "content/Reality Reports/", /R-(\d+)/)

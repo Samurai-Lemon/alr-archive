@@ -17,6 +17,7 @@ const AccountScript: QuartzComponent = () => {
   // are what actually keep users' data private, not hiding this key.
   var SUPABASE_URL = "https://jkxduwtsssxayscbaxet.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_lbVFeryLdCR19axiOZKWcA_RdToAKOb";
+  var PUBLISH_WORKER = "https://alr-submission-publish.lamouttejohn.workers.dev";
   var SUPABASE_SDK_SRC = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
   var CONFIGURED = SUPABASE_URL.indexOf("YOUR_SUPABASE") !== 0;
 
@@ -242,7 +243,7 @@ const AccountScript: QuartzComponent = () => {
   // Shared with the /Admin review queue: classification-cell + prose-section body used by both
   // the submitter's own read-only view and the admin's review view. showPrLink is admin-only —
   // it's a raw GitHub PR url and this repo may not be public, so it's never shown to submitters.
-  // allowDelete is the reverse — only the submitter's own view gets a delete button, never admin.
+  // allowDelete is the reverse — only the submitter's own view gets this delete button (the admin view adds its own).
   function buildSubmissionDetailHtml(sub, showPrLink, allowDelete) {
     var date = sub.created_at ? new Date(sub.created_at).toLocaleDateString() : "";
     var data = sub.form_data || {};
@@ -815,7 +816,8 @@ const AccountScript: QuartzComponent = () => {
       '<div class="alr-submit-actions" style="margin-top:12px">' +
       '<button type="button" class="alr-submit-btn" id="alr-admin-approve-btn">Approve</button>' +
       '<button type="button" class="alr-submit-btn" id="alr-admin-reject-btn" style="background:#a85c42">Reject</button>' +
-      '<span class="alr-submit-hint" id="alr-admin-save-status"></span></div>';
+      '<span class="alr-submit-hint" id="alr-admin-save-status"></span>' +
+      '<button type="button" class="alr-submit-btn" id="alr-admin-delete-btn" style="margin-left:auto;background:transparent;border:1px solid #a85c42;color:var(--alr-text)">Delete</button></div>';
 
     panel.innerHTML = html;
     panel.style.display = "";
@@ -836,7 +838,47 @@ const AccountScript: QuartzComponent = () => {
       });
     }
 
+    // Goes through the Worker, because the published page lives on GitHub, not in the database.
+    function deleteSubmission(sb, btn) {
+      var data = sub.form_data || {};
+      var from = data.submitter_name || data.submitter_email || "an unknown submitter";
+      var warning = 'Delete "' + sub.title + '" from ' + from + "? " +
+        (sub.github_pr_url ? "If its page is on the site, the page will be removed too. " : "") + "This can't be undone.";
+      if (!window.confirm(warning)) return;
+      var status$ = document.getElementById("alr-admin-save-status");
+      var notice = document.getElementById("alr-admin-notice");
+      btn.disabled = true;
+      if (notice) notice.textContent = "";
+      if (status$) status$.textContent = "Deleting...";
+      sb.auth.getSession().then(function(got) {
+        if (!got.data.session) throw new Error("you need to log in first.");
+        return fetch(PUBLISH_WORKER + "/delete", {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + got.data.session.access_token, "Content-Type": "application/json" },
+          body: JSON.stringify({ id: sub.id })
+        });
+      }).then(function(res) {
+        return res.json().then(function(body) {
+          if (!res.ok) throw new Error(body.error || "something went wrong.");
+          return body;
+        });
+      }).then(function(body) {
+        adminSubmissions = adminSubmissions.filter(function(s) { return s.id !== sub.id; });
+        if (adminDetailId === sub.id) renderAdminDetail(null);
+        else renderAdminQueue();
+        if (notice) notice.textContent = 'Deleted "' + sub.title + '".' + (
+          body.result === "removed" ? ' The page "' + body.page + '" will be gone from the site in a minute or two. Delete its note in Obsidian too.' :
+          body.result === "draft_closed" ? " Its draft was never published, and is now closed." :
+          body.result === "already_gone" ? " No page for it was found on the site." : "");
+      }).catch(function(err) {
+        if (status$) status$.textContent = "Not deleted: " + err.message;
+        btn.disabled = false;
+      });
+    }
+
     getClient().then(function(sb) {
+      var deleteBtn = document.getElementById("alr-admin-delete-btn");
+      if (deleteBtn) deleteBtn.addEventListener("click", function() { deleteSubmission(sb, deleteBtn); });
       var approveBtn = document.getElementById("alr-admin-approve-btn");
       var rejectBtn = document.getElementById("alr-admin-reject-btn");
       if (approveBtn) approveBtn.addEventListener("click", function() { saveReview(sb, "approved"); });

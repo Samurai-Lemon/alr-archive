@@ -37,6 +37,18 @@ find "$NOTES" -name .DS_Store -delete
 # Same words? (ignores Windows line endings)
 same() { cmp -s "$1" "$2" || diff -q --strip-trailing-cr "$1" "$2" >/dev/null 2>&1; }
 
+# Leave out notes whose page was deleted on the Admin page, or copying would put them back.
+# (A note edited after that is published again.) The Admin page's commits start with "Remove page: ".
+while IFS= read -r -d '' note; do
+  f="content/${note#"$NOTES"/}"
+  [ -e "$f" ] && continue
+  read -r when what < <(git log -1 --format='%ct %s' -- "$f")
+  if [[ "$what" == "Remove page: "* ]] && [ "$when" -gt "$(stat -f %m "$note")" ]; then
+    echo "Skipping a page you deleted on the Admin page (its note is still in Obsidian): ${f#content/}"
+    rm -f "$note"
+  fi
+done < <(find "$NOTES" -type f -name '*.md' -print0)
+
 # Find website files that copying would lose: ones missing from Obsidian, and ones
 # that were changed in this folder after the Obsidian note was last saved.
 MISSING=()
