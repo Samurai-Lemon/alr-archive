@@ -452,9 +452,9 @@ article.alr-lost {
   .alr-btn-pri { border-color: transparent !important; color: #1a1210 !important; background: #cc785c !important; }
 }
 .alr-lost-osd { position: absolute; inset: 18px 22px auto; display: flex; justify-content: space-between; font-family: $osd; font-size: 21px; line-height: 1; }
-.alr-lost-logo { position: absolute; right: -30px; bottom: -90px; opacity: .13; }
+.alr-lost-logo { position: absolute; right: 32px; bottom: 32px; opacity: .13; }
 @media (max-width: 800px) {
-  #quartz-body .center > article.alr-lost { min-height: 420px; padding: 72px 22px 32px !important; display: flex !important; > .alr-lost-logo { width: 300px; } }
+  #quartz-body .center > article.alr-lost { min-height: 420px; padding: 72px 22px 190px !important; display: flex !important; > .alr-lost-logo { right: 22px; bottom: 22px; width: 170px; } }
 }
 
 // ─── 12 TABLETS AND SMALL WINDOWS ─────────────────────────

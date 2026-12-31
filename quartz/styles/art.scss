@@ -51,7 +51,7 @@
 .alr-band-pic {
   position: absolute; inset: 0; overflow: hidden; border-radius: 20px; background: #0d0f0f;
   img { position: absolute; right: 0; top: 0; width: 62%; height: 100% !important; margin: 0; object-fit: cover; border-radius: 0; }
-  > svg { position: absolute; right: 5%; top: 14%; height: 120%; width: 300px; color: #cc785c; opacity: .4; }
+  > svg { position: absolute; right: 104px; top: 12%; height: 76%; width: auto; color: #cc785c; opacity: .4; }
   &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(13, 15, 15, .6), transparent 34%), var(--alr-scan), linear-gradient(90deg, #0d0f0f 38%, rgba(13, 15, 15, .72) 56%, rgba(13, 15, 15, .08) 84%); }
   > i, > b { position: absolute; z-index: 1; top: 20px; font: 400 21px/1 var(--alr-tape); color: #ede8de; text-shadow: 0 1px 4px #000, 0 0 10px #000; }
   > i { left: 30px; }
@@ -70,11 +70,13 @@
 // As long as the rule it has to outrank in redesign.scss.
 :root div.page-header .popover-hint .alr-band h1.alr-ph-title.alr-ph-title.alr-ph-title.alr-ph-title { color: #ede8de !important; }
 
+// Narrower banners show more of the picture's width, so nothing at its edges is cut.
+@media (min-width: 801px) and (max-width: 1250px) { .alr-band-pic > img { width: 78%; } }
 @media (max-width: 800px) {
   .alr-band-pic {
     img { width: 100%; height: 170px !important; }
-    > svg { top: -20px; height: 200px; width: 220px; }
-    &::after { background: var(--alr-scan), linear-gradient(rgba(13, 15, 15, .1) 20px, #0d0f0f 168px); }
+    > svg { z-index: 1; right: 92px; top: 16px; width: 122px; height: 104px !important; }
+    &::after { background: var(--alr-scan), linear-gradient(rgba(13, 15, 15, .1) 100px, #0d0f0f 169px); }
     > i { left: 20px; }
     > b { right: 20px; }
   }
@@ -110,7 +112,7 @@
 .alr-sig-lg { zoom: 2; }
 
 :root .alr-log { position: relative; overflow: hidden; > :not(.alr-log-seal) { position: relative; } .alr-log-lead { max-width: 25em; } }
-.alr-log-seal { position: absolute; right: -34px; bottom: -46px; width: 230px; color: var(--alr-accent); opacity: .11; }
+.alr-log-seal { position: absolute; right: 22px; bottom: 22px; width: 104px; color: var(--alr-accent); opacity: .2; }
 // The field note: a ruled sheet, taped down. Text and rules share a 25px line.
 :root .alr-note {
   position: relative; transform: rotate(1.1deg); border-radius: 4px; padding-top: 36px; box-shadow: var(--alr-shadow);
@@ -120,6 +122,7 @@
   &::before { content: ""; position: absolute; top: -12px; left: 50%; width: 104px; height: 26px; transform: translateX(-50%) rotate(-2.5deg); background: rgba(204, 120, 92, .5); }
 }
 
+@media (max-width: 1250px) { .alr-log-seal { width: 54px; } }
 @media (max-width: 1100px) {
   .alr-story { min-height: 0; }
   .alr-shelf {
@@ -177,7 +180,7 @@
 // Cards with no picture carry the logo in the corner.
 :root a.alr-lcard:not(.alr-lcard-pic, :has(> .alr-lcard-num, > .alr-trace)) {
   position: relative;
-  &::after { content: ""; position: absolute; right: -18px; bottom: -26px; width: 96px; height: 82px; background: var(--alr-accent); opacity: .13; mask: url("/static/site/seal.svg") center / contain no-repeat; transition: opacity .2s; }
+  &::after { content: ""; position: absolute; right: 14px; bottom: 14px; width: 50px; height: 43px; background: var(--alr-accent); opacity: .13; mask: url("/static/site/seal.svg") center / contain no-repeat; transition: opacity .2s; }
   &:hover::after { opacity: .35; }
 }
 // Equipment drawings, taped up.

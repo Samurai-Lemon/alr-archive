@@ -18,6 +18,7 @@ const SCENES = {
   submit: { ch: "09", img: "submit", at: "50% 30%" },
   shop: { ch: "10", img: "shop", at: "50% 70%" },
   plain: { ch: "11" },
+  grading: { ch: "12", img: "grading", at: "50% 50%" },
 } as const
 export type Scene = keyof typeof SCENES
 

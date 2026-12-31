@@ -3183,7 +3183,8 @@ body[data-slug="label-creator"] .popover-hint { padding-top: 0 !important; margi
 body[data-slug="label-creator"] article { padding-top: 0 !important; margin-top: 0 !important; }
 body[data-slug="label-creator"] #quartz-body .center { padding-top: 0 !important; }
 body[data-slug="label-creator"] .page-header { display: block !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
-body[data-slug="label-creator"] .alr-lc { padding: 28px 0 0 !important; }
+html:not(.alr-app) body[data-slug="label-creator"] .alr-lc { padding: 0 !important; }
+html.alr-app body[data-slug="label-creator"] .alr-lc { padding: 28px 0 0 !important; }
 body[data-slug="label-creator"] .alr-lc-body { min-height: 600px !important; }
 
 // ─── REGISTRY PAGES (Echo / Reality) ──────────────────────
