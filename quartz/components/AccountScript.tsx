@@ -353,10 +353,16 @@ const AccountScript: QuartzComponent = () => {
       deleteBtn.disabled = true;
       if (status$) status$.textContent = "Deleting...";
       getClient().then(function(sb) {
-        return sb.from("submissions").delete().eq("id", sub.id);
+        return sb.from("submissions").delete().eq("id", sub.id).select("id");
       }).then(function(res) {
         if (res.error) {
           if (status$) status$.textContent = res.error.message;
+          deleteBtn.disabled = false;
+          return;
+        }
+        // The database reports no error when it refuses, it just deletes nothing.
+        if (!res.data || res.data.length === 0) {
+          if (status$) status$.textContent = "This submission wasn't deleted. Reload the page and try again.";
           deleteBtn.disabled = false;
           return;
         }
@@ -510,8 +516,16 @@ const AccountScript: QuartzComponent = () => {
     sb.from("orders").select("*").order("created_at", { ascending: false }).then(function(res) {
       renderOrders(res.data || []);
     });
-    sb.from("submissions").select("*").order("created_at", { ascending: false }).then(function(res) {
+    // Reviewers can read everyone's submissions, so ask for only this person's. Only the owner can
+    // delete one, so anyone else's would show a Delete button that never works.
+    sb.auth.getSession().then(function(got) {
+      return sb.from("submissions").select("*").eq("user_id", got.data.session.user.id).order("created_at", { ascending: false });
+    }).then(function(res) {
+      if (res.error) throw res.error;
       renderSubmissions(res.data || []);
+    }).catch(function() {
+      var list = document.getElementById("alr-account-submissions");
+      if (list) list.innerHTML = '<div class="alr-reg-empty">Couldn&rsquo;t load your submissions. Reload the page to try again.</div>';
     });
     loadBadges(sb);
     if (window.ALRGraded) window.ALRGraded.loadAccount(sb);
