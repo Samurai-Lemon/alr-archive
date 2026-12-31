@@ -1,19 +1,21 @@
 import { QuartzComponent, QuartzComponentConstructor } from "./types"
 import { PageHead } from "./ALRIcon"
+import { Sym } from "./ALRArt"
 
 // Two section front pages: /Guide and /Equipment/.
 const S = "/Systems/"
 const F = "/Archive-Documentation-Format/"
 
-const Row = ({ href, title, sub }: { href: string; title: string; sub: string }) => (
+const Row = ({ href, title, sub, sym = "document" }: { href: string; title: string; sub: string; sym?: string }) => (
   <a class="alr-box-row internal" href={href}>
+    <Sym name={sym} />
     <span class="alr-box-main"><strong>{title}</strong><span>{sub}</span></span>
   </a>
 )
 
 const Guide: QuartzComponent = () => (
   <div class="alr-list-page">
-    <PageHead title="Guide" sub="How this world works, and how to read the records in it." />
+    <PageHead title="Guide" sub="How this world works, and how to read the records in it." scene="guide" />
     <section>
       <div class="alr-sec-head"><h2>Read these first</h2></div>
       <div class="alr-cards">
@@ -29,11 +31,11 @@ const Guide: QuartzComponent = () => (
     <div class="alr-pair">
       <section class="alr-box">
         <h2>Classification</h2>
-        <Row title="Echo class" sub="What form it takes" href={S + "Echo-Classification-(EC)"} />
-        <Row title="Echo stability" sub="How dangerous it is" href={S + "Echo-Stability-Classification-(ESC)"} />
-        <Row title="Reality tier" sub="How large and complex the reality was" href={S + "Reality-Tier-System-(RTS)"} />
-        <Row title="Divergence" sub="How different it was from ours" href={S + "Reality-Divergence-Scale-(RDS)"} />
-        <Row title="Collapse" sub="How it ended" href={S + "Reality-Collapse-Classification-(RCC)"} />
+        <Row sym="ENT" title="Echo class" sub="What form it takes" href={S + "Echo-Classification-(EC)"} />
+        <Row sym="stability" title="Echo stability" sub="How dangerous it is" href={S + "Echo-Stability-Classification-(ESC)"} />
+        <Row sym="tier" title="Reality tier" sub="How large and complex the reality was" href={S + "Reality-Tier-System-(RTS)"} />
+        <Row sym="divergence" title="Divergence" sub="How different it was from ours" href={S + "Reality-Divergence-Scale-(RDS)"} />
+        <Row sym="collapse" title="Collapse" sub="How it ended" href={S + "Reality-Collapse-Classification-(RCC)"} />
       </section>
       <section class="alr-box">
         <h2>Writing for the Archive</h2>
@@ -62,7 +64,7 @@ const DEVICES = [
 
 const Equipment: QuartzComponent = ({ allFiles }) => (
   <div class="alr-list-page">
-    <PageHead title="Equipment" sub="Instruments built by the Device Development Bureau for work inside collapsed realities." action={{ label: "Submit a device", href: "/Submit-Equipment" }} />
+    <PageHead title="Equipment" sub="Instruments built by the Device Development Bureau for work inside collapsed realities." scene="equipment" action={{ label: "Submit a device", href: "/Submit-Equipment" }} />
     <div class="alr-cards">
       {DEVICES.map(([name, text, img, re]) => {
         const page = allFiles.find((f) => String(f.slug).startsWith("Equipment/") && re.test(String(f.slug)))

@@ -5,7 +5,7 @@ const ALRShop: QuartzComponent = (_props: QuartzComponentProps) => {
   return (
     <div class="alr-shop">
 
-      <PageHead title="Shop" sub="Official ALR gear. Every order supports the Archive." />
+      <PageHead title="Shop" sub="Official ALR gear. Every order supports the Archive." scene="shop" />
 
       <div class="alr-shop-notice">
         <div class="alr-submit-notice-dot"></div>

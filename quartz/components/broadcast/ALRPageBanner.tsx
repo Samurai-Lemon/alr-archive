@@ -16,7 +16,7 @@ const ALRPageBanner: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
   if (slug === "About")
     return (
       <div class="alr-echo-hero alr-read alr-read-plain">
-        <PageHead title="About" sub="A worldbuilding project written as a real archive. Everything in it is fiction." />
+        <PageHead title="About" sub="A worldbuilding project written as a real archive. Everything in it is fiction." scene="initiative" />
         <nav class="alr-read-aside" aria-label="Where to go next">
           <a class="alr-lcard internal" href="/Guide"><strong>Start with the guide</strong><span>Three short pages that explain the world</span></a>
           <a class="alr-lcard internal" href="/Index/ECHO-Registry"><strong>Browse echoes</strong><span>Everything on record</span></a>
@@ -27,7 +27,7 @@ const ALRPageBanner: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
   if (!(slug in SUBMIT)) return null
   return (
     <div class="alr-echo-hero alr-read alr-read-plain">
-      <PageHead title="Submit an entry" sub="Written something that belongs in the Archive? Send it in. Everything is reviewed before it is added." />
+      <PageHead title="Submit an entry" sub="Written something that belongs in the Archive? Send it in. Everything is reviewed before it is added." scene="submit" />
       <nav class="alr-seg alr-submit-types" aria-label="What are you submitting?">
         {Object.entries(SUBMIT).map(([s, name]) => (
           <a href={`/${s}`} class={`internal${s === slug ? " on" : ""}`} aria-current={s === slug ? "page" : undefined}>{name}</a>

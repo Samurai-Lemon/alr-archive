@@ -1,4 +1,5 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
+import { BandArt } from "../ALRArt"
 import { modInfo, mcRange, modPayload } from "./modData"
 
 // Top of a mod page: icon, name, summary, tags, the Download button (with a menu when there is
@@ -8,7 +9,8 @@ const ALRModHeader: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
   return (
     <div class="alr-mod-page" data-mod={modPayload(m)}>
       <a href="/Mods/" class="internal alr-mod-back">‹ All mods</a>
-      <div class="alr-mod-head">
+      <div class="alr-mod-head alr-band">
+        <BandArt scene="mods" />
         {m.icon && <img class="alr-mod-icon alr-mod-icon-lg" src={m.icon} alt="" width={104} height={104} />}
         <div class="alr-mod-head-text">
           <h1 class="alr-mod-title">{m.title}</h1>

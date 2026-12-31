@@ -1,6 +1,7 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { Icon, Logo, Stability } from "./ALRIcon"
-import { EchoEntry, getEchoes, getRealities } from "../util/alrEntries"
+import { Icon, Stability } from "./ALRIcon"
+import { NoSignal, Seal, Sym } from "./ALRArt"
+import { CLASS_PLURALS, EchoEntry, getEchoes, getRealities } from "../util/alrEntries"
 
 // Echoes shown on the home page, in this order. Change the IDs to feature different ones.
 const FEATURED = ["ECHO-003", "ECHO-002", "ECHO-006", "ECHO-005"]
@@ -8,10 +9,12 @@ const FEATURED = ["ECHO-003", "ECHO-002", "ECHO-006", "ECHO-005"]
 const EchoCard = ({ e }: { e: EchoEntry }) => (
   <a class="alr-ecard internal" href={e.href}>
     <span class="alr-ecard-img">
-      {e.image ? <img src={e.image} alt="" loading="lazy" /> : <Logo size={34} />}
+      {e.image ? <img src={e.image} alt="" loading="lazy" /> : <NoSignal big />}
+      <span class="alr-fileno">{e.id}</span>
     </span>
     <span class="alr-ecard-body">
       <strong>{e.name}</strong>
+      <span class="alr-story">{e.description}</span>
       <span class="alr-ecard-meta">
         {e.className}
         <Stability esc={e.esc} label={e.stability} />
@@ -26,6 +29,10 @@ const ALRHomeDashboard: QuartzComponent = ({ allFiles, ctx }: QuartzComponentPro
   const realities = getRealities(allFiles, echoes)
   const byId = (id: string) => echoes.find((e) => e.id === id)
   const featured = FEATURED.map(byId).filter((e): e is EchoEntry => !!e)
+
+  const classes = CLASS_PLURALS.map(([ec, name]) => ({ ec, name, count: echoes.filter((e) => e.ec === ec).length }))
+    .filter((c) => c.count > 0)
+    .sort((a, b) => b.count - a.count)
 
   const notices = [
     { echo: byId("ECHO-003"), sev: "s4", text: "Nightmare Stalker is due for review", sub: "Terminal, Archive Operations" },
@@ -51,8 +58,9 @@ const ALRHomeDashboard: QuartzComponent = ({ allFiles, ctx }: QuartzComponentPro
     <div class="alr-home">
       {/* ── HERO ── */}
       <section class="alr-home-hero-wrap alr-hero2">
-        <img class="alr-hero2-img" src="/static/site/hero.jpg" alt="" width={1408} height={660} />
+        <img class="alr-hero2-img" src="/static/site/banner-home.jpg" alt="" width={2160} height={840} />
         <div class="alr-hero2-shade" aria-hidden="true"></div>
+        <div class="alr-hero2-glow" aria-hidden="true"></div>
         <div class="alr-hallow-stripe"></div>
             <div class="alr-osd" aria-hidden="true">
               <span class="alr-osd-tl">PLAY ▶<span class="alr-xmas-only alr-osd-holiday">HOLIDAY SPECIAL</span><span class="alr-hallow-only alr-osd-holiday">MIDNIGHT MOVIE</span></span>
@@ -98,6 +106,13 @@ const ALRHomeDashboard: QuartzComponent = ({ allFiles, ctx }: QuartzComponentPro
         </div>
       </section>
 
+      {/* ── CLASSES ── */}
+      <nav class="alr-shelf" aria-label="Echoes by class">
+        {classes.map((c) => (
+          <a href={`/Index/ECHO-Registry?class=${c.ec}`}><Sym name={c.ec} />{c.name}<b>{c.count}</b></a>
+        ))}
+      </nav>
+
       {/* ── ECHOES ── */}
       <section>
         <div class="alr-sec-head">
@@ -126,7 +141,7 @@ const ALRHomeDashboard: QuartzComponent = ({ allFiles, ctx }: QuartzComponentPro
           <h2>Archive notices</h2>
           {notices.map((n) => (
             <a class="alr-box-row internal" href={n.echo?.href ?? "/Index/ECHO-Registry"}>
-              <span class={`alr-sev-dot alr-sev-${n.sev}`} aria-hidden="true"></span>
+              <span class={`alr-sig alr-sig-lg alr-sig-${n.sev}`} aria-hidden="true"></span>
               <span class="alr-box-main">
                 <strong>{n.text}</strong>
                 <span>{n.sub}</span>
@@ -140,6 +155,7 @@ const ALRHomeDashboard: QuartzComponent = ({ allFiles, ctx }: QuartzComponentPro
       {/* ── DIRECTOR'S LOG + FIELD NOTE ── */}
       <div class="alr-pair alr-pair-wide">
         <section class="alr-log">
+          <Seal cls="alr-log-seal" />
           <h2>From the Office of the Director, Cycle {activeCycle}</h2>
           <p class="alr-log-lead">
             Confirmation is slow work. Every entry in this catalog survived a process built specifically to reject

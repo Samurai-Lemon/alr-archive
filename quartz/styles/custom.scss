@@ -4684,3 +4684,4 @@ h1.alr-bb-title { font-size: 26px !important; line-height: 1.15 !important; }
 
 // The 2027 layout: menus, page headings, home, lists and Apps. Loaded last, so it wins.
 @include meta.load-css("./redesign");
+@include meta.load-css("./art");

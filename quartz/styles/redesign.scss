@@ -214,9 +214,13 @@ a.alr-lcard.alr-lcard-pic { padding: 0 0 22px !important; img { display: block; 
 
 // ─── 5 HOME ───────────────────────────────────────────────
 .alr-home { gap: 40px !important; padding-top: 0 !important; }
-.alr-hero2 { flex: none !important; display: block !important; min-height: 420px !important; border: 0 !important; background: #0d0f0f !important; color: #ede8de; }
-.alr-hero2-img { position: absolute; right: 0; top: 0; width: 100% !important; height: 100% !important; margin: 0; object-fit: cover; object-position: 50% 45%; transform: translateX(23%); border-radius: 0; }
-.alr-hero2-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0d0f0f 24%, rgba(13, 15, 15, .7) 44%, rgba(13, 15, 15, 0) 66%); }
+.alr-hero2 { flex: none !important; display: block !important; min-height: 420px !important; border: 0 !important; background: #0d0f0f !important; color: #ede8de; box-shadow: 0 26px 60px -30px rgba(190, 84, 52, .65); }
+.alr-hero2-img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0; object-fit: cover; object-position: 78% 50%; border-radius: 0; }
+.alr-hero2-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0d0f0f 24%, rgba(13, 15, 15, .55) 42%, rgba(13, 15, 15, 0) 56%); }
+// The sun brightens and dims.
+.alr-hero2-glow { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(ellipse 24% 60% at 73.6% 47%, rgba(255, 170, 120, .32), transparent); animation: alrBreathe 7s ease-in-out infinite; }
+@keyframes alrBreathe { 50% { opacity: .15; } }
+@media (prefers-reduced-motion: reduce) { .alr-hero2-glow { animation: none; } }
 .alr-hero2 .alr-osd, .alr-hero2 .alr-osd span { color: #ede8de; text-shadow: 0 1px 4px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .6); }
 .alr-hero2 .alr-home-hero-logo-wrap { display: none; }
 .alr-hero2-in {
@@ -252,7 +256,8 @@ a.alr-lcard.alr-lcard-pic { padding: 0 0 22px !important; img { display: block; 
 @media (max-width: 800px) {
   .alr-home { gap: 28px !important; }
   .alr-hero2 { min-height: 0 !important; }
-  .alr-hero2-img { position: relative; height: 210px !important; transform: none; }
+  .alr-hero2-img { position: relative; height: 210px !important; object-position: 74% 50%; }
+  .alr-hero2-glow { inset: 0 0 auto; height: 210px; background: radial-gradient(ellipse 30% 60% at 50% 45%, rgba(255, 170, 120, .3), transparent); }
   .alr-hero2-shade { inset: 110px 0 auto; height: 101px; background: linear-gradient(transparent, #0d0f0f); }
   .alr-hero2-in { min-height: 0; padding: 12px 20px 24px; p { margin: 12px 0 18px; font-size: 16px; } }
   .alr-pair-wide { grid-template-columns: minmax(0, 1fr); }
@@ -454,7 +459,9 @@ article.alr-lost {
 
 // ─── 12 TABLETS AND SMALL WINDOWS ─────────────────────────
 @media (min-width: 801px) and (max-width: 1199px) {
-  .alr-hero2-shade { background: linear-gradient(90deg, #0d0f0f 34%, rgba(13, 15, 15, .82) 58%, rgba(13, 15, 15, .1) 92%); }
+  .alr-hero2-shade { background: linear-gradient(90deg, #0d0f0f 34%, rgba(13, 15, 15, .6) 52%, rgba(13, 15, 15, 0) 70%); }
+  .alr-hero2-img { object-position: 42% 50%; }
+  .alr-hero2-glow { display: none; }
   .alr-echo-hero-main { min-height: 220px !important; }
   .alr-echo-hero-img { order: -1; }
   .alr-read-aside:not(.alr-submit-aside) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }

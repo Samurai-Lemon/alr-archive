@@ -1,3 +1,4 @@
+import { NoSignal } from "./ALRArt"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { ecTypeLabels, escLabels, rtsLabels, rdsLabels, rccLabels } from "../util/alrClassifications"
 
@@ -64,7 +65,7 @@ const EC_PLURAL: Record<string, string> = {
 
 type TocEntry = { depth: number; text: string; slug: string }
 
-const ALREchoHero: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
+const ALREchoHero: QuartzComponent = ({ fileData, ctx }: QuartzComponentProps) => {
   const fm = (fileData.frontmatter ?? {}) as Record<string, unknown>
 
   const echoId = String(fm.echo_id ?? "ECHO-???")
@@ -82,6 +83,7 @@ const ALREchoHero: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
   // the ID gets its own line above the name, so strip it from the display title.
   const name = title.replace(/^ECHO-\d+\s*[—–-]?\s*/i, "").trim() || title
   const statusLabel = status.charAt(0).toUpperCase() + status.slice(1)
+  const hasPhoto = (ctx.allSlugs as string[]).includes(`Images/${echoId}.webp`)
   const imgSrc = `/Images/${echoId}.webp`
   const ecAccent = EC_ACCENT[ec] ?? EC_ACCENT.ENT
   const escKey = ["S1", "S2", "S3", "S4"].includes(esc) ? esc.toLowerCase() : ""
@@ -115,7 +117,8 @@ const ALREchoHero: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
           <h1 class="alr-echo-hero-title alr-glitch">{name}</h1>
           {description && <p class="alr-echo-hero-desc">{description}</p>}
         </div>
-        <div class="alr-echo-hero-img alr-tape" style={`background-image: url('${imgSrc}');`}>
+        <div class="alr-echo-hero-img alr-tape" style={hasPhoto ? `background-image: url('${imgSrc}');` : undefined}>
+          {!hasPhoto && <NoSignal big />}
           <div class="alr-osd" aria-hidden="true">
             <span class="alr-osd-tl">PLAY ▶</span>
             <span class="alr-osd-tr">{echoId}</span>

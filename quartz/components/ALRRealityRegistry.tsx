@@ -1,5 +1,6 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { PageHead } from "./ALRIcon"
+import { Trace } from "./ALRArt"
 import { getEchoes, getRealities } from "../util/alrEntries"
 
 const RCC = "/Systems/Reality-Collapse-Classification-(RCC)"
@@ -17,6 +18,7 @@ const ALRRealityRegistry: QuartzComponent = ({ allFiles, ctx }: QuartzComponentP
       <PageHead
         title="Reality reports"
         sub="Realities the Initiative has entered after they ended, and what was still there."
+        scene="realities"
         action={{ label: "Submit a report", href: "/Submit-Reality" }}
       />
       <div class="alr-cards alr-cards-2">
@@ -38,7 +40,7 @@ const ALRRealityRegistry: QuartzComponent = ({ allFiles, ctx }: QuartzComponentP
         <div class="alr-sec-head"><h2>How realities end</h2></div>
         <div class="alr-cards">
           {ENDINGS.map(([name, text]) => (
-            <a class="alr-lcard internal" href={RCC}><strong>{name}</strong><span>{text}</span></a>
+            <a class="alr-lcard internal" href={RCC}><Trace name={name} /><strong>{name}</strong><span>{text}</span></a>
           ))}
         </div>
       </section>

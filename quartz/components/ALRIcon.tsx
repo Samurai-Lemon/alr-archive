@@ -1,4 +1,5 @@
 import { ALR_LOGO_PATH } from "./broadcast/art"
+import { BandArt, Scene } from "./ALRArt"
 
 // Line icons used by the menus and buttons. All 24px, drawn in the current text color.
 const PATHS: Record<string, any> = {
@@ -33,9 +34,11 @@ export const Logo = ({ size = 24, cls = "" }: { size?: number; cls?: string }) =
   </svg>
 )
 
-// Plain page heading: title, one line underneath, and an optional button on the right.
-export const PageHead = ({ title, sub, action, crumbs }: { title: string; sub?: string; action?: { label: string; href: string }; crumbs?: { label: string; href: string }[] }) => (
-  <div class="alr-ph">
+// Page heading: title, one line underneath, and an optional button on the right. With a scene it
+// sits on that section's banner; without one it is plain.
+export const PageHead = ({ title, sub, action, crumbs, scene, pics }: { title: string; sub?: string; action?: { label: string; href: string }; crumbs?: { label: string; href: string }[]; scene?: Scene; pics?: string[] }) => (
+  <div class={`alr-ph${scene ? " alr-band" : ""}`}>
+    {scene ? <BandArt scene={scene} pics={pics} /> : null}
     {crumbs ? <Crumbs items={crumbs} /> : null}
     <div class="alr-ph-row">
       <div class="alr-ph-text">

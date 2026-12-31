@@ -71,7 +71,7 @@ const APPS: App[] = [
 
 const ALRApps: QuartzComponent = () => (
   <div class="alr-list-page alr-apps">
-    <PageHead title="Apps" sub="Windows apps from the ALR Initiative. Free to download." />
+    <PageHead title="Apps" sub="Windows apps from the ALR Initiative. Free to download." scene="apps" />
     <div class="alr-apps-list">
       {APPS.map((a) => (
         <article class="alr-app" id={a.id}>

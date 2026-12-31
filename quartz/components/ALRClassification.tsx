@@ -170,7 +170,7 @@ const Classification: QuartzComponent = ({ fileData, tree, allFiles, ctx }: Quar
 
   return (
     <div class="alr-list-page alr-classes">
-      <PageHead title={system.title} sub={system.sub} crumbs={[{ label: "Guide", href: "/Guide" }]} />
+      <PageHead title={system.title} sub={system.sub} scene="guide" crumbs={[{ label: "Guide", href: "/Guide" }]} />
 
       <div class="alr-levels" id={levels?.id}>
         {system.levels.map((c, i) => {

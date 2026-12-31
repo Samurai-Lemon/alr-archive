@@ -13,7 +13,7 @@ const ALRModList: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
 
   return (
     <div class="alr-mods">
-      <PageHead title="Mods" sub="Minecraft mods made by the archive team. Free to download." />
+      <PageHead title="Mods" sub="Minecraft mods made by the archive team. Free to download." scene="mods" />
 
       {loaders.length > 1 && (
         <div class="alr-mods-seg" role="group" aria-label="Filter by loader">

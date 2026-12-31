@@ -1,5 +1,6 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { Crumbs, Logo } from "./ALRIcon"
+import { BandArt, sceneFor } from "./ALRArt"
 import { getEchoes, getRealities } from "../util/alrEntries"
 
 // Top of every regular reading page (reality reports, the Initiative and its divisions,
@@ -109,7 +110,6 @@ const ALRReading: QuartzComponent = ({ fileData, tree, allFiles, ctx }: QuartzCo
   }
   const isDevice = slug.startsWith("Equipment/")
   const photo = isDevice ? find(tree, (n) => isTag(n, "img"))?.properties?.src : undefined
-  const isHero = !!reality || slug === INITIATIVE
 
   const strip = facts.length > 0 && (
     <dl class="alr-echo-tiles" aria-label="Key facts">
@@ -123,22 +123,19 @@ const ALRReading: QuartzComponent = ({ fileData, tree, allFiles, ctx }: QuartzCo
   )
 
   return (
-    <div class={`alr-echo-hero alr-read${all.length ? " alr-read-facts" : ""}${photo ? " alr-read-photo" : ""}${isHero || photo ? "" : " alr-read-plain"}`}>
+    <div class={`alr-echo-hero alr-read${all.length ? " alr-read-facts" : ""}${photo ? " alr-read-photo" : ""}${reality || photo ? "" : " alr-read-plain"}`}>
       <Crumbs items={slug === INITIATIVE ? [{ label: "The Initiative" }] : [section]} />
-      {isHero ? (
+      {reality ? (
         <div class="alr-echo-hero-card">
           <div class="alr-echo-hero-main">
             <h1 class="alr-echo-hero-title">{title}</h1>
             {sub && <p class="alr-echo-hero-desc">{sub}</p>}
           </div>
-          {reality ? (
-            <div class="alr-echo-hero-img alr-read-screen" aria-hidden="true"><Logo size={300} /><span>{title}</span></div>
-          ) : (
-            <div class="alr-echo-hero-img alr-tape" style="background-image: url('/Images/ECHO-000.webp');"></div>
-          )}
+          <div class="alr-echo-hero-img alr-read-screen" aria-hidden="true"><Logo size={300} /><span>{title}</span></div>
         </div>
       ) : (
-        <div class="alr-ph alr-read-head">
+        <div class="alr-ph alr-read-head alr-band">
+          <BandArt scene={sceneFor(slug)} />
           <h1 class="alr-ph-title">{title}</h1>
           {sub && <p class="alr-ph-sub">{sub}</p>}
         </div>
