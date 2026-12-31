@@ -1,4 +1,5 @@
 import { NoSignal } from "./ALRArt"
+import { Icon } from "./ALRIcon"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { ecTypeLabels, escLabels, rtsLabels, rdsLabels, rccLabels } from "../util/alrClassifications"
 
@@ -116,6 +117,7 @@ const ALREchoHero: QuartzComponent = ({ fileData, ctx }: QuartzComponentProps) =
           <div class="alr-echo-hero-id">{echoId}</div>
           <h1 class="alr-echo-hero-title alr-glitch">{name}</h1>
           {description && <p class="alr-echo-hero-desc">{description}</p>}
+          <a class="alr-btn alr-echo-hero-map internal" href={`/Map#${echoId}`}><Icon name="map" size={18} />See on the map</a>
         </div>
         <div class="alr-echo-hero-img alr-tape" style={hasPhoto ? `background-image: url('${imgSrc}');` : undefined}>
           {!hasPhoto && <NoSignal big />}
@@ -255,6 +257,7 @@ h1.alr-echo-hero-title {
   margin: 16px 0 0;
   max-width: 460px;
 }
+.alr-echo-hero-map { align-self: flex-start; margin-top: 22px; }
 .alr-echo-hero-img {
   position: relative;
   flex: 1 1 340px;

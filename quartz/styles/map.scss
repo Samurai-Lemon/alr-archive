@@ -1,0 +1,134 @@
+// The connection map (/Map), from ALRMap.tsx. Always dark, like the banners.
+:root .alr-map-page { display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: 16px; }
+.alr-map-filter { grid-column: 1 / -1; margin: 0 !important; }
+.alr-map, .alr-map-panel { box-sizing: border-box; height: clamp(max(640px, var(--rows, 5) * 148px), calc(100vh - 190px), max(780px, var(--rows, 5) * 148px)); border-radius: 20px; }
+.alr-map { container-type: inline-size; }
+.alr-map {
+  position: relative; overflow: hidden; color: #ede8de;
+  background: radial-gradient(ellipse 60% 55% at 50% 54%, rgba(150, 66, 40, .42), transparent), #0d0f0f;
+  &::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--alr-scan); opacity: .55; }
+}
+:root .alr-map-lines { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; }
+.alr-map-head { position: absolute; z-index: 2; left: 26px; right: 26px; top: 20px; pointer-events: none; }
+.alr-map-name { margin-top: 8px; font: 700 30px/1.1 var(--headerFont); letter-spacing: -.02em; }
+.alr-map-osd { display: flex; justify-content: space-between; font: 400 21px/1 var(--alr-tape); b { font-weight: 400; } }
+.alr-map-field { position: absolute; inset: 0; }
+
+// ─── POINTS ───────────────────────────────────────────────
+:root a.alr-map-node {
+  position: absolute; left: var(--x); top: var(--y); width: 116px; margin: 0 0 0 -58px; display: flex; flex-direction: column; align-items: center; gap: 7px; transform: translateY(-28px);
+  color: #ede8de !important; background: none !important; text-align: center; text-decoration: none; transition: opacity .2s; outline: 0;
+  &:hover, &.is-picked, &:focus-visible, &.is-hot { z-index: 3; }
+  &.is-dim { opacity: .2; }
+}
+.alr-map-face {
+  --ring: #6b6258;
+  position: relative; display: grid; place-items: center; flex: none; width: 56px; height: 56px; box-sizing: border-box; border-radius: 14px; border: 2px solid var(--ring); background: #161211; color: #e09a7e; overflow: hidden;
+  img { width: 100% !important; height: 100% !important; margin: 0; object-fit: cover; border-radius: 0; }
+  svg { width: 26px; height: 26px; }
+  b { font: 400 30px/1 var(--alr-tape); }
+}
+.s1 .alr-map-face { --ring: #6fae86; } .s2 .alr-map-face { --ring: #aab1bd; } .s3 .alr-map-face { --ring: #d9a441; } .s4 .alr-map-face { --ring: #e8775f; }
+.k-hub .alr-map-face { width: 84px; height: 84px; border-radius: 22px; border: 0; background: #cc785c; color: #1a1210; box-shadow: 0 0 60px rgba(226, 120, 82, .55); svg { width: 50px; height: auto; } }
+:root a.alr-map-node.k-hub { transform: translateY(-42px); }
+.alr-map-face .alr-logo { color: #1a1210; }
+.k-group .alr-map-face, .alr-map-face.k-group { --ring: #cc785c; background: #2a1712; }
+.k-idea .alr-map-face, .alr-map-face.k-idea { --ring: #d6ccbe; color: #ede8de; background: #1b1917; }
+.k-system .alr-map-face, .alr-map-face.k-system { --ring: #6b6258; color: #b9b0a3; background: #171513; }
+.k-story .alr-map-face, .alr-map-face.k-story { --ring: #ede8de; color: #1a1210; background: #ede8de; }
+.k-foe .alr-map-face, .alr-map-face.k-foe { --ring: #e65a3e; background: #1e0b08; color: #e65a3e; border-style: dashed; }
+.k-device .alr-map-face, .alr-map-face.k-device { --ring: #5d95a3; }
+.k-device .alr-map-face img, .alr-map-face.k-device img { transform: scale(1.7); }
+.k-reality .alr-map-face, .alr-map-face.k-reality { border: 0; background: none; border-radius: 0; overflow: visible; canvas { width: 56px !important; height: 56px !important; } }
+.k-unfiled .alr-map-face, .alr-map-face.k-unfiled { --ring: #8fded3; border-style: dashed; border-radius: 50%; background: rgba(13, 15, 15, .8); color: #8fded3; }
+a.alr-map-node:is(:hover, :focus-visible, .is-picked, .is-hot) .alr-map-face { outline: 3px solid #ede8de; outline-offset: 3px; }
+.s4 .alr-map-face { animation: alrMapTerminal 2.4s ease-in-out infinite; }
+@keyframes alrMapTerminal { 50% { box-shadow: 0 0 22px 3px rgba(232, 90, 62, .7); } }
+.alr-map-label {
+  display: flex; flex-direction: column; align-items: center; max-width: 102px; font-size: 13px; line-height: 1.2; text-shadow: 0 0 5px #0d0f0f, 0 0 5px #0d0f0f, 0 0 8px #0d0f0f;
+  i { font: 400 19px/1 var(--alr-tape); } span { color: #c9c2b6; } span.only { max-width: 104px; color: #ede8de; font-weight: 600; }
+}
+
+// ─── PANEL ────────────────────────────────────────────────
+.alr-map-panel {
+  position: relative; overflow-y: auto; border: 1px solid var(--alr-border); background: var(--alr-surface); scrollbar-width: thin;
+  h2 { margin: 0 !important; font-size: 22px !important; line-height: 1.2 !important; letter-spacing: -.02em; color: var(--alr-text) !important; }
+  h3 { margin: 24px 20px 6px !important; font-size: 14px !important; font-weight: 600 !important; color: var(--alr-muted) !important; }
+  .alr-btn { margin: 0 20px; }
+}
+.alr-map-intro { padding: 24px 22px; p { margin: 8px 0 22px; color: var(--alr-text-2); line-height: 1.5; } }
+:root ul.alr-map-key, :root ul.alr-map-joined { margin: 0; padding: 0; list-style: none; }
+:root .alr-map-key li {
+  display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 0; border-top: 1px solid var(--alr-border); font-size: 15px;
+  b { margin-left: auto; font: 400 22px/1 var(--alr-tape); color: var(--alr-accent-text); }
+  i { width: 16px; height: 16px; box-sizing: border-box; border-radius: 5px; border: 2px solid #d9a441; }
+  .k-reality { border: 0; border-radius: 50%; background: #58aaa2; } .k-unfiled { border: 2px dashed #58aaa2; border-radius: 50%; } .k-device { border-color: #5d95a3; background: #5d95a3; } .k-group { border: 0; background: #cc785c; } .k-foe { border: 2px dashed #e65a3e; } .k-idea { border-color: #a89d8e; } .k-system { border-color: #6b6258; background: #6b6258; } .k-story { border: 2px solid #a89d8e; background: #ede8de; }
+}
+.alr-map-pic { height: 168px; overflow: hidden; img { display: block; width: 100%; height: 100% !important; margin: 0; object-fit: cover; border-radius: 0; } }
+.alr-map-close { position: absolute; z-index: 2; right: 12px; top: 12px; width: 40px; height: 40px; border: 0; border-radius: 12px; background: rgba(13, 15, 15, .82); color: #ede8de; font: 400 26px/1 var(--bodyFont); cursor: pointer; }
+.alr-map-title { padding: 18px 20px 0; i { display: block; margin-bottom: 5px; font: 400 23px/1 var(--alr-tape); color: var(--alr-accent-text); } }
+.alr-map-card > .alr-map-title:nth-child(2) { padding-right: 60px; }
+.alr-map-meta { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font-size: 14px; color: var(--alr-text-2); .alr-sig { margin-left: 6px; } }
+.alr-map-text { margin: 12px 20px 18px; font-size: 15px; line-height: 1.5; color: var(--alr-text-2); }
+.alr-map-alone { margin: 20px 20px 0; padding: 12px 14px; border-radius: 12px; background: var(--alr-note-bg); font-size: 14px; line-height: 1.45; color: var(--alr-text-2); }
+.alr-map-joined {
+  padding-bottom: 14px !important;
+  li { margin: 0; padding: 0; }
+  button { display: flex; gap: 13px; width: 100%; padding: 11px 20px; border: 0; background: none; color: var(--alr-text); font: inherit; text-align: left; cursor: pointer; &:hover, &:focus-visible { background: var(--alr-hover); } }
+  .alr-map-face { width: 42px; height: 42px; border-radius: 11px; animation: none; box-shadow: none; svg { width: 20px; height: 20px; } canvas { width: 42px !important; height: 42px !important; } b { font-size: 24px; } }
+  .alr-map-face.k-hub { background: #cc785c; color: #1a1210; border: 0; svg { width: 26px; height: auto; } } .alr-map-face.k-unfiled { border-radius: 50%; }
+  strong { display: block; font-size: 15px; line-height: 1.3; } q { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.42; color: var(--alr-text-2); quotes: none; }
+}
+
+// Phones, and a map squeezed between the menu and the panel.
+@container (max-width: 700px) {
+  .alr-map-head { left: 18px; right: 18px; top: 16px; }
+  .alr-map-name { display: none; }
+  :root a.alr-map-node { left: var(--tx); top: var(--ty); width: 72px; margin-left: -36px; gap: 3px; transform: translateY(-22px); }
+  :root a.alr-map-node.k-hub { transform: translateY(-30px); }
+  .alr-map-field .alr-map-face { width: 44px; height: 44px; border-radius: 12px; svg { width: 21px; height: 21px; } canvas { width: 44px !important; height: 44px !important; } }
+  .alr-map-field .k-hub .alr-map-face { width: 60px; height: 60px; border-radius: 17px; svg { width: 36px; height: auto; } }
+  .alr-map-field .k-unfiled .alr-map-face { border-radius: 50%; }
+  .alr-map-label { max-width: 72px; font-size: 11px; line-height: 1.12; letter-spacing: -.025em; overflow-wrap: normal; word-break: normal; i { font-size: 17px; } i + span { display: none; } span.only { max-width: 72px; } }
+}
+@media (max-width: 1150px) and (min-width: 801px) { :root .alr-map-page { grid-template-columns: minmax(0, 1fr) 280px; } }
+@media (max-width: 800px) {
+  :root .alr-map-page { display: flex; gap: 14px; }
+  .alr-map { height: calc(var(--t-rows) * 96px + 46px); margin: 0 -4px; }
+  .alr-map-filter { order: -1; }
+  .alr-map-panel { height: auto; }
+  :root .alr-map-page:has(.is-open) { padding-bottom: 46vh; }
+  // Picked: a sheet over the bottom of the screen, above the tab bar.
+  .alr-map-panel.is-open { position: fixed; z-index: 120; left: 8px; right: 8px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); max-height: 46vh; box-shadow: 0 -14px 50px rgba(0, 0, 0, .55); .alr-map-pic { height: 96px; } }
+}
+@media (prefers-reduced-motion: reduce) { .s4 .alr-map-face { animation: none; } }
+@media (min-width: 721px) and (max-width: 800px) { :root .alr-map { height: calc(var(--rows) * 148px); } }
+@media (min-width: 801px) and (max-width: 1400px) { .alr-map, .alr-map-panel { min-height: calc(var(--t-rows) * 96px + 46px); } }
+
+// ─── HOLIDAYS ─────────────────────────────────────────────
+// The bats, snow, fireworks, web, lights and clock are drawn in scripts/map.inline.ts.
+@mixin map-season($name, $dark, $glow, $pri, $on, $shine) {
+  :root[data-season="#{$name}"] {
+    .alr-map { background: radial-gradient(ellipse 60% 55% at 50% 50%, $glow, transparent), $dark; }
+    .k-hub .alr-map-face, .alr-map-joined .alr-map-face.k-hub { background: $pri; color: $on; }
+    .k-hub .alr-map-face { box-shadow: 0 0 60px $shine; }
+    .alr-map-face .alr-logo { color: $on; }
+    .k-group .alr-map-face, .alr-map-face.k-group { --ring: #{$pri}; background: $dark; color: $pri; }
+    .alr-map-key .k-group { background: $pri; }
+  }
+}
+@include map-season("halloween", #120b1a, rgba(116, 56, 150, .5), #f0872a, #1a0f05, rgba(255, 150, 50, .6));
+@include map-season("christmas", #081411, rgba(30, 110, 82, .5), #c93a34, #fff, rgba(255, 110, 90, .55));
+@include map-season("newyear", #0a0c1a, rgba(74, 70, 170, .5), #e3b74f, #1b1406, rgba(255, 215, 106, .5));
+:root[data-season="halloween"] { .k-unfiled .alr-map-face, .alr-map-face.k-unfiled { --ring: #9bdc5a; color: #9bdc5a; } .alr-map-key { .k-unfiled { border-color: #7fb84c; } .k-reality { background: #f0872a; } } }
+:root[data-season="christmas"] { .k-group .alr-map-face, .alr-map-face.k-group { color: #f08d82; } .k-unfiled .alr-map-face, .alr-map-face.k-unfiled { --ring: #ffd36a; color: #ffd36a; } .alr-map-key { .k-unfiled { border-color: #c99b3a; } .k-reality { background: #c99b3a; } } }
+// The Ordo refuses the season.
+:root[data-season] :is(.k-foe .alr-map-face, .alr-map-face.k-foe) { color: #e65a3e; }
+// Snow on top of each point.
+:root[data-season="christmas"] a.alr-map-node:is(.k-echo, .k-device, .k-group, .k-idea, .k-system, .k-story, .k-hub)::before {
+  content: ""; position: absolute; z-index: 1; left: 50%; top: -7px; width: 48px; height: 13px; transform: translateX(-50%);
+  background: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 5' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='%23fbfdfd' d='M0 2h1V1h3V0h5v1h5v1h2v1h-1v1h-3V3h-2v2H8V3H5v1H2V3H0z'/%3E%3Cpath fill='%23b9d0da' d='M2 4h3v.5H2zM12 4h3v.5h-3z'/%3E%3C/svg%3E");
+}
+:root[data-season="christmas"] a.alr-map-node.k-hub::before { width: 74px; top: -9px; }
+@media (max-width: 800px) { :root[data-season] .alr-map-filter { margin-top: 18px !important; } }
+@container (max-width: 700px) { :root[data-season="christmas"] a.alr-map-node:not(.k-hub)::before { width: 38px; height: 10px; top: -5px; } :root[data-season="christmas"] a.alr-map-node.k-hub::before { width: 54px; height: 10px; top: -6px; } }

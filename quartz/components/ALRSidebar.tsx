@@ -147,6 +147,7 @@ const ALRSidebar: QuartzComponent = ({ allFiles, fileData, ctx }: QuartzComponen
   ]
 
   const tools = [
+    { icon: "map", name: "Connection map", href: "/Map", on: here === "Map" },
     { icon: "apps", name: "Apps", href: "/Apps", on: here === "Apps" },
     { icon: "mods", name: "Mods", href: "/Mods/", on: here === "Mods" || here.startsWith("Mods/") },
     { icon: "grading", name: "Card grading", href: "/label-creator", on: here === "label-creator" || here === "cert" },

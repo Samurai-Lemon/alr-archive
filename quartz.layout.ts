@@ -15,6 +15,7 @@ import ALRPageBanner, { hasPageBanner } from "./quartz/components/broadcast/ALRP
 import ALRBroadcastScript from "./quartz/components/broadcast/ALRBroadcastScript"
 import ALRReading, { ALRDivisions, isReadingPage, isInitiativePage } from "./quartz/components/ALRReading"
 import ALRClassification, { isClassificationPage } from "./quartz/components/ALRClassification"
+import ALRMap from "./quartz/components/ALRMap"
 import ALRApps from "./quartz/components/ALRApps"
 import { ALRGuide, ALREquipment } from "./quartz/components/ALRHubs"
 import { GradedCardsScript, CertPage } from "./quartz/components/ALRGradedCards"
@@ -35,7 +36,8 @@ const isModsIndex = (page: any) => page.fileData.slug === "Mods/index"
 const isApps = (page: any) => page.fileData.slug === "Apps"
 const isGuide = (page: any) => page.fileData.slug === "Guide"
 const isEquipment = (page: any) => page.fileData.slug === "Equipment/index"
-const isHub = (page: any) => isApps(page) || isGuide(page) || isEquipment(page)
+const isMap = (page: any) => page.fileData.slug === "Map"
+const isHub = (page: any) => isMap(page) || isApps(page) || isGuide(page) || isEquipment(page)
 const isBannerPage = (page: any) => hasPageBanner(String(page.fileData.slug ?? ""))
 
 export const sharedPageComponents: SharedLayout = {
@@ -153,6 +155,10 @@ export const defaultContentPageLayout: PageLayout = {
     Component.ConditionalRender({
       component: ALRApps(),
       condition: isApps,
+    }),
+    Component.ConditionalRender({
+      component: ALRMap(),
+      condition: isMap,
     }),
     Component.ConditionalRender({
       component: ALRGuide(),
