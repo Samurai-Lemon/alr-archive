@@ -208,7 +208,7 @@ function start(season: string) {
   window.addEventListener("scroll", () => root.classList.toggle("alr-scrolled", window.scrollY > 24), { passive: true })
 
   // ─── Sidebar TV ─────────────────────────────────────────
-  // A yule log, a jack-o'-lantern or the countdown to midnight for 21 seconds, then one echo for 7.
+  // A yule log, a jack-o'-lantern or the countdown to midnight, in place of the echoes all season.
   const channel = xmas ? "CH 25" : newYear ? "CH 00" : "CH 13"
   let tv: HTMLCanvasElement | undefined
   const heat = new Uint8Array(64 * 44)
@@ -226,19 +226,12 @@ function start(season: string) {
     $(".alr-mon-stab > :last-child", mon)!.textContent = xmas ? "On until December 30" : newYear ? (isJanuary() ? "On until January 7" : "Until midnight tonight") : "On until October 31"
     mon.setAttribute("href", xmas ? "/Shop" : "/Index/ECHO-Registry")
   }
-  if (!still) {
-    let step = 0
-    window.setInterval(() => {
-      labelHome()
-      const mon = $("#alr-mon")
-      if (!mon?.offsetParent || document.hidden || mon.matches(":hover, :focus")) return
-      step = (step + 1) % 4
-      if (step === 3) {
-        mon.removeAttribute("data-special")
-        document.dispatchEvent(new CustomEvent("alr-mon-next", { detail: {} }))
-      } else tuneIn()
-    }, 7000)
-  }
+  // Keeps the words right as midnight passes. With motion turned off, this also moves the clock.
+  window.setInterval(() => {
+    labelHome()
+    tuneIn()
+    if (still && newYear) drawTv()
+  }, 1000)
 
   const FIRE = ["", "#2a0a0a", "#4a120c", "#74200e", "#a33612", "#cc5318", "#e87a22", "#f7a236", "#ffc858", "#ffe79a", "#fffbe0"]
   const yuleLog = (g: CanvasRenderingContext2D) => {
@@ -327,7 +320,7 @@ function start(season: string) {
     const left = Math.max(0, Math.floor((new Date(year, 0, 1).getTime() - now.getTime()) / 1000))
     g.fillStyle = "#0b0d1f"
     g.fillRect(0, 0, 64, 40)
-    tvShells.forEach((s, i) => {
+    if (!still) tvShells.forEach((s, i) => {
       s.age += 0.13
       if (s.age > 2) tvShells[i] = shell()
       g.globalAlpha = begun ? 1 : 0.5

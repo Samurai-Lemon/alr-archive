@@ -166,6 +166,6 @@
 @media (max-width: 480px) { :root[data-season] .alr-hero2 .alr-osd-rec { display: none; } }
 
 .alr-mon-show { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-.alr-mon:not([data-special]) .alr-mon-show, .alr-mon[data-special] .alr-sig { display: none; }
+.alr-mon[data-special] .alr-sig { display: none; }
 
 @media (prefers-reduced-motion: reduce) { .alr-deco-glow, .alr-lights i { animation: none !important; } }

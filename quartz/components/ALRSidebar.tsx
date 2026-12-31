@@ -63,7 +63,6 @@ const Monitor = ({ echoes }: { echoes: EchoEntry[] }) => {
     next.src = e.img;
   }
   document.addEventListener('nav', function() { show(0); });
-  document.addEventListener('alr-mon-next', function() { show(1); });
   setInterval(function() {
     var m = document.getElementById('alr-mon');
     if (!m || !m.offsetParent || document.hidden || m.matches(':hover, :focus')) return;
