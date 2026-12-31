@@ -92,6 +92,13 @@ document.addEventListener("nav", () => {
   // ─── Lines ──────────────────────────────────────────────
   const COLORS: Record<string, string> = { echo: "233,154,126", reality: "143,222,211", unfiled: "143,222,211", device: "120,176,190", group: "204,120,92", hub: "204,120,92", foe: "230,90,62", idea: "214,204,190", system: "150,142,132", story: "255,236,200" }
   Object.assign(COLORS, look?.colors)
+  // Where the map is looking: how close, and how far it has been moved. Everything is drawn in the
+  // map's own coordinates; this turns them into places on the screen.
+  const FAR = 0.6
+  const CLOSE = 3
+  const field = map.querySelector<HTMLElement>(".alr-map-field")!
+  const fit = map.querySelector<HTMLElement>('[data-zoom="fit"]')!
+  const view = { z: 1, x: 0, y: 0 }
   let places = new Map<string, { x: number; y: number }>()
   const measure = () => {
     const box = map.getBoundingClientRect()
@@ -100,9 +107,9 @@ document.addEventListener("nav", () => {
     canvas.height = Math.round(box.height * dpr)
     places = new Map([...els].map(([id, el]) => {
       const r = el.querySelector(".alr-map-face")!.getBoundingClientRect()
-      return [id, { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 }]
+      return [id, { x: (r.left - box.left + r.width / 2 - view.x) / view.z, y: (r.top - box.top + r.height / 2 - view.y) / view.z }]
     }))
-    paint()
+    moveTo(view.z, view.x, view.y)
   }
   // A few loose blocks of dust behind everything.
   const dust = [...Array(90)].map((_, i) => ({ x: (i * 0.618034) % 1, y: (i * 0.754878) % 1, s: 1 + (i % 3), a: 0.08 + ((i * 7) % 10) / 45 }))
@@ -231,15 +238,20 @@ document.addEventListener("nav", () => {
     const g = canvas.getContext("2d")!
     const dpr = canvas.width / (map.clientWidth || 1)
     const w = map.clientWidth, h = map.clientHeight
-    g.setTransform(dpr, 0, 0, dpr, 0, 0)
+    const onScreen = () => g.setTransform(dpr, 0, 0, dpr, 0, 0)
+    const onMap = () => g.setTransform(dpr * view.z, 0, 0, dpr * view.z, dpr * view.x, dpr * view.y)
+    onScreen()
     g.clearRect(0, 0, w, h)
     for (const d of dust) {
       g.fillStyle = `rgba(255,232,214,${d.a})`
       g.fillRect(Math.round(d.x * w), Math.round(d.y * h), d.s, d.s)
     }
     const hub = places.get(nodes.find((n) => n.kind === "hub")?.id ?? "")
+    onMap()
     if (hub) rings(g, hub.x, hub.y, w, h)
+    onScreen()
     if (look) sky(g, w, h)
+    onMap()
     const focus = hover || picked
     lines.forEach((l, i) => {
       const a = places.get(l.a)!, b = places.get(l.b)!
@@ -269,6 +281,143 @@ document.addEventListener("nav", () => {
       g.fillRect(Math.round(from.x + (to.x - from.x) * t) - s / 2, Math.round(from.y + (to.y - from.y) * t) - s / 2, s, s)
     })
   }
+
+  // ─── Zoom ───────────────────────────────────────────────
+  function moveTo(z: number, x: number, y: number) {
+    const w = map!.clientWidth, h = map!.clientHeight
+    view.z = Math.min(CLOSE, Math.max(FAR, z))
+    // Close up, the edge can come a little way in, so points at the side can be brought to the middle.
+    const hold = (at: number, size: number) => {
+      if (view.z <= 1) return (size * (1 - view.z)) / 2
+      const spare = Math.min(1, view.z - 1) * size * 0.25
+      return Math.min(spare, Math.max(size * (1 - view.z) - spare, at))
+    }
+    view.x = hold(x, w)
+    view.y = hold(y, h)
+    field.style.transform = view.z === 1 ? "" : `translate(${view.x}px, ${view.y}px) scale(${view.z})`
+    map!.classList.toggle("is-zoomed", view.z > 1.02)
+    map!.classList.toggle("is-near", view.z > 1.5)
+    fit.hidden = Math.abs(view.z - 1) < 0.02
+    map!.querySelector<HTMLButtonElement>('[data-zoom="in"]')!.disabled = view.z >= CLOSE
+    map!.querySelector<HTMLButtonElement>('[data-zoom="out"]')!.disabled = view.z <= FAR
+    paint()
+  }
+  // Zooms while keeping the spot under (px, py) where it is.
+  const zoomAt = (z: number, px: number, py: number) => {
+    z = Math.min(CLOSE, Math.max(FAR, z))
+    const k = z / view.z
+    moveTo(z, px - (px - view.x) * k, py - (py - view.y) * k)
+  }
+  let glide = 0
+  const glideTo = (z: number, x: number, y: number) => {
+    cancelAnimationFrame(glide)
+    if (still) return moveTo(z, x, y)
+    const from = { ...view }
+    const began = performance.now()
+    const step = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - began) / 240))
+      const e = 1 - (1 - t) ** 3
+      moveTo(from.z + (z - from.z) * e, from.x + (x - from.x) * e, from.y + (y - from.y) * e)
+      if (t < 1) glide = requestAnimationFrame(step)
+    }
+    glide = requestAnimationFrame(step)
+  }
+  const press = (way: string) => {
+    const w = map.clientWidth, h = map.clientHeight
+    if (way === "fit") return glideTo(1, 0, 0)
+    // Stops at the whole map on the way past.
+    let z = Math.min(CLOSE, Math.max(FAR, view.z * (way === "in" ? 1.5 : 1 / 1.5)))
+    if ((view.z - 1) * (z - 1) < -0.001) z = 1
+    // Towards the picked point, or else the middle.
+    const spot = way === "in" ? places.get(picked) : undefined
+    if (spot) return glideTo(z, w / 2 - spot.x * z, h / 2 - spot.y * z)
+    const k = z / view.z
+    glideTo(z, w / 2 - (w / 2 - view.x) * k, h / 2 - (h / 2 - view.y) * k)
+  }
+  map.querySelectorAll<HTMLElement>("[data-zoom]").forEach((b) => on(b, "click", () => press(b.dataset.zoom!)))
+  // Brings a point into sight when zoomed in past it.
+  const reveal = (id: string) => {
+    const at = places.get(id)
+    if (!at || view.z <= 1) return
+    const w = map.clientWidth, h = map.clientHeight
+    const x = at.x * view.z + view.x, y = at.y * view.z + view.y
+    // On phones the panel covers the lower half of the screen.
+    if (id === picked && window.innerWidth <= 800) {
+      const top = map.getBoundingClientRect().top
+      return glideTo(view.z, w / 2 - at.x * view.z, Math.max(120, window.innerHeight * 0.3) - top - at.y * view.z)
+    }
+    if (x < 70 || x > w - 70 || y < 70 || y > h - 110) glideTo(view.z, w / 2 - at.x * view.z, h / 2 - at.y * view.z)
+  }
+
+  map.addEventListener("wheel", (e: WheelEvent) => {
+    const by = e.deltaY * (e.deltaMode === 1 ? 16 : 1)
+    // Zoomed all the way out, or on the way back up the page: scroll the page as usual.
+    if (!e.ctrlKey && ((by > 0 && view.z <= 1) || (by < 0 && view.z <= 1 && window.scrollY > 0) || !by)) return
+    e.preventDefault()
+    cancelAnimationFrame(glide)
+    const box = map.getBoundingClientRect()
+    let z = view.z * Math.exp(-Math.max(-120, Math.min(120, by)) * (e.ctrlKey ? 0.01 : 0.0022))
+    if (!e.ctrlKey && by > 0) z = Math.max(1, z)
+    zoomAt(z, e.clientX - box.left, e.clientY - box.top)
+  }, { passive: false, signal: stop.signal })
+
+  // Mouse: drag to move.
+  let drag: { x: number; y: number; far: boolean } | undefined
+  let dragged = false
+  on(map, "pointerdown", (e: PointerEvent) => {
+    dragged = false
+    if (e.pointerType === "touch" || e.button || (e.target as Element).closest(".alr-map-tools")) return
+    drag = { x: e.clientX, y: e.clientY, far: false }
+  })
+  on(window, "pointermove", (e: PointerEvent) => {
+    if (!drag) return
+    if (!(e.buttons & 1)) return void ((drag = undefined), map.classList.remove("is-moving"))
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y
+    if (!drag.far && Math.hypot(dx, dy) < 5) return
+    if (view.z <= 1) return
+    drag = { x: e.clientX, y: e.clientY, far: true }
+    dragged = true
+    hover = ""
+    cancelAnimationFrame(glide)
+    map.classList.add("is-moving")
+    moveTo(view.z, view.x + dx, view.y + dy)
+  })
+  on(window, "pointerup", () => {
+    if (drag?.far) refresh()
+    drag = undefined
+    map.classList.remove("is-moving")
+  })
+  // Letting go after a drag isn't a click.
+  map.addEventListener("click", (e) => {
+    if (!dragged) return
+    dragged = false
+    e.preventDefault()
+    e.stopImmediatePropagation()
+  }, { capture: true, signal: stop.signal })
+  on(map, "dragstart", (e: DragEvent) => e.preventDefault())
+
+  // Touch: two fingers zoom. One finger moves the map when zoomed in, and scrolls the page when not.
+  let touch: { x: number; y: number; gap: number } | undefined
+  const fingers = (e: TouchEvent) => {
+    const [a, b] = [e.touches[0], e.touches[1] ?? e.touches[0]]
+    return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, gap: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) }
+  }
+  const settle = (e: TouchEvent) => {
+    touch = e.touches.length && !(e.target as Element).closest(".alr-map-tools") ? fingers(e) : undefined
+  }
+  for (const type of ["touchstart", "touchend", "touchcancel"]) map.addEventListener(type as "touchstart", settle, { passive: true, signal: stop.signal })
+  map.addEventListener("touchmove", (e: TouchEvent) => {
+    if (!touch || (e.touches.length < 2 && view.z <= 1)) return
+    const now = fingers(e)
+    // A tap that wobbles is still a tap.
+    if (e.touches.length < 2 && Math.hypot(now.x - touch.x, now.y - touch.y) < 4) return
+    if (e.cancelable) e.preventDefault()
+    cancelAnimationFrame(glide)
+    const box = map.getBoundingClientRect()
+    if (touch.gap && now.gap) zoomAt(view.z * (now.gap / touch.gap), touch.x - box.left, touch.y - box.top)
+    moveTo(view.z, view.x + now.x - touch.x, view.y + now.y - touch.y)
+    touch = now
+  }, { passive: false, signal: stop.signal })
 
   // ─── Panel ──────────────────────────────────────────────
   const make = (tag: string, cls = "", text = "") => {
@@ -365,8 +514,9 @@ document.addEventListener("nav", () => {
     history.replaceState(history.state, "", id ? `#${id}` : location.pathname + location.search)
     show()
     refresh()
+    if (id) reveal(id)
     // On phones the panel covers the lower half of the screen, so bring the point above it.
-    if (id && window.innerWidth <= 800) {
+    if (id && window.innerWidth <= 800 && view.z <= 1) {
       const top = els.get(id)!.getBoundingClientRect().top
       if (top < 80 || top > window.innerHeight * 0.32) window.scrollBy({ top: top - window.innerHeight * 0.22, behavior: still ? "auto" : "smooth" })
     }
@@ -380,10 +530,11 @@ document.addEventListener("nav", () => {
       pick(picked === id ? "" : id)
     })
     on(el, "pointerenter", (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return
+      if (e.pointerType !== "mouse" || drag?.far) return
       hover = id
       refresh()
     })
+    on(el, "focus", () => el.matches(":focus-visible") && reveal(id))
     on(el, "pointerleave", () => {
       if (!hover) return
       hover = ""
@@ -391,10 +542,13 @@ document.addEventListener("nav", () => {
     })
   })
   on(map, "click", (e: MouseEvent) => {
-    if (!(e.target as Element).closest(".alr-map-node") && picked) pick("")
+    if (!(e.target as Element).closest(".alr-map-node, .alr-map-tools") && picked) pick("")
   })
   on(document as any, "keydown", (e: KeyboardEvent) => {
     if (e.key === "Escape" && picked) pick("")
+    if (e.metaKey || e.ctrlKey || e.altKey || !(e.target as Element).closest?.(".alr-map")) return
+    const way = ({ "+": "in", "=": "in", "-": "out", "0": "fit" } as Record<string, string>)[e.key]
+    if (way) press(way)
   })
   buttons.forEach((b) =>
     on(b, "click", () => {
@@ -427,6 +581,8 @@ document.addEventListener("nav", () => {
   if (!still) frame = requestAnimationFrame(tick)
   window.addCleanup(() => {
     cancelAnimationFrame(frame)
+    cancelAnimationFrame(glide)
+    field.style.transform = ""
     sized.disconnect()
     stop.abort()
   })

@@ -4,7 +4,7 @@
 .alr-map, .alr-map-panel { box-sizing: border-box; height: clamp(max(640px, var(--rows, 5) * 148px), calc(100vh - 190px), max(780px, var(--rows, 5) * 148px)); border-radius: 20px; }
 .alr-map { container-type: inline-size; }
 .alr-map {
-  position: relative; overflow: hidden; color: #ede8de;
+  position: relative; overflow: hidden; overflow: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none; color: #ede8de;
   background: radial-gradient(ellipse 60% 55% at 50% 54%, rgba(150, 66, 40, .42), transparent), #0d0f0f;
   &::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--alr-scan); opacity: .55; }
 }
@@ -12,7 +12,17 @@
 .alr-map-head { position: absolute; z-index: 2; left: 26px; right: 26px; top: 20px; pointer-events: none; }
 .alr-map-name { margin-top: 8px; font: 700 30px/1.1 var(--headerFont); letter-spacing: -.02em; }
 .alr-map-osd { display: flex; justify-content: space-between; font: 400 21px/1 var(--alr-tape); b { font-weight: 400; } }
-.alr-map-field { position: absolute; inset: 0; }
+.alr-map-field { position: absolute; inset: 0; transform-origin: 0 0; }
+.alr-map.is-zoomed { cursor: grab; touch-action: none; .alr-map-name { opacity: 0; } }
+.alr-map.is-moving, .alr-map.is-moving a { cursor: grabbing !important; }
+.alr-map-name { transition: opacity .2s; }
+// Under the channel number. On phones, where the map is taller than the screen, they stay in reach at the bottom.
+.alr-map-tools {
+  position: absolute; z-index: 5; inset: 0; display: flex; flex-direction: column; align-items: flex-end; padding: 46px 18px 0; pointer-events: none;
+  > div { display: flex; gap: 2px; padding: 4px; border: 1px solid rgba(237, 232, 222, .2); border-radius: 14px; background: rgba(13, 15, 15, .86); pointer-events: auto; }
+  button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: #ede8de; cursor: pointer; &:hover { background: rgba(237, 232, 222, .14); } &:focus-visible { outline: 2px solid #ede8de; } &:disabled { opacity: .35; cursor: default; } &[hidden] { display: none; } }
+  svg { width: 22px; height: 22px !important; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
 
 // ─── POINTS ───────────────────────────────────────────────
 :root a.alr-map-node {
@@ -94,7 +104,7 @@ a.alr-map-node:is(:hover, :focus-visible, .is-picked, .is-hot) .alr-map-face { o
 @media (max-width: 1150px) and (min-width: 801px) { :root .alr-map-page { grid-template-columns: minmax(0, 1fr) 280px; } }
 @media (max-width: 800px) {
   :root .alr-map-page { display: flex; gap: 14px; }
-  .alr-map { height: calc(var(--t-rows) * 96px + 46px); margin: 0 -4px; }
+  .alr-map { height: calc(var(--t-rows) * 96px + 106px); margin: 0 -4px; }
   .alr-map-filter { order: -1; }
   .alr-map-panel { height: auto; }
   :root .alr-map-page:has(.is-open) { padding-bottom: 46vh; }
@@ -103,7 +113,7 @@ a.alr-map-node:is(:hover, :focus-visible, .is-picked, .is-hot) .alr-map-face { o
 }
 @media (prefers-reduced-motion: reduce) { .s4 .alr-map-face { animation: none; } }
 @media (min-width: 721px) and (max-width: 800px) { :root .alr-map { height: calc(var(--rows) * 148px); } }
-@media (min-width: 801px) and (max-width: 1400px) { .alr-map, .alr-map-panel { min-height: calc(var(--t-rows) * 96px + 46px); } }
+@media (min-width: 801px) and (max-width: 1400px) { .alr-map, .alr-map-panel { min-height: calc(var(--t-rows) * 96px + 106px); } }
 
 // ─── HOLIDAYS ─────────────────────────────────────────────
 // The bats, snow, fireworks, web, lights and clock are drawn in scripts/map.inline.ts.
@@ -132,3 +142,12 @@ a.alr-map-node:is(:hover, :focus-visible, .is-picked, .is-hot) .alr-map-face { o
 :root[data-season="christmas"] a.alr-map-node.k-hub::before { width: 74px; top: -9px; }
 @media (max-width: 800px) { :root[data-season] .alr-map-filter { margin-top: 18px !important; } }
 @container (max-width: 700px) { :root[data-season="christmas"] a.alr-map-node:not(.k-hub)::before { width: 38px; height: 10px; top: -5px; } :root[data-season="christmas"] a.alr-map-node.k-hub::before { width: 54px; height: 10px; top: -6px; } }
+// Close enough to read the names on phones too, and the buttons clear the tab bar.
+.alr-map.is-near .alr-map-label i + span { display: block; }
+@container (max-width: 700px) {
+  .alr-map-field { bottom: 60px; }
+  .alr-map-tools { justify-content: flex-end; padding: 12px; > div { position: sticky; bottom: 16px; } }
+}
+@media (max-width: 800px) { .alr-map-tools > div { bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important; } }
+// Lets the zoom buttons follow the screen; this column otherwise counts as its own scroller.
+#quartz-body .center:has(.alr-map-page) { overflow-x: clip !important; }

@@ -52,6 +52,7 @@ const Map: QuartzComponent = ({ allFiles, ctx }) => {
               href={n.href ?? (n.id.startsWith("R") ? "/Submit-Reality" : "/Submit-Echo")}
               data-id={n.id}
               data-router-ignore
+              draggable={false}
               style={`--x:${n.wide[0]}%;--y:${n.wide[1]}%;--tx:${n.tall[0]}%;--ty:${n.tall[1]}%`}
             >
               <span class="alr-map-face"><Face n={n} /></span>
@@ -59,11 +60,20 @@ const Map: QuartzComponent = ({ allFiles, ctx }) => {
             </a>
           ))}
         </div>
+        <div class="alr-map-tools">
+          <div role="group" aria-label="Zoom">
+            <button type="button" data-zoom="fit" aria-label="Show the whole map" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+            </button>
+            <button type="button" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+            <button type="button" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
+          </div>
+        </div>
       </section>
       <aside class="alr-map-panel" id="alr-map-panel" aria-live="polite">
         <div class="alr-map-intro">
           <h2>Pick a point</h2>
-          <p>See what it is joined to, and the line in the records that joins them.</p>
+          <p>See what it is joined to, and the line in the records that joins them. Scroll or pinch to zoom, and drag to move around.</p>
           <ul class="alr-map-key">
             {KEY.filter(([k]) => count(k)).map(([k, label]) => <li><i class={`k-${k}`}></i>{label}<b>{count(k)}</b></li>)}
           </ul>
