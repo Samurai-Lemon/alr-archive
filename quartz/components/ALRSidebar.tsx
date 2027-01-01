@@ -2,6 +2,8 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 import { Icon } from "./ALRIcon"
 import { Sym } from "./ALRArt"
 import { CLASS_PLURALS, EchoEntry, getEchoes, getRealities, getStories } from "../util/alrEntries"
+import { MANY_IN_MENU, MENU_SHOWS } from "../util/growth"
+import { TOP_RATED, VOTES_OPEN } from "../util/votes"
 
 // The main menu. One plain list: the lore sections open in place to show their pages, then the
 // tools and downloads. The section holding the current page starts open. On phones the same list
@@ -11,7 +13,7 @@ import { CLASS_PLURALS, EchoEntry, getEchoes, getRealities, getStories } from ".
 //   • every link is an `.alr-sb-item` (ALRTopNav closes the phone menu on click)
 //   • the shop price slider keeps #alr-price-slider / -min / -max / -fill / labels (ALRShopScript)
 
-type Item = { name: string; href: string; count?: number }
+type Item = { name: string; href: string; count?: number; more?: boolean }
 type Section = { icon: string; title: string; items: Item[] }
 
 const slugOf = (f: any) => String(f.slug ?? "")
@@ -95,6 +97,14 @@ const ALRSidebar: QuartzComponent = ({ allFiles, fileData, ctx }: QuartzComponen
       .map((f) => ({ name: plain(titleOf(f)), href: `/${slugOf(f)}` }))
   }
 
+  // A long list is cut to its newest few, plus the page being read, with a link to the rest.
+  const trim = (items: Item[], all: string, newestLast = false): Item[] => {
+    if (items.length <= MANY_IN_MENU) return items
+    const newest = newestLast ? [...items].reverse() : items
+    return [...newest.filter((i, n) => n < MENU_SHOWS || isHere(i.href)), { name: "See all", href: all, more: true }]
+  }
+  const isHere = (href: string) => href.replace(/\/$/, "") === `/${here}`
+
   const sections: Section[] = [
     {
       icon: "echoes",
@@ -113,7 +123,7 @@ const ALRSidebar: QuartzComponent = ({ allFiles, fileData, ctx }: QuartzComponen
       title: "Realities",
       items: [
         { name: "All reports", href: "/Index/Reality-Registry" },
-        ...realities.map((r) => ({ name: r.id, href: r.href })),
+        ...trim(realities.map((r) => ({ name: r.id, href: r.href })), "/Index/Reality-Registry", true),
       ],
     },
     {
@@ -121,7 +131,7 @@ const ALRSidebar: QuartzComponent = ({ allFiles, fileData, ctx }: QuartzComponen
       title: "Stories",
       items: [
         { name: "All stories", href: "/Stories/", count: stories.length },
-        ...stories.map((s) => ({ name: s.title, href: s.href })),
+        ...trim(stories.map((s) => ({ name: s.title, href: s.href })), "/Stories/"),
       ],
     },
     {
@@ -151,22 +161,22 @@ const ALRSidebar: QuartzComponent = ({ allFiles, fileData, ctx }: QuartzComponen
     {
       icon: "equipment",
       title: "Equipment",
-      items: [{ name: "All equipment", href: "/Equipment/" }, ...pages("Equipment/", ["Echo-Scanner-Unit", "Lastlight-Recorder"])],
+      items: [{ name: "All equipment", href: "/Equipment/" }, ...trim(pages("Equipment/", ["Echo-Scanner-Unit", "Lastlight-Recorder"]), "/Equipment/")],
     },
   ]
 
   const tools = [
     { icon: "map", name: "Connection map", href: "/Map", on: here === "Map" },
+    ...(VOTES_OPEN ? [{ icon: "votes", name: "Top rated", href: `/${TOP_RATED}`, on: here === TOP_RATED }] : []),
     { icon: "apps", name: "Apps", href: "/Apps", on: here === "Apps" },
     { icon: "mods", name: "Mods", href: "/Mods/", on: here === "Mods" || here.startsWith("Mods/") },
     { icon: "grading", name: "Card grading", href: "/label-creator", on: here === "label-creator" || here === "cert" },
     { icon: "shop", name: "Shop", href: "/Shop", on: here === "Shop" },
   ]
 
-  const isHere = (href: string) => href.replace(/\/$/, "") === `/${here}`
   const isOpen = (s: Section) => s.items.some((i) => isHere(i.href)) || (s.title === "Echoes" && !!currentEcho)
   // An echo entry has no line of its own here, so its class is marked instead.
-  const isActive = (i: Item) => isHere(i.href) || (!!currentEcho && i.href.endsWith(`?class=${currentEcho.ec}`))
+  const isActive = (i: Item) => (isHere(i.href) && !i.more) || (!!currentEcho && i.href.endsWith(`?class=${currentEcho.ec}`))
 
   const Top = ({ icon, name, href, on }: { icon: string; name: string; href: string; on: boolean }) => (
     <a href={href} class={`alr-sb-item alr-sb-top${on ? " active" : ""}`} aria-current={on ? "page" : undefined}>
@@ -191,7 +201,7 @@ const ALRSidebar: QuartzComponent = ({ allFiles, fileData, ctx }: QuartzComponen
               <a
                 href={i.href}
                 class={`alr-sb-item${isActive(i) ? " active" : ""}${/^R-\d+$/.test(i.name) ? " alr-sb-screen" : ""}`}
-                aria-current={isHere(i.href) ? "page" : undefined}
+                aria-current={isHere(i.href) && !i.more ? "page" : undefined}
                 data-class={i.href.includes("?class=") ? i.href.split("=")[1] : i.href === "/Index/ECHO-Registry" ? "all" : undefined}
               >
                 {i.href.includes("?class=") ? <Sym name={i.href.split("=")[1]} /> : null}

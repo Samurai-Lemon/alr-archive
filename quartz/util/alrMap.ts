@@ -1,5 +1,6 @@
 import { getEchoes, getRealities, getStories } from "./alrEntries"
 import { unescapeHTML } from "./escape"
+import { MANY_POINTS } from "./growth"
 
 // The points and lines on the connection map (/Map). Nothing is listed by hand: every page in the
 // Echoes, Reality Reports, Equipment, Foundations, Systems and Stories folders becomes a point, and a
@@ -156,6 +157,8 @@ export function getMap(allFiles: any[] = [], allSlugs: string[] = []): { nodes: 
       if (place) lines.push({ a: a.id, b: b.id, why: place, quiet: true })
     }),
   )
+  // With this many, scripts/mapbig.inline.ts places them in clusters instead.
+  if (entries.length > MANY_POINTS) return { nodes: entries.map(({ find, body, links: _, about: __, ...n }) => ({ ...n, wide: [0, 0], tall: [0, 0] })), lines, rows: [0, 0] }
   const wide = arrange(entries, lines, false)
   const tall = arrange(entries, lines, true)
   return { nodes: entries.map(({ find, body, links: _, about: __, ...n }, i) => ({ ...n, wide: wide.at[i], tall: tall.at[i] })), lines, rows: [wide.rows, tall.rows] }

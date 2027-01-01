@@ -68,7 +68,7 @@ const config: QuartzConfig = {
       Plugin.Latex({ renderEngine: "katex" }),
       Plugin.Media(),
     ],
-    filters: [Plugin.RemoveDrafts()],
+    filters: [Plugin.RemoveDrafts(), Plugin.HideUntilVoting()],
     emitters: [
       Plugin.AliasRedirects(),
       Plugin.ComponentResources(),

@@ -1,11 +1,16 @@
 import { QuartzComponent, QuartzComponentConstructor } from "./types"
 import { Logo } from "./ALRIcon"
-import { getMap, MapNode } from "../util/alrMap"
+import { getMap, MapLine, MapNode } from "../util/alrMap"
+import { MANY_POINTS } from "../util/growth"
 // @ts-ignore
 import script from "./scripts/map.inline"
+// @ts-ignore
+import bigScript from "./scripts/mapbig.inline"
+import { ALR_LOGO_PATH } from "./broadcast/art"
 
 // /Map: every echo, reality, device and division, and what joins them. The points come from
-// util/alrMap.ts; scripts/map.inline.ts draws the lines and fills in the panel.
+// util/alrMap.ts; scripts/map.inline.ts draws the lines and fills in the panel. With hundreds of
+// points ManyPoints takes over, drawn by scripts/mapbig.inline.ts.
 
 // Block symbols for the divisions, on the same 66 grid as the ones in ALRArt.
 const EMBLEMS: Record<string, [number, number, number, number, number?][]> = {
@@ -33,8 +38,65 @@ const FILTERS = [["", "Everything"], ["echo", "Echoes"], ["reality", "Realities"
 
 const KEY = [["story", "Stories"], ["echo", "Echoes"], ["reality", "Realities"], ["unfiled", "Named, but no report"], ["device", "Devices"], ["group", "Divisions"], ["foe", "Opposition"], ["idea", "Ideas"], ["system", "Classification systems"]]
 
+const Tools = () => (
+  <div class="alr-map-tools">
+    <div role="group" aria-label="Zoom">
+      <button type="button" data-zoom="fit" aria-label="Show the whole map" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+      </button>
+      <button type="button" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+      <button type="button" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
+    </div>
+  </div>
+)
+
+const Filter = ({ count }: { count: (kind: string) => number }) => (
+  <div class="alr-seg alr-map-filter" role="group" aria-label="Show">
+    {FILTERS.filter(([k]) => !k || count(k)).map(([k, label], i) => <button type="button" data-kind={k} class={i ? "" : "on"} aria-pressed={i ? "false" : "true"}>{label}</button>)}
+  </div>
+)
+
+const ManyPoints = ({ nodes, lines }: { nodes: MapNode[]; lines: MapLine[] }) => {
+  const count = (k: string) => nodes.filter((n) => n.kind === k).length
+  const points = nodes.map(({ wide: _, tall: __, ...n }) => ({ ...n, mark: n.img || /^(ECHO|R)-\d/.test(n.id) ? undefined : (EMBLEMS[n.id] ?? EMBLEMS[n.kind]) }))
+  const data = JSON.stringify({ nodes: points, lines, logo: ALR_LOGO_PATH }).replace(/</g, "\\u003c")
+  return (
+    <div class="alr-list-page alr-map-page">
+      <section class="alr-map alr-map-big" id="alr-map-big" aria-label="Connection map">
+        <canvas class="alr-map-lines" aria-hidden="true"></canvas>
+        <canvas class="alr-map-lines alr-map-front" aria-hidden="true"></canvas>
+        <div class="alr-map-head">
+          <div class="alr-map-osd" aria-hidden="true"><span>PLAY ▶</span><b>CH 14</b></div>
+          <div class="alr-map-name" role="heading" aria-level={1}>Connection map</div>
+        </div>
+        <button type="button" class="alr-map-back" hidden>Back to the whole map</button>
+        <Tools />
+      </section>
+      <aside class="alr-map-panel alr-map-side" id="alr-map-panel" aria-live="polite">
+        <div class="alr-find">
+          <input type="search" placeholder="Find a file" aria-label="Find a file" autocomplete="off" />
+          <ul class="alr-map-hits" hidden></ul>
+        </div>
+        <div class="alr-map-scroll">
+          <div class="alr-map-intro">
+            <h2>{nodes.length} files, {lines.filter((l) => !l.quiet).length} connections</h2>
+            <p>Bigger points are joined to more files. Pick one to see only what it’s joined to, or zoom in to read the names.</p>
+            <ul class="alr-map-key">
+              {KEY.filter(([k]) => count(k)).map(([k, label]) => <li><i data-kind={k}></i>{label}<b>{count(k)}</b></li>)}
+            </ul>
+          </div>
+          <div class="alr-map-card" hidden></div>
+        </div>
+      </aside>
+      <Filter count={count} />
+      <script type="application/json" id="alr-map-big-data" dangerouslySetInnerHTML={{ __html: data }} />
+    </div>
+  )
+}
+
 const Map: QuartzComponent = ({ allFiles, ctx }) => {
   const map = getMap(allFiles, ctx?.allSlugs as any)
+  if (map.nodes.length > MANY_POINTS) return <ManyPoints nodes={map.nodes} lines={map.lines} />
   const data = JSON.stringify(map).replace(/</g, "\\u003c")
   const count = (k: string) => map.nodes.filter((n) => n.kind === k).length
   return (
@@ -60,15 +122,7 @@ const Map: QuartzComponent = ({ allFiles, ctx }) => {
             </a>
           ))}
         </div>
-        <div class="alr-map-tools">
-          <div role="group" aria-label="Zoom">
-            <button type="button" data-zoom="fit" aria-label="Show the whole map" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
-            </button>
-            <button type="button" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
-            <button type="button" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
-          </div>
-        </div>
+        <Tools />
       </section>
       <aside class="alr-map-panel" id="alr-map-panel" aria-live="polite">
         <div class="alr-map-intro">
@@ -80,13 +134,11 @@ const Map: QuartzComponent = ({ allFiles, ctx }) => {
         </div>
         <div class="alr-map-card" hidden></div>
       </aside>
-      <div class="alr-seg alr-map-filter" role="group" aria-label="Show">
-        {FILTERS.filter(([k]) => !k || count(k)).map(([k, label], i) => <button type="button" data-kind={k} class={i ? "" : "on"} aria-pressed={i ? "false" : "true"}>{label}</button>)}
-      </div>
+      <Filter count={count} />
       <script type="application/json" id="alr-map-data" dangerouslySetInnerHTML={{ __html: data }} />
     </div>
   )
 }
 
-Map.afterDOMLoaded = script
+Map.afterDOMLoaded = [script, bigScript]
 export default (() => Map) satisfies QuartzComponentConstructor

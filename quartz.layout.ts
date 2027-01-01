@@ -18,6 +18,8 @@ import ALRClassification, { isClassificationPage } from "./quartz/components/ALR
 import ALRStories, { ALRStoryHead, ALRStoryEnd, isStory, isStories } from "./quartz/components/ALRStories"
 import ALRMedia from "./quartz/components/ALRMedia"
 import ALRMap from "./quartz/components/ALRMap"
+import ALRTopRated, { ALRVoteBox, isTopRated } from "./quartz/components/ALRVotes"
+import { VOTES_OPEN } from "./quartz/util/votes"
 import ALRApps from "./quartz/components/ALRApps"
 import { ALRGuide, ALREquipment } from "./quartz/components/ALRHubs"
 import { GradedCardsScript, CertPage } from "./quartz/components/ALRGradedCards"
@@ -39,7 +41,7 @@ const isApps = (page: any) => page.fileData.slug === "Apps"
 const isGuide = (page: any) => page.fileData.slug === "Guide"
 const isEquipment = (page: any) => page.fileData.slug === "Equipment/index"
 const isMap = (page: any) => page.fileData.slug === "Map"
-const isHub = (page: any) => isMap(page) || isApps(page) || isGuide(page) || isEquipment(page)
+const isHub = (page: any) => isMap(page) || isTopRated(page) || isApps(page) || isGuide(page) || isEquipment(page)
 const isBannerPage = (page: any) => hasPageBanner(String(page.fileData.slug ?? ""))
 
 export const sharedPageComponents: SharedLayout = {
@@ -67,6 +69,11 @@ export const sharedPageComponents: SharedLayout = {
       component: ALRDivisions(),
       condition: isInitiativePage,
     }),
+    // Reader votes stay off until VOTES_OPEN is true in quartz/util/votes.ts.
+    ...(VOTES_OPEN ? [Component.ConditionalRender({
+      component: ALRVoteBox(),
+      condition: (page) => isEcho(page) || isReality(page) || (isStory(page) && String(page.fileData.frontmatter?.example) !== "true"),
+    })] : []),
     Component.ConditionalRender({
       component: ALREchoPager(),
       condition: isEcho,
@@ -171,6 +178,10 @@ export const defaultContentPageLayout: PageLayout = {
       component: ALRMap(),
       condition: isMap,
     }),
+    ...(VOTES_OPEN ? [Component.ConditionalRender({
+      component: ALRTopRated(),
+      condition: isTopRated,
+    })] : []),
     Component.ConditionalRender({
       component: ALRGuide(),
       condition: isGuide,

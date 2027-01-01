@@ -10,6 +10,7 @@ const CARD_HEIGHT = 500
 const HEADER_HEIGHT = 64
 let activeAnchor: HTMLAnchorElement | null = null
 let hideTimer: ReturnType<typeof setTimeout> | undefined
+let lastClick = [-99, -99]
 
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").trim().replace(/\s+/g, " ")
 
@@ -44,7 +45,7 @@ function buildPicture(html: Document, isList: boolean) {
     box.append(picture(art, "50% 22%"))
     label = text(hero!.querySelector(".alr-osd-tr"))
   } else if (hero) {
-    box.append(make("b", "", text(hero)))
+    box.append(make("b", "", text(hero.querySelector(".alr-nosig")) || text(hero)))
   } else if (blueprint) {
     box.append(picture(blueprint))
   } else if (strip) {
@@ -110,7 +111,7 @@ function buildList(html: Document) {
     const href = link?.getAttribute("href")
     if (href && name && !rows.has(name)) rows.set(name, { href, about })
   }
-  html.querySelectorAll(".page-header a.internal").forEach((a) => {
+  html.querySelectorAll(".page-header a.internal:not([hidden])").forEach((a) => {
     const name = a.querySelector("strong")
     const about = a.querySelector(".alr-rcard-desc, .alr-story-open") ?? name?.nextElementSibling
     add(a, text(name), text(about))
@@ -226,6 +227,8 @@ async function mouseEnterHandler(
 ) {
   if (this.dataset.noPopover === "true" || this.classList.contains("alr-btn")) return
   if (!window.matchMedia("(hover: hover)").matches) return
+  // The page moved under a pointer that hasn't moved since its last click.
+  if (Math.hypot(clientX - lastClick[0], clientY - lastClick[1]) < 2) return
   const link = (activeAnchor = this)
 
   const targetUrl = new URL(link.href)
@@ -309,6 +312,11 @@ function hideSoon() {
   clearTimeout(hideTimer)
   hideTimer = setTimeout(hidePopovers, 160)
 }
+
+document.addEventListener("click", (e) => (lastClick = [e.clientX, e.clientY]), true)
+document.addEventListener("mousemove", (e) => {
+  if (Math.hypot(e.clientX - lastClick[0], e.clientY - lastClick[1]) >= 2) lastClick = [-99, -99]
+})
 
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return

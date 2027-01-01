@@ -30,9 +30,11 @@ export type RealityEntry = {
 //   about     what it is about: ECHO-128, R-052 or the name of a device. The first echo gives it its picture
 //   image     another picture from Images/, if you'd rather
 //   opening   the lines shown on the Stories page (the description, if left out)
+//   pick      true puts it at the top of the Stories page as the pick of the week, once there are
+//             enough stories for the big layout. Without one, the newest story goes there
 //   example   true marks it everywhere as an example written by AI, not a real story
 export type StoryAbout = { id: string; label: string; name: string; href?: string; image?: string }
-export type StoryEntry = { slug: string; href: string; title: string; description: string; opening: string; author: string; minutes: number; example: boolean; image?: string; about: StoryAbout[] }
+export type StoryEntry = { slug: string; href: string; title: string; description: string; opening: string; author: string; minutes: number; example: boolean; pick: boolean; image?: string; about: StoryAbout[] }
 
 export function getStories(allFiles: any[] = [], allSlugs: string[] = []): StoryEntry[] {
   const files = allFiles.filter((f) => String(f.slug ?? "").startsWith("Stories/") && !String(f.slug).endsWith("/index"))
@@ -67,6 +69,7 @@ export function getStories(allFiles: any[] = [], allSlugs: string[] = []): Story
         author: String(fm.author ?? fm.submitted_by ?? "").trim() || "Unsigned",
         minutes: Math.max(1, Math.round(String(f.text ?? "").split(/\s+/).length / 200)),
         example: fm.example === true || fm.example === "true",
+        pick: fm.pick === true || fm.pick === "true",
         image: own ? `/Images/${own}` : on.find((a) => a.image)?.image,
         about: on,
         when: Number(f.dates?.created ?? 0),
