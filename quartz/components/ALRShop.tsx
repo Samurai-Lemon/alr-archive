@@ -7,14 +7,6 @@ const ALRShop: QuartzComponent = (_props: QuartzComponentProps) => {
 
       <PageHead title="Shop" sub="Official ALR gear. Every order supports the Archive." scene="shop" />
 
-      <div class="alr-shop-notice">
-        <div class="alr-submit-notice-dot"></div>
-        <div>
-          <div class="alr-submit-notice-title">Shipping</div>
-          <div class="alr-submit-notice-text">3D Print orders are fulfilled manually and may require 7–14 cycles for delivery. All other items ship via standard distribution. Contact Archive Operations for bulk inquiries.</div>
-        </div>
-      </div>
-
       <button class="alr-shop-mobile-filter" id="alr-shop-mobile-filter" aria-label="Filter by price">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="4" y1="6" x2="20" y2="6" /><line x1="8" y1="12" x2="16" y2="12" /><line x1="11" y1="18" x2="13" y2="18" />
