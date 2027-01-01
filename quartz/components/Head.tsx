@@ -1,10 +1,9 @@
 import { hasAdCode, isUnlisted } from "../util/ads"
-import { i18n } from "../i18n"
-import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
+import { FullSlug, joinSegments, pathToRoot } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { unescapeHTML } from "../util/escape"
+import { getShare, SITE } from "../util/share"
 import { CustomOgImagesEmitterName } from "../plugins/emitters/ogImage"
 
 export default (() => {
@@ -13,14 +12,13 @@ export default (() => {
     fileData,
     externalResources,
     ctx,
+    allFiles,
   }: QuartzComponentProps) => {
-    const titleSuffix = cfg.pageTitleSuffix ?? ""
-    const title =
-      (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix
-    const description =
-      fileData.frontmatter?.socialDescription ??
-      fileData.frontmatter?.description ??
-      unescapeHTML(fileData.description?.trim() ?? i18n(cfg.locale).propertyDefaults.description)
+    // Titles, descriptions and pictures for Google and shared links come from util/share.ts.
+    const share = getShare(fileData, allFiles ?? [], (ctx.allSlugs ?? []) as string[])
+    const isHome = fileData.slug === "index"
+    const title = fileData.slug === "404" ? `Not found | ${SITE}` : isHome ? share.title : `${share.title} | ${SITE}`
+    const description = share.description
 
     const { css, js, additionalHead } = externalResources
 
@@ -30,12 +28,12 @@ export default (() => {
     const iconPath = joinSegments(baseDir, "static/icon.png")
 
     const socialUrl =
-      fileData.slug === "404" ? url.toString() : joinSegments(url.toString(), fileData.slug!)
+      fileData.slug === "404" || isHome ? url.toString() : joinSegments(url.toString(), fileData.slug!)
 
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some(
       (e) => e.name === CustomOgImagesEmitterName,
     )
-    const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
+    const ogImageDefaultPath = `https://${cfg.baseUrl}${share.card}`
 
     return (
       <head>
@@ -79,14 +77,14 @@ export default (() => {
         <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
         <meta name="theme-color" content="#ede8de" media="(prefers-color-scheme: light)" />
 
-        <meta name="og:site_name" content={cfg.pageTitle}></meta>
-        <meta property="og:title" content={title} />
+        <meta property="og:site_name" content={cfg.pageTitle}></meta>
+        <meta property="og:title" content={share.title} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={title} />
+        <meta name="twitter:title" content={share.title} />
         <meta name="twitter:description" content={description} />
         <meta property="og:description" content={description} />
-        <meta property="og:image:alt" content={description} />
+        <meta property="og:image:alt" content={`${share.tag}, ${share.name}`} />
 
         {!usesCustomOgImage && (
           <>
@@ -95,8 +93,10 @@ export default (() => {
             <meta name="twitter:image" content={ogImageDefaultPath} />
             <meta
               property="og:image:type"
-              content={`image/${getFileExtension(ogImageDefaultPath) ?? "png"}`}
+              content="image/jpeg"
             />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
           </>
         )}
 

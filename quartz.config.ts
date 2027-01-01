@@ -81,6 +81,7 @@ const config: QuartzConfig = {
       }),
       Plugin.Assets(),
       Plugin.Static(),
+      Plugin.ShareCards(),
       Plugin.NotFoundPage(),
     ],
   },
