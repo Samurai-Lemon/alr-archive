@@ -42,7 +42,7 @@ export default (() => {
         <title>{title}</title>
         <meta charSet="utf-8" />
 
-        {isUnlisted(fileData.slug) && <meta name="robots" content="noindex, follow" />}
+        {isUnlisted(fileData.slug, !!fileData.filePath) && <meta name="robots" content="noindex, follow" />}
         {/* AdSense, only on the pages that show ads (see util/ads.ts) */}
         {hasAdCode(fileData.slug) && (
           <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1009528022941792"

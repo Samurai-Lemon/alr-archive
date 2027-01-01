@@ -10,5 +10,6 @@ export const showsAds = (slug = "") => ADS_APPROVED && AD_PAGES.has(slug)
 // Before approval Google still needs to find the code, but not on the Shop, which has little to read.
 export const hasAdCode = (slug = "") => showsAds(slug) || slug === "index" || slug === "About"
 
-// Private pages, one-off lookups and tag lists.
-export const isUnlisted = (slug = "") => /^(404|Account|Admin|cert|tags\/.*)$/i.test(slug)
+// Private pages, one-off lookups, tag lists, and folder lists that have no note of their own.
+export const isUnlisted = (slug = "", hasNote = true) =>
+  /^(404|Account|Admin|cert|tags\/.*)$/i.test(slug) || (!hasNote && slug.endsWith("/index"))

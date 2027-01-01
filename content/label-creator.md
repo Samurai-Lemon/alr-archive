@@ -1,9 +1,6 @@
 ---
-
-## title: ALR Label Creator
----
----
 title: ALR Label Creator
+description: Make a print-ready grading label for any trading card, free, in your browser. Works with Cricut.
 ---
 
 # Label Creator
