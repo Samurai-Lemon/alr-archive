@@ -1,3 +1,4 @@
+import { ADS_APPROVED } from "../util/ads"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { Icon, Stability } from "./ALRIcon"
 import { NoSignal, Seal, Sym } from "./ALRArt"
@@ -211,6 +212,7 @@ const ALRHomeDashboard: QuartzComponent = ({ allFiles, ctx }: QuartzComponentPro
       </div>
 
       {/* ── SPONSORED (filled by ALRSponsorSlot's script) ── */}
+      {ADS_APPROVED && (
           <div class="alr-home-ad-wrap alr-home-ad2">
             <div class="alr-home-ad-head">
               <span class="alr-home-ad-label">Sponsored • External Signal</span>
@@ -224,6 +226,7 @@ const ALRHomeDashboard: QuartzComponent = ({ allFiles, ctx }: QuartzComponentPro
               ></ins>
             </div>
       </div>
+      )}
 
       {/* Tape counter and date in the hero: the visitor's own clock. */}
       <script dangerouslySetInnerHTML={{ __html: `

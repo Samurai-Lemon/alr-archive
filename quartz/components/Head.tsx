@@ -1,3 +1,4 @@
+import { hasAdCode, isUnlisted } from "../util/ads"
 import { i18n } from "../i18n"
 import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
@@ -41,9 +42,12 @@ export default (() => {
         <title>{title}</title>
         <meta charSet="utf-8" />
 
-        {/* ✅ ADSENSE VERIFICATION SCRIPT */}
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1009528022941792"
-          crossOrigin="anonymous"></script>
+        {isUnlisted(fileData.slug) && <meta name="robots" content="noindex, follow" />}
+        {/* AdSense, only on the pages that show ads (see util/ads.ts) */}
+        {hasAdCode(fileData.slug) && (
+          <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1009528022941792"
+            crossOrigin="anonymous"></script>
+        )}
 
         {cfg.theme.cdnCaching && cfg.theme.fontOrigin === "googleFonts" && (
           <>
