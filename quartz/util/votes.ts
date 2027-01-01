@@ -3,7 +3,7 @@
 //
 // Before turning this on, run supabase/migration_votes.sql in the Supabase SQL editor. While it is
 // off, none of it is published: no page, no menu link, no buttons and no script.
-export const VOTES_OPEN = false
+export const VOTES_OPEN = true
 
 export const TOP_RATED = "Top-Rated"
 
