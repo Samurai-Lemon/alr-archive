@@ -26,7 +26,7 @@ status: documented
 
 ## Description
 
-ECHO-003 is an anomalous presence documented exclusively within dream states. Its formal registration followed that of [[ECHO-002 — Dreamwalker]] by a single operational cycle. The two entries have been maintained as a linked pair within [[The Archive]] since initial filing.
+ECHO-003 is an anomalous presence documented exclusively within dream states. It was formally registered in the same operational cycle as [[ECHO-002 — Dreamwalker]]. The two entries have been maintained as a linked pair within [[The Archive]] since initial filing.
 
 The entity presents as humanoid. In the early phase of any documented encounter this description is complete and sufficient. Witnesses report no distress during this phase. Several investigators have described the initial impression as comfortable — a word that appears in enough independent accounts to have been noted by the [[Echo Research Division]] as a possible behavioral feature rather than a coincidence of language.
 
