@@ -28,7 +28,7 @@ status: documented
 
 ECHO-031 refers to a widespread anomalous phenomenon commonly known as Those Who Sleep.
 
-The phenomenon was first documented during survey operations at post-collapse site R-007, recorded in Year 3, Cycle 4 of ALR Initiative operations. Initial field personnel reported encountering a fully intact urban environment in which the entire observable population had entered an unresponsive sleep state. The investigation at R-007 produced the first formal classification of the phenomenon and remains the primary reference site for ongoing research.
+The phenomenon was first documented during survey operations at post-collapse site R-007, recorded in Operational Cycle 4. Initial field personnel reported encountering a fully intact urban environment in which the entire observable population had entered an unresponsive sleep state. The investigation at R-007 produced the first formal classification of the phenomenon and remains the primary reference site for ongoing research.
 
 The phenomenon manifests within realities closely resembling baseline human worlds. Affected individuals enter an unusually deep sleep state from which they cannot be awakened through normal means. During this state, the individuals remain physically stable and show no signs of distress. Respiratory function, cardiovascular activity, and neurological output continue within normal parameters. Medical examinations conducted within affected realities have returned no findings capable of explaining the condition.
 
@@ -89,7 +89,7 @@ Personnel are instructed to conduct investigations in rotating shifts where poss
 ## Notes
 
 > [!note]- Archive Note — Records Management — A. Solen
-> ECHO-031 was formally classified following the investigation of R-007 in Year 3, Cycle 4. It remains one of the earliest phenomenon-type Echoes documented by the [[ALR Initiative]]. Subsequent investigations have confirmed the pattern across multiple realities beyond R-007. Affected individuals recovered during the initial R-007 survey remain in the sleep state. No method of reversal has been identified. They are preserved within [[The Archive]] under ongoing observation.
+> ECHO-031 was formally classified following the investigation of R-007 in Operational Cycle 4. It remains one of the earliest phenomenon-type Echoes documented by the [[ALR Initiative]]. Subsequent investigations have confirmed the pattern across multiple realities beyond R-007. Affected individuals recovered during the initial R-007 survey remain in the sleep state. No method of reversal has been identified. They are preserved within [[The Archive]] under ongoing observation.
 
 > [!note]- Investigator Note — Lead Investigator M. Voss, Reality Investigation Division
 > The hardest part is the quiet. The cities are intact. The lights are still on in some places. Whatever happened here did not destroy anything. It simply stopped it. I keep returning to the reception desk we found on the third day at R-007 — a half-finished cup of something, still sitting there. Whoever left it expected to come back. We have been back four times now. The cup is still there. I have stopped trying to explain why no one has moved it.

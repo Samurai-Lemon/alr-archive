@@ -23,7 +23,7 @@ associatedEcho: ECHO-047
 
 > [!info] Investigation Summary
 
-R-019 was first accessed during Year 4, Cycle 2 of ALR Initiative operations. The investigation was initiated following the detection of anomalous atmospheric readings consistent with a post-collapse environment. The reality was assigned a Divergent classification under the [[Reality Divergence Scale (RDS)]] due to significant deviations in its biological and ecological systems from baseline human reality.
+R-019 was first accessed during Operational Cycle 5. The investigation was initiated following the detection of anomalous atmospheric readings consistent with a post-collapse environment. The reality was assigned a Divergent classification under the [[Reality Divergence Scale (RDS)]] due to significant deviations in its biological and ecological systems from baseline human reality.
 
 The investigation at R-019 remains ongoing. The site has been revisited on multiple occasions and continues to serve as an active research environment due to the presence of [[ECHO-047 — A Hollow Bloom]].
 
@@ -88,7 +88,7 @@ No additional Lastlight recordings have been conducted at R-019. The site's coll
 ## Notes
 
 > [!note]- Archive Note — Records Management — L. Dray
-> R-019 was formally registered following the completion of the initial survey in Year 4, Cycle 2. The site remains one of the most visited post-collapse environments in the Initiative's records due to the continued activity of ECHO-047. All photographic records from the initial survey have been archived. Physical sample collection from the bloom phenomenon has not been authorized pending further investigation.
+> R-019 was formally registered following the completion of the initial survey in Operational Cycle 5. The site remains one of the most visited post-collapse environments in the Initiative's records due to the continued activity of ECHO-047. All photographic records from the initial survey have been archived. Physical sample collection from the bloom phenomenon has not been authorized pending further investigation.
 
 > [!note]- Investigator Note — Lead Investigator D. Calloway, Reality Investigation Division
 > We have been back to R-019 six times now. It is the same every time. The same quiet. The same sky. The same blossoms appearing and dissolving as if nothing around them has changed. I think that is the part that stays with me. The blossoms do not know the world they came from is gone. They are still doing what they were always doing. They just have nowhere left to do it.

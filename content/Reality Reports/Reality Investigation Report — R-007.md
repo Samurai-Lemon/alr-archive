@@ -19,7 +19,7 @@ associatedEcho: ECHO-031
 
 ## Investigation Overview
 
-R-007 was registered and assigned for primary survey in Operational Cycle 9. The reality presents as Developed and Variant — atmospheric composition within navigable parameters, gravitational consistency confirmed, civilizational complexity broadly analogous to investigative baseline with divergences in architectural convention and the organization of civic life.
+R-007 was registered and assigned for primary survey in Operational Cycle 4. The reality presents as Developed and Variant — atmospheric composition within navigable parameters, gravitational consistency confirmed, civilizational complexity broadly analogous to investigative baseline with divergences in architectural convention and the organization of civic life.
 
 Collapse classification of RCC-1 — Silent Collapse was ratified following completion of initial survey.
 
