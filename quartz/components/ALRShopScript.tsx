@@ -26,6 +26,48 @@ const ALRShopScript: QuartzComponent = () => {
     return product.variants && product.variants[0] ? Number(product.variants[0].unitPrice.value) : 0;
   }
 
+  var ARROW = function(d) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  // All of a product's store pictures in one swipeable row, in the store's order, with arrows
+  // (mouse only) and dots. One picture: no arrows or dots.
+  function picturesHtml(product) {
+    var name = String(product.name).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    var pics = product.images, many = pics.length > 1;
+    var h = '<div class="alr-shop-pics"><div class="alr-shop-card-img"><div class="alr-shop-track">';
+    pics.forEach(function(p, i) {
+      h += '<img src="' + p.url + '" alt="' + name + (many ? ', picture ' + (i + 1) + ' of ' + pics.length : '') + '" loading="lazy" draggable="false" />';
+    });
+    h += '</div>';
+    if (many) {
+      h += '<button type="button" class="alr-shop-arrow is-prev" data-step="-1" aria-label="Previous picture of ' + name + '">' + ARROW('M15 5l-7 7 7 7') + '</button>';
+      h += '<button type="button" class="alr-shop-arrow is-next" data-step="1" aria-label="Next picture of ' + name + '">' + ARROW('M9 5l7 7-7 7') + '</button>';
+    }
+    h += '</div>';
+    if (many) {
+      h += '<div class="alr-shop-dots" aria-hidden="true">';
+      pics.forEach(function(p, i) { h += '<span data-go="' + i + '"' + (i === 0 ? ' class="is-on"' : '') + '></span>'; });
+      h += '</div>';
+    }
+    return h + '</div>';
+  }
+  function showPicture(track, i) {
+    var n = track.children.length;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+  }
+  document.addEventListener('click', function(e) {
+    var hit = e.target.closest && e.target.closest('.alr-shop-arrow, .alr-shop-dots span');
+    if (!hit) return;
+    var track = hit.closest('.alr-shop-pics').querySelector('.alr-shop-track');
+    var now = Math.round(track.scrollLeft / track.clientWidth);
+    showPicture(track, hit.hasAttribute('data-go') ? Number(hit.getAttribute('data-go')) : now + Number(hit.getAttribute('data-step')));
+  });
+  document.addEventListener('scroll', function(e) {
+    var track = e.target;
+    if (!track.classList || !track.classList.contains('alr-shop-track')) return;
+    var now = Math.round(track.scrollLeft / track.clientWidth);
+    track.closest('.alr-shop-pics').querySelectorAll('.alr-shop-dots span').forEach(function(d, i) { d.classList.toggle('is-on', i === now); });
+  }, true);
+
   function renderProducts(products) {
     var container = document.getElementById('alr-shop-products');
     if (!container) return;
@@ -48,7 +90,7 @@ const ALRShopScript: QuartzComponent = () => {
 
       html += '<div class="alr-shop-card">';
       if (image) {
-        html += '<div class="alr-shop-card-img"><img src="' + image + '" alt="' + product.name + '" loading="lazy" /></div>';
+        html += picturesHtml(product);
       } else {
         html += '<div class="alr-shop-card-img alr-shop-card-img-empty"><svg width="40" height="40" viewBox="0 0 557 480" fill="#cc785c" fill-rule="evenodd" opacity="0.15"><path d="M 531.0 468.5 L 384.0 467.5 L 283.0 400.5 L 271.0 403.5 L 184.0 463.5 L 172.0 468.5 L 26.0 468.5 L 14.5 461.0 L 11.5 454.0 L 14.5 439.0 L 250.5 39.0 L 269.0 13.5 L 285.0 11.5 L 298.5 24.0 L 542.5 438.0 L 545.5 446.0 L 544.5 458.0 L 531.0 468.5 Z M 448.5 429.0 L 480.0 428.5 L 484.5 425.0 L 484.5 419.0 L 287.5 85.0 L 282.0 78.5 L 276.0 78.5 L 77.5 411.0 L 73.5 425.0 L 78.0 428.5 L 96.0 429.5 L 159.0 428.5 L 237.5 376.0 L 237.5 371.0 L 232.0 365.5 L 175.0 328.5 L 170.5 324.0 L 169.5 317.0 L 262.5 155.0 L 271.0 145.5 L 283.0 143.5 L 293.5 151.0 L 389.5 316.0 L 388.5 323.0 L 382.0 329.5 L 325.0 366.5 L 321.5 370.0 L 322.5 377.0 L 395.0 426.5 L 409.0 429.5 L 448.5 429.0 Z M 283.5 345.0 L 332.0 311.5 L 335.5 303.0 L 284.5 217.0 L 276.0 215.5 L 222.5 308.0 L 274.0 344.5 L 283.5 345.0 Z"/></svg></div>';
       }
