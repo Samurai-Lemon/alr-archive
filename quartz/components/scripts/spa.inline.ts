@@ -56,6 +56,10 @@ function startLoading() {
   }, 100)
 }
 
+// Which build of the site a page belongs to (BUILD in renderPage.tsx).
+const buildOf = (page: Document) =>
+  page.querySelector('script[src*="postscript.js"]')?.getAttribute("src")?.split("?v=")[1]
+
 let isNavigating = false
 let p: DOMParser
 async function _navigate(url: URL, isBack: boolean = false) {
@@ -77,6 +81,14 @@ async function _navigate(url: URL, isBack: boolean = false) {
 
   if (!contents) return
 
+  // The site was updated since this tab was opened: load the page in full, so its code is new too.
+  const html = p.parseFromString(contents, "text/html")
+  if (buildOf(html) !== buildOf(document)) {
+    if (isBack) window.location.reload()
+    else window.location.assign(url)
+    return
+  }
+
   // notify about to nav
   const event: CustomEventMap["prenav"] = new CustomEvent("prenav", { detail: {} })
   document.dispatchEvent(event)
@@ -85,7 +97,6 @@ async function _navigate(url: URL, isBack: boolean = false) {
   cleanupFns.forEach((fn) => fn())
   cleanupFns.clear()
 
-  const html = p.parseFromString(contents, "text/html")
   normalizeRelativeURLs(html, url)
 
   let title = html.querySelector("title")?.textContent

@@ -41,7 +41,9 @@ self.addEventListener('fetch', (e) => {
     fetch(req).then((res) => {
       if (res && (res.ok || res.type === 'opaque')) {
         const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        // Our own files are kept without the ?v= on the end, so the newest copy replaces the last one.
+        const key = ours ? url.origin + url.pathname : req;
+        caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {});
       }
       return res;
     }).catch(() =>

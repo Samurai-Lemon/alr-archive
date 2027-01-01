@@ -22,6 +22,10 @@ interface RenderComponents {
   footer: QuartzComponent
 }
 
+// Goes on the end of the site's own script and style addresses, so nobody gets a new page with old
+// code. scripts/spa.inline.ts also uses it to notice that the site was updated while a tab was open.
+const BUILD = Date.now().toString(36)
+
 const headerRegex = new RegExp(/h[1-6]/)
 export function pageResources(
   baseDir: FullSlug | RelativeURL,
@@ -33,13 +37,13 @@ export function pageResources(
   const resources: StaticResources = {
     css: [
       {
-        content: joinSegments(baseDir, "index.css"),
+        content: joinSegments(baseDir, `index.css?v=${BUILD}`),
       },
       ...staticResources.css,
     ],
     js: [
       {
-        src: joinSegments(baseDir, "prescript.js"),
+        src: joinSegments(baseDir, `prescript.js?v=${BUILD}`),
         loadTime: "beforeDOMReady",
         contentType: "external",
       },
@@ -55,7 +59,7 @@ export function pageResources(
   }
 
   resources.js.push({
-    src: joinSegments(baseDir, "postscript.js"),
+    src: joinSegments(baseDir, `postscript.js?v=${BUILD}`),
     loadTime: "afterDOMReady",
     moduleType: "module",
     contentType: "external",
