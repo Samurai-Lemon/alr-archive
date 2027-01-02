@@ -21,6 +21,7 @@ const SCENES = {
   plain: { ch: "11" },
   grading: { ch: "12", img: "grading", at: "50% 50%" },
   votes: { ch: "15" },
+  newsletter: { ch: "16", img: "newsletter", at: "50% 55%" },
 } as const
 export type Scene = keyof typeof SCENES
 

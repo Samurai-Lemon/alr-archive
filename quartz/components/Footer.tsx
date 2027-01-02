@@ -1,4 +1,5 @@
-import { QuartzComponent, QuartzComponentConstructor } from "./types"
+import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
+import { Icon } from "./ALRIcon"
 import style from "./styles/footer.scss"
 
 interface Options {
@@ -6,8 +7,18 @@ interface Options {
 }
 
 export default ((opts?: Options) => {
-  const Footer: QuartzComponent = () => (
+  const Footer: QuartzComponent = ({ fileData }: QuartzComponentProps) => (
     <footer class="alr-foot">
+      {/* On every page except the newsletter's own, which has the sign-up box. */}
+      {fileData.slug !== "Newsletter" && (
+        <div class="alr-foot-news">
+          <div>
+            <strong>Know when something new is filed</strong>
+            <span>The Late Signal, our newsletter. One email a month at most.</span>
+          </div>
+          <a href="/Newsletter" class="internal alr-btn"><Icon name="newsletter" />Get the newsletter</a>
+        </div>
+      )}
       <div class="alr-foot-in">
         <span>What is lost will not be forgotten.</span>
         <nav aria-label="Site information">

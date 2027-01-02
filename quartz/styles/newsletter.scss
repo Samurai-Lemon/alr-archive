@@ -1,0 +1,53 @@
+// The Newsletter page (components/ALRNewsletter.tsx).
+.alr-news {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--alr-border); border-radius: var(--alr-r-lg); background: var(--alr-surface);
+  [hidden] { display: none !important; }
+}
+:root .alr-news-main {
+  align-self: center; padding: 38px 40px 34px;
+  h2 { margin: 8px 0 12px !important; font-size: 38px !important; font-weight: 600 !important; line-height: 1.1 !important; letter-spacing: -.03em !important; text-wrap: balance; color: var(--alr-text) !important; }
+  > p { max-width: 33em; margin: 0 0 24px; font-size: 17px; line-height: 1.55; color: var(--alr-text-2); }
+  > .alr-news-name { margin: 0; font: 400 24px/1 var(--alr-tape); color: var(--alr-accent-text); }
+  > .alr-small { margin-top: 18px !important; a { color: var(--alr-text-2) !important; background: none !important; text-decoration: underline !important; } }
+  label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: var(--alr-text); }
+  form > div { display: flex; gap: 10px; }
+  input {
+    flex: 1; min-width: 0; height: 50px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--alr-border-strong); border-radius: 12px; background: var(--alr-bg); font: 400 16px var(--bodyFont); color: var(--alr-text);
+    &::placeholder { color: var(--alr-muted); opacity: 1; }
+    &:focus-visible { outline: 2px solid var(--alr-accent); outline-offset: 2px; }
+    &[aria-invalid="true"] { border-color: var(--alr-s4); }
+  }
+  button { flex: none; height: 50px; cursor: pointer; &:disabled { opacity: .6; cursor: default; } }
+  form > p { min-height: 21px; margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--alr-muted); &.is-bad { color: var(--alr-s4); } }
+}
+.alr-news-done {
+  padding: 20px 22px; border: 1px solid var(--alr-accent); border-radius: var(--alr-r-md); background: var(--alr-accent-soft); outline: none;
+  strong { display: block; margin-bottom: 2px; font-size: 19px; color: var(--alr-text); } span { font-size: 16px; line-height: 1.5; color: var(--alr-text-2); }
+}
+// What an issue looks like. It is a picture of an email, so it stays light in both themes.
+:root .alr-news-look {
+  position: relative; min-height: 410px; overflow: hidden; background: #a5492f;
+  > div { position: absolute; left: 50%; top: 42px; width: 310px; min-height: 420px; margin-left: -155px; transform: rotate(-3deg); background: #f6f3ec; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); }
+  p { display: flex; justify-content: space-between; margin: 0; padding: 14px 18px; background: #121110; font: 400 24px/1 var(--alr-tape); color: #ede8de; i { font-style: normal; color: #e09a7e; } }
+  img { display: block; width: 100%; height: 165px !important; margin: 0; border-radius: 0; object-fit: cover; }
+  strong { display: block; margin: 18px 18px 6px; font-size: 21px; line-height: 1.2; letter-spacing: -.02em; color: #1f1b17; }
+  span { display: block; margin: 0 18px; font-size: 15px; line-height: 1.5; color: #4f4740; }
+}
+.alr-news-in {
+  display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--alr-border);
+  div { padding: 24px 26px 26px; + div { border-left: 1px solid var(--alr-border); } &:first-child { padding-left: 0; } }
+  strong { display: block; margin-bottom: 6px; font-size: 18px; color: var(--alr-text); } span { font-size: 16px; line-height: 1.5; color: var(--alr-text-2); }
+}
+@media (max-width: 1100px) { .alr-news { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) {
+  :root .alr-news-main { padding: 26px 20px; h2 { font-size: 30px !important; } form > div { flex-direction: column; } input, button { flex: none; width: 100%; } }
+  .alr-news-in { grid-template-columns: minmax(0, 1fr); div { padding: 18px 0; + div { border-left: 0; border-top: 1px solid var(--alr-border); } } }
+}
+
+// The link to it at the bottom of every page (components/Footer.tsx).
+.alr-foot-news {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; max-width: 1080px; margin: 0 auto; padding: 24px 0; border-top: 1px solid var(--alr-border);
+  strong { display: block; font-size: 17px; font-weight: 600; color: var(--alr-text); } span { font-size: 15px; line-height: 1.5; color: var(--alr-text-2); }
+  .alr-btn { flex: none; gap: 9px; }
+}
+@media (max-width: 800px) { .alr-foot-news { flex-direction: column; align-items: stretch; .alr-btn { justify-content: center; } } }

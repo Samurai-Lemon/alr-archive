@@ -20,6 +20,7 @@ import ALRMedia from "./quartz/components/ALRMedia"
 import ALRMap from "./quartz/components/ALRMap"
 import ALRTopRated, { ALRVoteBox, isTopRated } from "./quartz/components/ALRVotes"
 import { VOTES_OPEN } from "./quartz/util/votes"
+import ALRNewsletter, { isNewsletter } from "./quartz/components/ALRNewsletter"
 import ALRApps from "./quartz/components/ALRApps"
 import { ALRGuide, ALREquipment } from "./quartz/components/ALRHubs"
 import { GradedCardsScript, CertPage } from "./quartz/components/ALRGradedCards"
@@ -41,7 +42,7 @@ const isApps = (page: any) => page.fileData.slug === "Apps"
 const isGuide = (page: any) => page.fileData.slug === "Guide"
 const isEquipment = (page: any) => page.fileData.slug === "Equipment/index"
 const isMap = (page: any) => page.fileData.slug === "Map"
-const isHub = (page: any) => isMap(page) || isTopRated(page) || isApps(page) || isGuide(page) || isEquipment(page)
+const isHub = (page: any) => isMap(page) || isTopRated(page) || isNewsletter(page) || isApps(page) || isGuide(page) || isEquipment(page)
 const isBannerPage = (page: any) => hasPageBanner(String(page.fileData.slug ?? ""))
 
 export const sharedPageComponents: SharedLayout = {
@@ -169,6 +170,10 @@ export const defaultContentPageLayout: PageLayout = {
     Component.ConditionalRender({
       component: Component.ALRAdmin(),
       condition: isAdmin,
+    }),
+    Component.ConditionalRender({
+      component: ALRNewsletter(),
+      condition: isNewsletter,
     }),
     Component.ConditionalRender({
       component: ALRApps(),

@@ -29,6 +29,7 @@ const PAGES: Record<string, [title: string, description: string, banner: string]
   Guide: ["Guide to the archive", "New here? How echoes are classified, how realities are rated, and what all the codes mean.", "guide"],
   Map: ["Connection map", "See how every echo, reality, device and division in the archive is joined together. Pick a point to follow its connections.", "home"],
   Shop: ["Shop", "Official merch from the Archive of Lost Realities.", "shop"],
+  Newsletter: ["Newsletter", "The Late Signal: new files, a story and a note from inside the Archive, sent to your inbox. Free, and one email a month at most.", "newsletter"],
   Apps: ["Apps", "Free apps from the ALR Initiative.", "apps"],
   "Top-Rated": ["Top rated", "The echoes, stories and reality reports that readers voted for. Vote for your own favorites.", "home"],
   "label-creator": ["Free card grading label maker", "Make a print-ready grading label for any trading card, free, in your browser. Works with Cricut.", "grading"],

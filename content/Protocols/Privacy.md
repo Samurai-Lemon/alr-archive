@@ -42,7 +42,7 @@ Submitted information may be stored indefinitely as part of the archival record.
 
 ## Data Sharing
 
-The [[ALR Initiative]] does not sell, distribute, or otherwise transfer personal data to external parties. Information may be disclosed only under circumstances required by applicable law or by formal directive from Archive Operations. Advertising and account services are described in the real-world notice below.
+The [[ALR Initiative]] does not sell, distribute, or otherwise transfer personal data to external parties. Information may be disclosed only under circumstances required by applicable law or by formal directive from Archive Operations. Advertising, account and newsletter services are described in the real-world notice below.
 
 ---
 
@@ -68,6 +68,8 @@ The [[ALR Initiative]] does not endorse or assume responsibility for data practi
 **Browser storage.** This site saves a few settings in your browser's local storage: your light or dark theme, whether sound is on, and the state of the sidebar. These stay on your device and are not sent anywhere.
 
 **Accounts.** If you create an account, your email address and password are handled by [Supabase](https://supabase.com/privacy), our account and database provider, and are used only to sign you in and link you to your submissions. Passwords are never visible to us.
+
+**Newsletter.** If you sign up for our newsletter, your email address is sent to [Kit](https://kit.com/privacy), the service that keeps the list and sends the emails. Kit also records when you signed up, and may record whether you open an email or click a link in it. We use this only for the newsletter. We don't sell the list. Every email has an unsubscribe link, and you can ask us to delete your details using the contact below.
 
 **Saved grading cards.** If you save a card from the Grading Terminal, its details (card name, set, grade, condition, notes, label design and any photos you add) are stored with your account. Each saved card gets a public report page at alrinitiative.com/cert, which anyone with its cert number or QR code can view. That page never shows your name, email or account. Deleting the card from your Account page removes the report page.
 
